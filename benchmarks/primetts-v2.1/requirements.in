@@ -1,0 +1,11 @@
+# Python 3.10; resolve all transitive versions into requirements.lock.txt.
+onnxruntime==1.22.1
+numpy==1.26.4
+soundfile==0.13.1
+g2pw==0.1.2
+torch==2.5.1  # g2pw imports torch.utils.data but omits this dependency in package metadata.
+g2p-en==2.1.0
+cn2an==0.5.24
+inflect==7.5.0
+transformers==4.44.2
+huggingface-hub==0.34.4

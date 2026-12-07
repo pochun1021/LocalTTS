@@ -1,0 +1,12 @@
+[
+  {"id":"tw_daily","category":"台灣用語","text":"等一下搭捷運到台北車站，再去超商領包裹。","subtitle_seconds":7.0},
+  {"id":"tw_terms","category":"台灣用語","text":"這杯珍珠奶茶半糖去冰，總共八十五元。","subtitle_seconds":6.0},
+  {"id":"poly_bank","category":"多音字","text":"我明天要去銀行辦事，順道走過行人穿越道。","subtitle_seconds":7.0},
+  {"id":"poly_weight","category":"多音字","text":"這個問題很重要，請重新確認資料。","subtitle_seconds":5.0},
+  {"id":"numbers_date","category":"數字日期","text":"會議訂在2026年12月7日，上午9點30分開始。","subtitle_seconds":7.0},
+  {"id":"numbers_price","category":"數字金額","text":"票價是新台幣1,280元，折扣後是980元。","subtitle_seconds":6.0},
+  {"id":"mixed_brand","category":"中英混讀","text":"請打開 iPhone 的 Wi-Fi，確認 App 已更新。","subtitle_seconds":6.0},
+  {"id":"mixed_abbrev","category":"中英混讀","text":"客服說 API 今天會恢復，請稍後再試。","subtitle_seconds":6.0},
+  {"id":"srt_short","category":"緊湊字幕","text":"請稍等。","subtitle_seconds":0.8},
+  {"id":"srt_tight","category":"緊湊字幕","text":"下一站是台北車站，請準備下車。","subtitle_seconds":2.0}
+]
