@@ -1,60 +1,36 @@
-# LocalTTS P0-A：本機 TTS 候選模型研究
+# LocalTTS P0-A：台灣華語本機 TTS 模型來源篩選
 
-查核日期：2026-12-07（Asia/Taipei）
-範圍：官方 Hugging Face 模型卡與檔案清單、專案原始碼及官方文件的桌面研究。**未下載權重、安裝依賴、執行推論或聽測。** 此文件是選型輸入，不是模型、授權或效能核准紀錄。
+查核日期：2026-12-07（Asia/Taipei）。本輪只查公開 Hugging Face 模型卡與模型清單；**未下載權重、安裝依賴、執行推論或聽測**。來源聲明不等於本專案的實測結果，也不等於台灣華語口音品質核准。
 
-## 判讀方式
+## 必要篩選規則
 
-- **官方確認（O）**：指定版本的模型卡、官方文件或原始碼明示該能力；僅代表來源如此記載，不代表已在 LocalTTS 實測。
-- **推測（I）**：由相依框架、程式路徑或示例推得可行性；尚不能宣稱支援。
-- **待實測（T）**：來源未證實，或必須用目標硬體、繁體中文語料與離線環境驗證。
-- 「支援 Chinese」**不等於**支援繁體字輸入、中英混讀或自然台灣華語。四個候選的台灣華語品質均為 **T**。macOS、Windows、Linux 的產品支援狀態也均為 **T**，以下僅列官方安裝／程式證據。
+模型須有可核對的**台灣華語聲學口音／聲線**支援證據，才可進入候選。僅支援繁體字輸入、台灣用詞或台灣字音，均不能證明輸出聲學口音是台灣華語；一般「Chinese／Mandarin」也不足。能以台灣參考音訊克隆聲音，不自動證明模型提供台灣華語聲線。缺乏明確證據者保留排除理由與來源，**不下載、安裝或實測**。效能、知名度、跨平台能力及候選數量均不能覆蓋此門檻；候選數量不設下限，零候選也須如實記錄。
 
-## 候選比較
+通過來源篩選只是取得後續驗證資格。台灣華語發音、韻律與自然度仍須由熟悉台灣華語者按核准的評分方式人工聽測；授權、效能、離線與平台支援另行查核。未通過人工核准前，不設定預設模型或宣稱產品支援。
 
-| 項目 | Qwen3-TTS 0.6B CustomVoice | CosyVoice2 0.5B | F5-TTS v1 Base | MeloTTS Chinese |
-|---|---|---|---|---|
-| 繁中／台灣華語 | O：Chinese 與中文固定聲線；T：繁體字及台灣華語口音 | O：中文零樣本示例（簡體）；T：繁體字及台灣華語 | I：推論文件涉及中文讀法；T：此權重的繁中與台灣華語 | O：Chinese 聲線；T：繁體字及台灣華語 |
-| 中英混讀 | O：各自支援 Chinese、English；T：同一句混讀 | O：中英文各自示例；T：同一句混讀 | I：推論文件提及中英文文字處理；T：混讀品質 | O：官方明示中文聲線可中英混讀；T：實際發音 |
-| 權重／程式授權 | O：模型 Apache-2.0；程式 Apache-2.0 | O：模型 Apache-2.0；程式 Apache-2.0 | O：權重 CC-BY-NC-4.0；程式 MIT。商用情境不得直接將此權重視為可用 | O：模型與程式均標示 MIT |
-| 固定聲線／Voice Cloning | O：CustomVoice 提供固定聲線；此變體沒有官方 Voice Cloning API。另有獨立 Base 權重提供短參考音訊克隆 | O：零樣本參考音訊與聲線保存 API | O：推論 API 要求參考音訊，具參考聲線生成流程 | T：此候選未見官方內建克隆流程 |
-| 語速控制 | T：此變體未見明確數值語速 API；外部保音高時間伸縮另測 | O：推論 API 有 `speed` 參數；可接受範圍與音質 T | O：推論 API 有 `speed` 參數；可接受範圍與音質 T | O：`tts_to_file(..., speed=...)`；可接受範圍與音質 T |
-| CPU | I：所用框架可能可執行；官方示例主要為 CUDA，完整路徑 T | O：原始碼無 CUDA 時選 CPU 並停用部分加速；效能 T | O：裝置選擇程式回退 CPU；效能 T | O：原始碼選 CPU，官方宣稱 CPU 即時；本專案效能 T |
-| NVIDIA CUDA | O：官方示例使用 `cuda:0`；特定 GPU 相容性 T | O：原始碼與 CUDA 加速路徑；特定 GPU 相容性 T | O：裝置選擇程式支援 CUDA；特定 GPU 相容性 T | O：裝置選擇程式支援 CUDA；特定 GPU 相容性 T |
-| Apple Metal／MPS | T：未找到此模型官方 MPS 路徑 | T：原始碼選 CPU／CUDA，未見 MPS 選擇 | O：原始碼選擇 MPS，並設 PyTorch MPS fallback；完整推論與效能 T | O：原始碼可選 MPS；完整推論與效能 T |
-| MLX | T：未找到此候選官方 MLX Backend | T：未找到官方 MLX Backend | T：未找到官方 MLX Backend | T：未找到官方 MLX Backend |
-| macOS／Windows／Linux | T／T／T：官方 CUDA 範例不足以證明三平台 | T／T／T：有依平台選 ONNX Runtime 的設定，但安裝文件使用 Linux wheel | T／T／T：跨平台裝置選擇程式不等於完整安裝驗證 | O：文件提供 Linux、macOS 原生安裝及 Windows／macOS Docker 建議；三平台實際流程仍 T |
-| Hugging Face 主要權重大小 | O：約 1.812 GB 主模型 + 0.682 GB speech tokenizer，合計約 2.494 GB | O：選定 LLM／flow／hift／speaker／tokenizer 檔案合計約 3.082 GB；倉庫另有其他檔案 | O：v1 Base 單一 checkpoint 約 1.348 GB；vocoder 與依賴另計 | O：Chinese checkpoint 約 0.208 GB；依賴另計 |
-| 最低硬體需求 | T：模型卡未給可驗收的 CPU、RAM、VRAM 下限 | T：未給可驗收的最低需求 | T：未給可驗收的最低需求 | T：官方「CPU 即時」不是最低硬體規格 |
-| 完全離線 | I：可預載並以本機路徑載入；完整啟動至 WAV 的無網路流程 T | I：官方示例使用本機模型目錄；所有依賴與前處理離線性 T | I：可指定本機 checkpoint；vocoder、字音處理與快取離線性 T | I：可指定本機 config／checkpoint；前處理與依賴離線性 T |
+## 通過口音來源篩選，尚未實測
 
-**大小口徑**：上表是 Hugging Face API 回傳的特定檔案位元組數換算為十進位 GB，不是下載總量、執行期 RAM／VRAM，也不是最低硬體要求。CosyVoice2 倉庫還有替代 tokenizer、ONNX 與其他檔案；F5-TTS 倉庫有多個替代 checkpoint，不能把替代版本相加當成單次部署需求。
-
-## 候選判讀與風險
-
-1. **MeloTTS Chinese：CPU 相容性與中英混讀的優先煙霧測試候選。** 官方文件明示中英混讀及 CPU 即時推論，程式有 CPU／CUDA／MPS 選擇，權重較小。Windows 官方建議 Docker 以避開相容性問題；台灣華語自然度、繁體字讀法、語速縮短後品質及完整離線仍未知。[模型卡](https://huggingface.co/myshell-ai/MeloTTS-Chinese/blob/af5d207a364ea4208c6f589c89f57f88414bdd16/README.md)、[官方 README](https://github.com/myshell-ai/MeloTTS/blob/209145371cff8fc3bd60d7be902ea69cbdb7965a/README.md)、[安裝文件](https://github.com/myshell-ai/MeloTTS/blob/209145371cff8fc3bd60d7be902ea69cbdb7965a/docs/install.md)、[裝置與語速程式](https://github.com/myshell-ai/MeloTTS/blob/209145371cff8fc3bd60d7be902ea69cbdb7965a/melo/api.py)。
-2. **Qwen3-TTS 0.6B CustomVoice：固定聲線的品質比較候選。** 官方列 Chinese／English 與中文聲線，模型卡是 Apache-2.0；官方推論示例採 CUDA。它未明示台灣聲線、同句中英混讀、數值語速控制或 Apple Backend。Voice Cloning 屬同系列的獨立 Base 變體，不應把 Base 能力套到 CustomVoice。[CustomVoice 模型卡](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice/blob/85e237c12c027371202489a0ec509ded67b5e4b5/README.md)、[官方模型表與使用說明](https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/README.md)、[Base 變體模型卡](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/blob/5d83992436eae1d760afd27aff78a71d676296fc/README.md)。
-3. **CosyVoice2 0.5B：參考聲線與語速控制的比較候選。** 官方 CosyVoice2 範例分別展示中、英文零樣本生成；程式碼提供 `speed`、CPU fallback 與 CUDA 路徑。其模型卡目前也刊載 CosyVoice3 特性，不能把 CosyVoice3 的方言或速度描述直接歸給 CosyVoice2。安裝步驟的 Linux 專用 wheel 及 Windows／macOS 相依需要逐平台釐清。[模型卡與 CosyVoice2 範例](https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B/blob/eec1ae6c79877dbd9379285cf8789c9e0879293d/README.md)、[推論 API](https://github.com/QwenAudio/CosyVoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/cosyvoice/cli/cosyvoice.py)、[CPU／CUDA 裝置選擇](https://github.com/QwenAudio/CosyVoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/cosyvoice/cli/model.py)、[相依清單](https://github.com/QwenAudio/CosyVoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/requirements.txt)。
-4. **F5-TTS v1 Base：保留為非商用或授權另行取得時的參考候選。** 官方程式支援 CPU／CUDA／MPS 裝置選擇，推論 API 有語速與參考音訊參數；官方 README 說明程式 MIT、預訓練權重 CC-BY-NC。繁體字與中英混讀品質、台灣華語及完整離線均待測。若產品預期商用，在取得合適授權前不得以此權重作預設模型。[權重模型卡](https://huggingface.co/SWivid/F5-TTS/blob/84e5a410d9cead4de2f847e7c9369a6440bdfaca/README.md)、[授權說明](https://github.com/SWivid/F5-TTS/blob/e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac/README.md)、[推論 API](https://github.com/SWivid/F5-TTS/blob/e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac/src/f5_tts/api.py)、[裝置選擇](https://github.com/SWivid/F5-TTS/blob/e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac/src/f5_tts/device_utils.py)。
-
-授權查核須分開記錄**程式碼、模型權重、附加依賴與聲線／參考音訊**。Apache-2.0 或 MIT 的模型標籤，不自動證明內建聲線、克隆參考音訊及生成結果在預期使用情境中的權利已釐清；Voice Cloning 測試應使用取得明確同意的聲音。F5-TTS 的非商用權重限制是本輪最明確的授權阻礙。最終授權適用範圍仍須人工核准。
-
-## 建議的實機測試與人工關卡
-
-1. **先核准測試規則**：由專案負責人確認預期使用情境、授權檢查表、台灣華語聽測評分表、語速可接受範圍、生成延遲與記憶體門檻，以及語音實際起點的容許值。此處不擅自設定合格數字。
-2. **使用同一組可重跑語料**：繁體中文日常句、台灣常用詞、多音字、數字／日期／單位、英文品牌與縮寫、同句中英混讀、短而緊湊的 SRT 段落。保留輸入、設定、生成 WAV 與匿名聽測結果；由熟悉台灣華語者評估口音、發音、韻律與自然度。
-3. **建立平台矩陣**：在可用環境分別測 CPU 基本路徑，再測 NVIDIA CUDA 與 Apple MPS／Metal；MLX 僅在找到對應官方或可審核的 Backend 並完成驗證後納入。Mac mini M4（32GB）作初期環境，Windows RTX 5080 Laptop（16GB）可作另一環境；Linux、其他 GPU 或未完成的組合標示「尚未驗證」。記錄作業系統、架構、驅動、Backend、模型版本及失敗原因。
-4. **記錄可比較數據**：冷啟動時間、每句及整份 SRT 生成時間、real-time factor、CPU／RAM／VRAM 峰值、磁碟占用、輸出錯字與空白音訊比例。對語速參數測多個倍率，逐一聽測並計算可容納率；任一倍率在人工核准前不得成為產品預設。
-5. **驗證時間軸與離線**：模型與所有相依資產準備完成後，阻斷網路，從本機 UI 啟動到下載 WAV 完整跑一次。量測前置、段間及尾端靜音、每段實際可聽語音起點；以多段超時字幕檢查一次彙整結果及 UI 已處理／總段落／超時數。失敗時不得交付部分完成 WAV。
-6. **提交選型供人工核准**：以相同語料、證據與門檻比較候選。若台灣華語、授權、效能或離線關卡未達標，保留「無合格預設模型」結論；不把未測平台宣稱已支援。
-
-## 來源與版本
-
-以下均為 2026-12-07 查核的**來源快照**；Hugging Face commit 為模型卡與檔案清單版本，GitHub commit 為程式／文件版本。原始 Hugging Face API 的 `siblings.size` 用於上表權重大小計算。
-
-| 候選 | Hugging Face 模型與 commit | 官方程式／文件 commit |
+| 模型及來源快照 | 可核對的台灣華語口音證據 | 本輪判讀與待查事項 |
 |---|---|---|
-| Qwen3-TTS 0.6B CustomVoice | [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice/tree/85e237c12c027371202489a0ec509ded67b5e4b5) · `85e237c12c027371202489a0ec509ded67b5e4b5` | [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS/tree/022e286b98fbec7e1e916cb940cdf532cd9f488e) · `022e286b98fbec7e1e916cb940cdf532cd9f488e` |
-| CosyVoice2 0.5B | [FunAudioLLM/CosyVoice2-0.5B](https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B/tree/eec1ae6c79877dbd9379285cf8789c9e0879293d) · `eec1ae6c79877dbd9379285cf8789c9e0879293d` | [QwenAudio/CosyVoice](https://github.com/QwenAudio/CosyVoice/tree/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc) · `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc` |
-| F5-TTS v1 Base | [SWivid/F5-TTS](https://huggingface.co/SWivid/F5-TTS/tree/84e5a410d9cead4de2f847e7c9369a6440bdfaca) · `84e5a410d9cead4de2f847e7c9369a6440bdfaca` | [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS/tree/e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac) · `e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac` |
-| MeloTTS Chinese | [myshell-ai/MeloTTS-Chinese](https://huggingface.co/myshell-ai/MeloTTS-Chinese/tree/af5d207a364ea4208c6f589c89f57f88414bdd16) · `af5d207a364ea4208c6f589c89f57f88414bdd16` | [myshell-ai/MeloTTS](https://github.com/myshell-ai/MeloTTS/tree/209145371cff8fc3bd60d7be902ea69cbdb7965a) · `209145371cff8fc3bd60d7be902ea69cbdb7965a` |
+| [Luigi/PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md) · `7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d` | 模型卡直接稱「Taiwan-Mandarin」，v2.1 列三個 Taiwan-Mandarin 聲線，v1 列一個 zh-TW 聲線；有本機 ONNX／CPU 使用範例。 | **符合來源門檻**；v1、v2.1 是同一倉庫的不同版本，不把模型卡的 CER／RTF 當本專案實測。模型卡標示 Apache-2.0；各聲線來源、授權適用情境、Mac mini M4 效能與口音品質仍待核准。 |
+| [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice/blob/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/README.md) · `e33b502e0ac21c16b0ee0d00df66ac3fa737393d` | 模型卡明稱為「specifically adapted for Taiwanese Mandarin」的聲音克隆 TTS，並描述注音輔助與中英切換。文件提供指定本機模型路徑的用法。 | **符合來源門檻**；需釐清生成時所需參考聲音、其權利與實際輸出口音。模型卡標示 Apache-2.0；安裝相依、資產大小、CPU／M4 效能及離線行為未實測。 |
+| [PrismLive/PrismVoice-TW](https://huggingface.co/PrismLive/PrismVoice-TW/blob/f2ce751a6bd50794c7df4c29d3a49cec4b781b9c/README.md) · `f2ce751a6bd50794c7df4c29d3a49cec4b781b9c` | 模型卡明稱「Taiwan Mandarin voice」，列出三個台灣華語聲線及 ONNX 輸入。 | **符合來源門檻，但非獨立聲學候選**：模型卡明示 ONNX 權重是未修改的 PrimeTTS v2.1，另附詞典及英文讀音資料。可評估封裝／前處理差異，不重複計為另一套已驗證口音模型。模型卡標示 Apache-2.0；詞典資料另列 MIT、英文字典 BSD，整體使用權利仍待查。 |
+
+上述都是**來源聲明**。各模型對繁體輸入、多音字、台灣用語、中英混讀及字幕長度的實際表現皆未驗證；沒有任何 Mac mini M4、Windows 或 Linux 的本專案實測結果。官方在其他硬體上的 RTF 或示例不能推導本專案平台支援或最低硬體需求。
+
+## 排除及相近模型
+
+| 模型／系列及來源 | 排除原因 |
+|---|---|
+| [Luigi/matcha-zh-tw-en-8k](https://huggingface.co/Luigi/matcha-zh-tw-en-8k/blob/1236f7e65e66999bf36063076fc94ff9a2a0e2cb/README.md) 及其 [GGUF 轉換](https://huggingface.co/Luigi/matcha-zh-tw-en-8k-gguf/blob/33f06aa142b003b67a090af975558cb39e181953/README.md) | 模型卡明說**只有詞典改成台灣讀音**，聲學口音／捲舌與韻律仍是原本的中國普通話；GGUF 是同一聲學模型的格式轉換。因此未通過必要口音條件。 |
+| [Phoonnx/vits-zh_tw-yt_female-espeak](https://huggingface.co/Phoonnx/vits-zh_tw-yt_female-espeak/blob/36a480bee5b4c2c717065cb4cdc0f31a5879ace0/README.md) | 模型卡列 `zh-TW` 語言與 espeak 前處理，但未明示台灣華語**聲學口音**；語言標籤不足以通過。若日後取得明確聲線證據，可重新審查。 |
+| [MeloTTS Chinese](https://huggingface.co/myshell-ai/MeloTTS-Chinese/blob/af5d207a364ea4208c6f589c89f57f88414bdd16/README.md) | 官方僅聲明 Chinese／中英混讀，沒有台灣華語聲學口音證據。先前曾因 CPU 效能列為煙霧測試優先項；依新必要條件**撤回該建議**。未下載、安裝或實測。 |
+| [Qwen3-TTS 0.6B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice/blob/85e237c12c027371202489a0ec509ded67b5e4b5/README.md) | 模型卡列中文固定聲線，但未明示其聲學口音為台灣華語；中文聲線不足以通過。 |
+| [CosyVoice2 0.5B](https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B/blob/eec1ae6c79877dbd9379285cf8789c9e0879293d/README.md) | 中文零樣本或參考聲音能力，不等於內建且可核對的台灣華語口音支援；目前未找到此版本明確證據。BreezyVoice 是另行調適的模型，不能將其證據回推給 CosyVoice2。 |
+| [F5-TTS v1 Base](https://huggingface.co/SWivid/F5-TTS/blob/84e5a410d9cead4de2f847e7c9369a6440bdfaca/README.md) | 未見此權重的台灣華語聲學口音聲明；參考音訊流程不足以證明。模型卡另標示權重 CC-BY-NC-4.0，授權也需另查。 |
+
+## 搜尋範圍與後續關卡
+
+2026-12-07 查核 Hugging Face 上指定的三個模型卡，並以模型搜尋 API 的 `zh-TW`、`zh_tw`、`Taiwan`、`Taiwanese`、`Mandarin` 等詞與 text-to-speech 篩選查找相近模型，再核對上表模型卡。搜尋不是 Hugging Face 全站或所有模型權重的完備證明；未找到明確口音證據時標示排除，不推論模型實際一定沒有該口音。此次額外辨識的 Matcha 變體是明確反例；Phoonnx 項目因證據不足排除。PrismVoice-TW 與 PrimeTTS v2.1 共享權重，不能用倉庫數量替代獨立模型數量。
+
+後續僅對通過口音來源門檻的候選，依核准的聽測方式與同一組繁體中文／台灣用語／多音字／數字／中英混讀／緊湊字幕語料，記錄原始 WAV、人工評分、載入與生成時間、RTF、記憶體、語速、離線及平台結果。評分方式、授權使用情境、效能與語音起點容許值須先人工核准。若沒有通過全部必要關卡的模型，結論保持「無合格預設模型」；不為湊候選數量而放寬口音要求。
