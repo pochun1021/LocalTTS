@@ -1,0 +1,28 @@
+# Local environment and dependencies
+.venv/
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Python and tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Build output
+build/
+dist/
+
+# Local model assets and generated audio
+models/
+outputs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# OS files
+.DS_Store
+Thumbs.db
