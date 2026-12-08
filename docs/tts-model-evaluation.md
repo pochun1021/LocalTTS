@@ -2,7 +2,7 @@
 
 來源初查日期：2026-12-07；人工裁決更新：2026-12-08（Asia/Taipei）。下方來源篩選表保留初查時的模型卡證據；後續 PrimeTTS v2.1 與 BreezyVoice 的人工聽測分別見各自實測報告。來源聲明不等於本專案的實測結果，也不等於台灣華語口音品質核准。
 
-**目前選型結論：無合格預設模型。** PrimeTTS v2.1 人工總評「仍有很重的大陸口音」，台灣華語口音驗收 **FAIL**，正式模型選型 **NO-GO**；與其使用相同權重的 PrismVoice-TW 一併排除。PrimeTTS v1 暫緩。既有 PrimeTTS 技術實測結果保留。BreezyVoice 六句初步口音篩選 **CONDITIONAL PASS**：整體為自然台灣口音、自然度普通且明顯優於 PrimeTTS，但 `tw_terms`、`poly_bank` 不符合，`poly_weight` 亦有非母語感；保留候選資格，正式語音品質與模型選型尚未核准。P0-B2-R1 僅做唯讀排查，不進行完整效能、語速或 SRT 時間軸驗證。
+**目前選型結論：無合格預設模型。** PrimeTTS v2.1 人工總評「仍有很重的大陸口音」，台灣華語口音驗收 **FAIL**，正式模型選型 **NO-GO**；與其使用相同權重的 PrismVoice-TW 一併排除。PrimeTTS v1 暫緩。既有 PrimeTTS 技術實測結果保留。BreezyVoice 六句初步口音篩選 **CONDITIONAL PASS**：整體為自然台灣口音、自然度普通且明顯優於 PrimeTTS，但 `tw_terms`、`poly_bank` 不符合，`poly_weight` 亦有非母語感；保留候選資格，正式語音品質與模型選型尚未核准。P0-B2-R2 已完成兩句多音字 A/B 各三次的匿名聽測素材，等待人工盲聽；本輪不進行完整效能、語速或 SRT 時間軸驗證。
 
 ## 必要篩選規則
 
@@ -15,7 +15,7 @@
 | 模型及來源快照 | 可核對的台灣華語口音證據 | 本輪判讀與待查事項 |
 |---|---|---|
 | [Luigi/PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md) · `7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d` | 模型卡直接稱「Taiwan-Mandarin」，v2.1 列三個 Taiwan-Mandarin 聲線，v1 列一個 zh-TW 聲線；有本機 ONNX／CPU 使用範例。 | **v2.1：人工口音 FAIL，正式選型 NO-GO，已排除。** 技術量測保留於實測報告。**v1：暫緩**，不能把 v2.1 的聽測結果直接推定為 v1 結果。 |
-| [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice/blob/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/README.md) · `e33b502e0ac21c16b0ee0d00df66ac3fa737393d` | 模型卡明稱為「specifically adapted for Taiwanese Mandarin」的聲音克隆 TTS，並描述注音輔助與中英切換。文件提供指定本機模型路徑的用法。 | **初步口音 CONDITIONAL PASS，保留候選**；正式品質與選型未核准。六句人工結果及 P0-B2-R1 前處理排查見[實測紀錄](evaluations/breezyvoice-p0b2.md)。模型卡標示 Apache-2.0；參考音訊及整體使用權利仍須確認。 |
+| [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice/blob/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/README.md) · `e33b502e0ac21c16b0ee0d00df66ac3fa737393d` | 模型卡明稱為「specifically adapted for Taiwanese Mandarin」的聲音克隆 TTS，並描述注音輔助與中英切換。文件提供指定本機模型路徑的用法。 | **初步口音 CONDITIONAL PASS，保留候選**；正式品質與選型未核准。六句人工結果及 R1 排查見[實測紀錄](evaluations/breezyvoice-p0b2.md)，多音字 A/B 盲聽素材見[R2 報告](evaluations/breezyvoice-p0b2-r2.md)。模型卡標示 Apache-2.0；參考音訊及整體使用權利仍須確認。 |
 | [PrismLive/PrismVoice-TW](https://huggingface.co/PrismLive/PrismVoice-TW/blob/f2ce751a6bd50794c7df4c29d3a49cec4b781b9c/README.md) · `f2ce751a6bd50794c7df4c29d3a49cec4b781b9c` | 模型卡明稱「Taiwan Mandarin voice」，列出三個台灣華語聲線及 ONNX 輸入。 | **排除**：模型卡明示 ONNX 權重是未修改的 PrimeTTS v2.1；該權重已因人工口音 FAIL 判定 NO-GO。不另將封裝或前處理差異視為獨立通過口音的模型。 |
 
 表中的模型卡描述是**來源聲明**；兩個實測版本的人工裁決與技術資料以各自報告為準。官方在其他硬體上的 RTF 或示例不能推導本專案平台支援或最低硬體需求。
@@ -35,4 +35,4 @@
 
 2026-12-07 查核 Hugging Face 上指定的三個模型卡，並以模型搜尋 API 的 `zh-TW`、`zh_tw`、`Taiwan`、`Taiwanese`、`Mandarin` 等詞與 text-to-speech 篩選查找相近模型，再核對上表模型卡。搜尋不是 Hugging Face 全站或所有模型權重的完備證明；未找到明確口音證據時標示排除，不推論模型實際一定沒有該口音。此次額外辨識的 Matcha 變體是明確反例；Phoonnx 項目因證據不足排除。PrismVoice-TW 與 PrimeTTS v2.1 共享權重，不能用倉庫數量替代獨立模型數量。
 
-P0-B2 已完成六句人工口音初篩；P0-B2-R1 僅排查不符合句的前處理證據。需經人工審查後才決定是否進行受控注音對照或完整文字正規化比對；正式品質未核准前，不啟動效能、語速、離線、平台與字幕時間軸關卡。授權使用情境、效能與語音起點容許值仍須人工核准。若沒有通過全部必要關卡的模型，結論保持「無合格預設模型」；不為湊候選數量而放寬口音要求。
+P0-B2 已完成六句人工口音初篩；R1 確認兩句多音字的 g2pw 語境讀音未被明示送入模型；R2 已按核准範圍完成固定條件的注音 A/B 生成，等待人工盲聽與解盲。正式品質未核准前，不啟動效能、語速、離線、平台與字幕時間軸關卡。授權使用情境、效能與語音起點容許值仍須人工核准。若沒有通過全部必要關卡的模型，結論保持「無合格預設模型」；不為湊候選數量而放寬口音要求。
