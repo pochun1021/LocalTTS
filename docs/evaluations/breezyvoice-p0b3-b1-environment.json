@@ -1,0 +1,24 @@
+{
+  "baseline_head": "56be0a20f1e9c24645626fba7f12fbb2eac4590b",
+  "hardware": {
+    "machine": "Mac mini",
+    "cpu": "Apple M4",
+    "logical_cpu_count": 10,
+    "memory_bytes": 34359738368,
+    "architecture": "arm64"
+  },
+  "operating_system": {
+    "name": "macOS",
+    "version": "27.2.1",
+    "build": "26B131"
+  },
+  "execution": {
+    "device": "CPU; upstream CustomCosyVoiceModel chooses CUDA if available, otherwise CPU; no MPS path",
+    "tn_python": "models/breezyvoice-p0b3-a1/tn-py310/bin/python",
+    "model_python": "models/breezyvoice-p0b2/.venv/bin/python",
+    "tn_packages": "breezyvoice-p0b3-b1-tn-packages.txt",
+    "model_packages": "breezyvoice-p0b3-b1-model-packages.txt",
+    "tn_fst_cache": "models/breezyvoice-p0b3-a1/fst-cache-a2/zh-preserve",
+    "model_cache": "models/breezyvoice-p0b2/hf-cache"
+  }
+}

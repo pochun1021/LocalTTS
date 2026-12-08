@@ -1,0 +1,191 @@
+{
+  "baseline_head": "56be0a20f1e9c24645626fba7f12fbb2eac4590b",
+  "fixture_sha256": "eb2258f295a41a5fbefbf56b36918675d78338aa40671e1f5750b0d814ca943b",
+  "python": "/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b3-a1/tn-py310/bin/python",
+  "python_version": "3.10.22",
+  "versions": {
+    "WeTextProcessing": "1.0.3",
+    "pynini": "2.1.5",
+    "Cython": "0.29.37"
+  },
+  "options": {
+    "remove_erhua": false,
+    "full_to_half": false,
+    "traditional_to_simple": false
+  },
+  "cache_dir": "models/breezyvoice-p0b3-a1/fst-cache-a2/zh-preserve",
+  "timings_ms": {
+    "module_import": 14.778833,
+    "normalizer_init": 26.853875,
+    "process_until_output": 67.275083
+  },
+  "resources": {
+    "peak_rss_bytes": 35422208,
+    "user_cpu_seconds": 0.085908,
+    "system_cpu_seconds": 0.014433
+  },
+  "rows": [
+    {
+      "id": "tw_terms",
+      "category": "台灣用語",
+      "original_subtitle": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "tts_derived_input": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "protected_terms": [],
+      "seed": 1986,
+      "tn_ms": 1.202333,
+      "rss_high_water_bytes": 35389440
+    },
+    {
+      "id": "tw_daily",
+      "category": "日常對話",
+      "original_subtitle": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "tts_derived_input": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "protected_terms": [],
+      "seed": 1987,
+      "tn_ms": 0.985,
+      "rss_high_water_bytes": 35389440
+    },
+    {
+      "id": "daily_weather",
+      "category": "日常對話",
+      "original_subtitle": "外面好像快下雨了，出門記得帶雨傘。",
+      "tts_derived_input": "外面好像快下雨了，出門記得帶雨傘。",
+      "protected_terms": [],
+      "seed": 1988,
+      "tn_ms": 0.848375,
+      "rss_high_water_bytes": 35389440
+    },
+    {
+      "id": "daily_reply",
+      "category": "日常對話",
+      "original_subtitle": "好，我晚一點再回你電話。",
+      "tts_derived_input": "好，我晚一點再回你電話。",
+      "protected_terms": [],
+      "seed": 1989,
+      "tn_ms": 0.590917,
+      "rss_high_water_bytes": 35389440
+    },
+    {
+      "id": "knowledge_encryption",
+      "category": "知識解說",
+      "original_subtitle": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "tts_derived_input": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "protected_terms": [],
+      "seed": 1990,
+      "tn_ms": 1.399167,
+      "rss_high_water_bytes": 35389440
+    },
+    {
+      "id": "knowledge_earthquake",
+      "category": "知識解說",
+      "original_subtitle": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "tts_derived_input": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "protected_terms": [],
+      "seed": 1991,
+      "tn_ms": 1.363333,
+      "rss_high_water_bytes": 35389440
+    },
+    {
+      "id": "mixed_brand",
+      "category": "中英混讀",
+      "original_subtitle": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "tts_derived_input": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "protected_terms": [
+        "Wi-Fi"
+      ],
+      "seed": 1992,
+      "tn_ms": 1.219167,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "mixed_abbrev",
+      "category": "中英混讀",
+      "original_subtitle": "客服說 API 今天會恢復，請稍後再試。",
+      "tts_derived_input": "客服說 API 今天會恢復，請稍後再試。",
+      "protected_terms": [],
+      "seed": 1993,
+      "tn_ms": 0.973709,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "poly_bank",
+      "category": "多音字",
+      "original_subtitle": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "tts_derived_input": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "protected_terms": [],
+      "seed": 1994,
+      "tn_ms": 0.954209,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "poly_weight",
+      "category": "多音字",
+      "original_subtitle": "這個問題很重要，請重新確認資料。",
+      "tts_derived_input": "這個問題很重要，請重新確認資料。",
+      "protected_terms": [],
+      "seed": 1995,
+      "tn_ms": 0.791584,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "poly_music",
+      "category": "多音字",
+      "original_subtitle": "這首樂曲很好聽，大家都聽得很快樂。",
+      "tts_derived_input": "這首樂曲很好聽，大家都聽得很快樂。",
+      "protected_terms": [],
+      "seed": 1996,
+      "tn_ms": 0.8305,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "numbers_date",
+      "category": "數字日期",
+      "original_subtitle": "會議訂在2026年12月7日，上午9點30分開始。",
+      "tts_derived_input": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "protected_terms": [],
+      "seed": 1997,
+      "tn_ms": 1.574084,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "numbers_price",
+      "category": "數字金額",
+      "original_subtitle": "票價是新台幣1,280元，折扣後是980元。",
+      "tts_derived_input": "票價是新台幣一千兩百八十元，折扣後是九百八十元。",
+      "protected_terms": [],
+      "seed": 1998,
+      "tn_ms": 1.321083,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "srt_short",
+      "category": "短句",
+      "original_subtitle": "請稍等。",
+      "tts_derived_input": "請稍等。",
+      "protected_terms": [],
+      "seed": 1999,
+      "tn_ms": 0.234584,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "srt_tight",
+      "category": "短句",
+      "original_subtitle": "下一站是台北車站，請準備下車。",
+      "tts_derived_input": "下一站是台北車站，請準備下車。",
+      "protected_terms": [],
+      "seed": 2000,
+      "tn_ms": 0.740167,
+      "rss_high_water_bytes": 35405824
+    },
+    {
+      "id": "long_explanation",
+      "category": "長句",
+      "original_subtitle": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "tts_derived_input": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "protected_terms": [],
+      "seed": 2001,
+      "tn_ms": 2.482333,
+      "rss_high_water_bytes": 35422208
+    }
+  ]
+}

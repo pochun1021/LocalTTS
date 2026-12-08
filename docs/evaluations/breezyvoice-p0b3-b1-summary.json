@@ -1,0 +1,41 @@
+{
+  "baseline_head": "56be0a20f1e9c24645626fba7f12fbb2eac4590b",
+  "case_count": 16,
+  "cold_start_definition": "TN process wall plus model process setup and first frontend/g2pW/TTS/WAV; excludes first WAV verification and manifest write",
+  "warm_definition": "same loaded model and g2pW converter; cases 2-16",
+  "memory_definition": "maximum of sequential TN and model child-process peak RSS; controller shell excluded",
+  "tn_process": {
+    "wall_seconds": 0.11,
+    "peak_rss_bytes": 35520512
+  },
+  "model_process": {
+    "wall_seconds": 938.6,
+    "peak_rss_bytes": 10550329344
+  },
+  "full_workflow_wall_seconds": 938.71,
+  "full_workflow_peak_rss_bytes": 10550329344,
+  "total_audio_seconds": 95.16698412698413,
+  "warm_audio_seconds": 90.4649433106576,
+  "stage_sums_ms": {
+    "tn": 17.510545,
+    "frontend_cleanup": 0.359709,
+    "g2pw": 2380.538208,
+    "tts_inference": 927591.188459,
+    "wav_write": 12.737376,
+    "wav_read_verify": 2.738833,
+    "warm_pipeline": 930002.3342970002
+  },
+  "model_setup_ms": {
+    "imports": 1543.974125,
+    "model_load": 3476.387708,
+    "g2pw_converter_init": 508.709875,
+    "reference_prompt_prep": 1006.886041,
+    "process_until_first_inference": 8163.848375
+  },
+  "cold_first_audio_ms": 58377.806542,
+  "rtf_cold_first_audio": 12.415418926032986,
+  "rtf_inference_all": 9.746985227789583,
+  "rtf_warm_inference_15": 9.700471738576951,
+  "rtf_warm_pipeline_15": 9.726388384232152,
+  "rtf_full_workflow_wall": 9.86381998558924
+}

@@ -1,0 +1,22 @@
+2026-12-08 21:56:47,404 WETEXT INFO found existing fst: models/breezyvoice-p0b3-a1/fst-cache-a2/zh-preserve/zh_tn_tagger.fst
+2026-12-08 21:56:47,404 WETEXT INFO                     models/breezyvoice-p0b3-a1/fst-cache-a2/zh-preserve/zh_tn_verbalizer.fst
+2026-12-08 21:56:47,404 WETEXT INFO skip building fst for zh_normalizer ...
+TN: 16 cases, init=26.854 ms, peak=35422208 B
+        0.11 real         0.09 user         0.01 sys
+            35520512  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4407  page reclaims
+                   7  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                  11  involuntary context switches
+          1732580008  instructions retired
+           430698296  cycles elapsed
+            21217856  peak memory footprint

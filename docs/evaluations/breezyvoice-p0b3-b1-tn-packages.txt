@@ -1,0 +1,9 @@
+Cython==0.29.37
+WeTextProcessing==1.0.3
+importlib_resources==7.1.0
+packaging==26.4
+pip==26.2.1
+pynini==2.1.5
+setuptools==84.0.0
+wheel==0.48.0
+zipp==4.1.0

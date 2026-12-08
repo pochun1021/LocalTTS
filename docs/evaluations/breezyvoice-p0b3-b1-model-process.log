@@ -1,0 +1,63 @@
+failed to import ttsfrd, use WeTextProcessing instead
+model /Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/checkpoint
+/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/lib/python3.10/site-packages/torch/_jit_internal.py:739: FutureWarning: ignore(True) has been deprecated. TorchScript will now drop the function call on compilation. Use torch.jit.unused now. {}
+  warnings.warn(
+/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/lib/python3.10/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/lib/python3.10/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/cosyvoice/dataset/processor.py:24: UserWarning: torchaudio._backend.set_audio_backend has been deprecated. With dispatcher enabled, this function is no-op. You can remove the function call.
+  torchaudio.set_audio_backend('soundfile')
+/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Synthesizing: 這杯珍珠奶茶半糖去冰，總共八十五元。
+B1 1/16 tw_terms: inference=50038.6 ms, RTF=10.642
+Synthesizing: 等一下搭捷運到台北車站，再去超商領包裹。
+B1 2/16 tw_daily: inference=54244.0 ms, RTF=9.713
+Synthesizing: 外面好像快下雨了，出門記得帶雨傘。
+B1 3/16 daily_weather: inference=50576.4 ms, RTF=9.878
+Synthesizing: 好，我晚一點再回你電話。
+B1 4/16 daily_reply: inference=39507.5 ms, RTF=12.241
+Synthesizing: 加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。
+B1 5/16 knowledge_encryption: inference=69340.7 ms, RTF=8.954
+Synthesizing: 地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃[:ㄏㄨㄤ4]。
+B1 6/16 knowledge_earthquake: inference=80351.9 ms, RTF=8.651
+Synthesizing: 請打開iPhone的Wi-Fi，確認App已更新。
+B1 7/16 mixed_brand: inference=52021.3 ms, RTF=9.891
+Synthesizing: 客服說API今天會恢復，請稍後再試。
+B1 8/16 mixed_abbrev: inference=48077.7 ms, RTF=10.276
+Synthesizing: 我明天要去銀行辦事，順道走過行人穿越道。
+B1 9/16 poly_bank: inference=64441.9 ms, RTF=8.895
+Synthesizing: 這個問題很重要，請重新確認資料。
+B1 10/16 poly_weight: inference=46673.7 ms, RTF=10.635
+Synthesizing: 這首樂曲很好聽，大家都聽得很快樂。
+B1 11/16 poly_music: inference=47591.6 ms, RTF=10.759
+Synthesizing: 會議訂在二零二六年十二月七日，上午九點三十分開始。
+B1 12/16 numbers_date: inference=60794.8 ms, RTF=9.317
+Synthesizing: 票價是新台幣一千兩百八十元，折扣後是九百八十元。
+B1 13/16 numbers_price: inference=69904.5 ms, RTF=9.335
+Synthesizing: 請稍等。
+B1 14/16 srt_short: inference=29366.7 ms, RTF=21.805
+Synthesizing: 下一站是台北車站，請準備下車。
+B1 15/16 srt_tight: inference=51662.6 ms, RTF=10.045
+Synthesizing: 如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。
+B1 16/16 long_explanation: inference=112997.2 ms, RTF=8.690
+      938.60 real      1087.31 user        23.98 sys
+         10550329344  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            16340902  page reclaims
+                 170  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4283  voluntary context switches
+              371846  involuntary context switches
+      16408128847439  instructions retired
+       4166326146609  cycles elapsed
+         10441614216  peak memory footprint
