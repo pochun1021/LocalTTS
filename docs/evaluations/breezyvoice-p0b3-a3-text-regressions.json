@@ -1,0 +1,302 @@
+{
+  "baseline_head": "bde1649b36b892db35d1c040945c218deff67392",
+  "r4_fixture_sha256": "eb2258f295a41a5fbefbf56b36918675d78338aa40671e1f5750b0d814ca943b",
+  "python_executable": "/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b3-a1/tn-py310/bin/python",
+  "versions": {
+    "WeTextProcessing": "1.0.3",
+    "pynini": "2.1.5"
+  },
+  "options": {
+    "remove_erhua": false,
+    "full_to_half": false,
+    "traditional_to_simple": false
+  },
+  "cache_dir": "models/breezyvoice-p0b3-a1/fst-cache-a2/zh-preserve",
+  "repeat_initialization": "PASS: fresh build then reload, all R4 and boundary outputs identical",
+  "r4": [
+    {
+      "id": "tw_terms",
+      "category": "台灣用語",
+      "original_subtitle": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "official_upstream_default_a1": "这杯珍珠奶茶半糖去冰，总共八十五元。",
+      "official_no_conversion": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "adapted": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "tw_daily",
+      "category": "日常對話",
+      "original_subtitle": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "official_upstream_default_a1": "等一下搭捷运到台北车站，再去超商领包裹。",
+      "official_no_conversion": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "adapted": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "daily_weather",
+      "category": "日常對話",
+      "original_subtitle": "外面好像快下雨了，出門記得帶雨傘。",
+      "official_upstream_default_a1": "外面好像快下雨了，出门记得带雨伞。",
+      "official_no_conversion": "外面好像快下雨了，出門記得帶雨傘。",
+      "adapted": "外面好像快下雨了，出門記得帶雨傘。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "daily_reply",
+      "category": "日常對話",
+      "original_subtitle": "好，我晚一點再回你電話。",
+      "official_upstream_default_a1": "好，我晚一点再回你电话。",
+      "official_no_conversion": "好，我晚一點再回你電話。",
+      "adapted": "好，我晚一點再回你電話。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "knowledge_encryption",
+      "category": "知識解說",
+      "original_subtitle": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "official_upstream_default_a1": "加密会将原本可读的讯息转成密文，只有持有金钥的人才能解开。",
+      "official_no_conversion": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "adapted": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "knowledge_earthquake",
+      "category": "知識解說",
+      "original_subtitle": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "official_upstream_default_a1": "地震规模描述释放的能量，震度则表示各地实际感受到的摇晃。",
+      "official_no_conversion": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "adapted": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "mixed_brand",
+      "category": "中英混讀",
+      "original_subtitle": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "official_upstream_default_a1": "请打开 iPhone 的 Wi减Fi，确认 App 已更新。",
+      "official_no_conversion": "請打開 iPhone 的 Wi减Fi，確認 App 已更新。",
+      "adapted": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "protected_terms": [
+        "Wi-Fi"
+      ],
+      "differences": [
+        {
+          "operation": "replace",
+          "official": "减",
+          "adapted": "-"
+        }
+      ]
+    },
+    {
+      "id": "mixed_abbrev",
+      "category": "中英混讀",
+      "original_subtitle": "客服說 API 今天會恢復，請稍後再試。",
+      "official_upstream_default_a1": "客服说 API 今天会恢复，请稍后再试。",
+      "official_no_conversion": "客服說 API 今天會恢復，請稍後再試。",
+      "adapted": "客服說 API 今天會恢復，請稍後再試。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "poly_bank",
+      "category": "多音字",
+      "original_subtitle": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "official_upstream_default_a1": "我明天要去银行办事，顺道走过行人穿越道。",
+      "official_no_conversion": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "adapted": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "poly_weight",
+      "category": "多音字",
+      "original_subtitle": "這個問題很重要，請重新確認資料。",
+      "official_upstream_default_a1": "这个问题很重要，请重新确认资料。",
+      "official_no_conversion": "這個問題很重要，請重新確認資料。",
+      "adapted": "這個問題很重要，請重新確認資料。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "poly_music",
+      "category": "多音字",
+      "original_subtitle": "這首樂曲很好聽，大家都聽得很快樂。",
+      "official_upstream_default_a1": "这首乐曲很好听，大家都听得很快乐。",
+      "official_no_conversion": "這首樂曲很好聽，大家都聽得很快樂。",
+      "adapted": "這首樂曲很好聽，大家都聽得很快樂。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "numbers_date",
+      "category": "數字日期",
+      "original_subtitle": "會議訂在2026年12月7日，上午9點30分開始。",
+      "official_upstream_default_a1": "会议订在二零二六年十二月七日，上午九点三十分开始。",
+      "official_no_conversion": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "adapted": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "numbers_price",
+      "category": "數字金額",
+      "original_subtitle": "票價是新台幣1,280元，折扣後是980元。",
+      "official_upstream_default_a1": "票价是新台币一千两百八十元，折扣后是九百八十元。",
+      "official_no_conversion": "票價是新台幣一千两百八十元，折扣後是九百八十元。",
+      "adapted": "票價是新台幣一千兩百八十元，折扣後是九百八十元。",
+      "protected_terms": [],
+      "differences": [
+        {
+          "operation": "replace",
+          "official": "两",
+          "adapted": "兩"
+        }
+      ]
+    },
+    {
+      "id": "srt_short",
+      "category": "短句",
+      "original_subtitle": "請稍等。",
+      "official_upstream_default_a1": "请稍等。",
+      "official_no_conversion": "請稍等。",
+      "adapted": "請稍等。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "srt_tight",
+      "category": "短句",
+      "original_subtitle": "下一站是台北車站，請準備下車。",
+      "official_upstream_default_a1": "下一站是台北车站，请准备下车。",
+      "official_no_conversion": "下一站是台北車站，請準備下車。",
+      "adapted": "下一站是台北車站，請準備下車。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "long_explanation",
+      "category": "長句",
+      "original_subtitle": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "official_upstream_default_a1": "如果你想在手机上观看字幕，请先确认网路连线稳定，再打开影片设定选择繁体中文，最后检查声音和画面是否同步。",
+      "official_no_conversion": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "adapted": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "protected_terms": [],
+      "differences": []
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "usb_c",
+      "original_subtitle": "請連接 USB-C 線。",
+      "official_no_conversion": "請連接 USB减C 線。",
+      "adapted": "請連接 USB-C 線。",
+      "protected_terms": [
+        "USB-C"
+      ],
+      "differences": [
+        {
+          "operation": "replace",
+          "official": "减",
+          "adapted": "-"
+        }
+      ]
+    },
+    {
+      "id": "gpt_4",
+      "original_subtitle": "請用 GPT-4 整理資料。",
+      "official_no_conversion": "請用 GPT负四 整理資料。",
+      "adapted": "請用 GPT-4 整理資料。",
+      "protected_terms": [
+        "GPT-4"
+      ],
+      "differences": [
+        {
+          "operation": "replace",
+          "official": "负四",
+          "adapted": "-4"
+        }
+      ]
+    },
+    {
+      "id": "all_terms",
+      "original_subtitle": "Wi-Fi USB-C GPT-4",
+      "official_no_conversion": "Wi减Fi USB减C GPT负四",
+      "adapted": "Wi-Fi USB-C GPT-4",
+      "protected_terms": [
+        "Wi-Fi",
+        "USB-C",
+        "GPT-4"
+      ],
+      "differences": [
+        {
+          "operation": "replace",
+          "official": "减",
+          "adapted": "-"
+        },
+        {
+          "operation": "replace",
+          "official": "减",
+          "adapted": "-"
+        },
+        {
+          "operation": "replace",
+          "official": "负四",
+          "adapted": "-4"
+        }
+      ]
+    },
+    {
+      "id": "math_minus",
+      "original_subtitle": "算式 3-2=1。",
+      "official_no_conversion": "算式 三减二等于一。",
+      "adapted": "算式 三减二等于一。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "negative",
+      "original_subtitle": "溫度是-5度。",
+      "official_no_conversion": "溫度是负五度。",
+      "adapted": "溫度是负五度。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "range_hyphen",
+      "original_subtitle": "範圍是3-5公里。",
+      "official_no_conversion": "範圍是三到五公里。",
+      "adapted": "範圍是三到五公里。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "range_wave",
+      "original_subtitle": "範圍是3～5公里。",
+      "official_no_conversion": "範圍是三～五公里。",
+      "adapted": "範圍是三～五公里。",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "math_variable",
+      "original_subtitle": "A-2=3",
+      "official_no_conversion": "A负二等于三",
+      "adapted": "A负二等于三",
+      "protected_terms": [],
+      "differences": []
+    },
+    {
+      "id": "near_match",
+      "original_subtitle": "Wi-FiX USB-C2 GPT-40",
+      "official_no_conversion": "Wi减FiX USB减C二 GPT负四十",
+      "adapted": "Wi减FiX USB减C二 GPT负四十",
+      "protected_terms": [],
+      "differences": []
+    }
+  ]
+}

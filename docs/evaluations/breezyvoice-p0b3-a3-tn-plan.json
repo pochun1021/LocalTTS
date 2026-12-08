@@ -1,0 +1,66 @@
+{
+  "baseline_head": "1f442186331ecfb9499adaa006cee162e28ec6d6",
+  "fixture_sha256": "eb2258f295a41a5fbefbf56b36918675d78338aa40671e1f5750b0d814ca943b",
+  "tn_versions": {
+    "WeTextProcessing": "1.0.3",
+    "pynini": "2.1.5",
+    "Cython": "0.29.37"
+  },
+  "tn_options": {
+    "remove_erhua": false,
+    "full_to_half": false,
+    "traditional_to_simple": false
+  },
+  "rows": [
+    {
+      "id": "tw_terms",
+      "category": "台灣用語",
+      "original_subtitle": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "official_tn": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "tts_derived_input": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "protected_terms": []
+    },
+    {
+      "id": "daily_weather",
+      "category": "日常對話",
+      "original_subtitle": "外面好像快下雨了，出門記得帶雨傘。",
+      "official_tn": "外面好像快下雨了，出門記得帶雨傘。",
+      "tts_derived_input": "外面好像快下雨了，出門記得帶雨傘。",
+      "protected_terms": []
+    },
+    {
+      "id": "daily_reply",
+      "category": "日常對話",
+      "original_subtitle": "好，我晚一點再回你電話。",
+      "official_tn": "好，我晚一點再回你電話。",
+      "tts_derived_input": "好，我晚一點再回你電話。",
+      "protected_terms": []
+    },
+    {
+      "id": "mixed_brand",
+      "category": "中英混讀",
+      "original_subtitle": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "official_tn": "請打開 iPhone 的 Wi减Fi，確認 App 已更新。",
+      "tts_derived_input": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "protected_terms": [
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "numbers_date",
+      "category": "數字日期",
+      "original_subtitle": "會議訂在2026年12月7日，上午9點30分開始。",
+      "official_tn": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "tts_derived_input": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "protected_terms": []
+    },
+    {
+      "id": "numbers_price",
+      "category": "數字金額",
+      "original_subtitle": "票價是新台幣1,280元，折扣後是980元。",
+      "official_tn": "票價是新台幣一千两百八十元，折扣後是九百八十元。",
+      "tts_derived_input": "票價是新台幣一千兩百八十元，折扣後是九百八十元。",
+      "protected_terms": []
+    }
+  ]
+}

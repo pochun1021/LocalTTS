@@ -1,0 +1,2 @@
+WeTextProcessing==1.0.3
+Cython==0.29.37

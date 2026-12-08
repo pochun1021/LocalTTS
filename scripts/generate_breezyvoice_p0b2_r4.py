@@ -27,6 +27,7 @@ def main():
     parser.add_argument("--g2pw-model", type=Path, required=True)
     parser.add_argument("--bert-tokenizer", type=Path, required=True)
     parser.add_argument("--fixtures", type=Path, default=Path("tests/fixtures/breezyvoice_p0b2_r4.json"))
+    parser.add_argument("--tn-plan", type=Path, help="A3 TN-derived inputs; skips the R4 spoken-text overrides")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -54,6 +55,26 @@ def main():
     for case in cases:
         if any(char.isdigit() for char in case["text"]) and "spoken_text" not in case:
             parser.error(f"digit case needs explicit spoken text: {case['id']}")
+    tn_plan = None
+    if args.tn_plan:
+        tn_plan = json.loads(args.tn_plan.read_text(encoding="utf-8"))
+        if tn_plan["baseline_head"] != "1f442186331ecfb9499adaa006cee162e28ec6d6" or tn_plan["fixture_sha256"] != sha256(args.fixtures):
+            parser.error("A3 baseline or fixture mismatch")
+        by_id = {case["id"]: case for case in cases}
+        expected_ids = {"tw_terms", "daily_weather", "daily_reply", "mixed_brand", "numbers_date", "numbers_price"}
+        if len(tn_plan["rows"]) != 6 or {row["id"] for row in tn_plan["rows"]} != expected_ids:
+            parser.error("A3 plan must contain the six approved cases")
+        if tn_plan["tn_versions"] != {"WeTextProcessing": "1.0.3", "pynini": "2.1.5", "Cython": "0.29.37"}:
+            parser.error("A3 TN versions changed")
+        if tn_plan["tn_options"] != {"remove_erhua": False, "full_to_half": False, "traditional_to_simple": False}:
+            parser.error("A3 TN options changed")
+        for row in tn_plan["rows"]:
+            if row["id"] not in by_id or row["original_subtitle"] != by_id[row["id"]]["text"]:
+                parser.error(f"A3 source subtitle mismatch: {row['id']}")
+        tn_inputs = {row["id"]: row["tts_derived_input"] for row in tn_plan["rows"]}
+        cases_and_seeds = [(by_id[row["id"]], SEEDS[list(by_id).index(row["id"])]) for row in tn_plan["rows"]]
+    else:
+        cases_and_seeds = list(zip(cases, SEEDS))
 
     install_identity_normalizer()
     sys.path[:0] = [str(source), str(source / "third_party/Matcha-TTS")]
@@ -72,8 +93,10 @@ def main():
     prompt_model_text = get_bopomofo_rare(cosyvoice.frontend.text_normalize_new(PROMPT_TEXT, split=False), converter)
     tokenizer, allowed_special = cosyvoice.frontend.tokenizer, cosyvoice.frontend.allowed_special
     planned = []
-    for case, seed in zip(cases, SEEDS):
-        spoken_text = case.get("spoken_text", case["text"])
+    for case, seed in cases_and_seeds:
+        spoken_text = tn_inputs[case["id"]] if tn_plan else case.get("spoken_text", case["text"])
+        # Identity TN prevents a second linguistic pass; the upstream frontend
+        # still applies its established spacing and punctuation cleanup.
         normalized = cosyvoice.frontend.text_normalize_new(spoken_text, split=False)
         model_text = get_bopomofo_rare(normalized, converter)
         planned.append({
@@ -92,9 +115,10 @@ def main():
         "prompt_audio_sha256": PROMPT_SHA256, "prompt_text": PROMPT_TEXT,
         "prompt_model_text": prompt_model_text,
         "prompt_text_token_ids": tokenizer.encode(prompt_model_text, allowed_special=allowed_special),
-        "fixture_sha256": sha256(args.fixtures), "seed_schedule": list(SEEDS),
+        "fixture_sha256": sha256(args.fixtures), "seed_schedule": [seed for _, seed in cases_and_seeds],
         "speed": "upstream default; no speed parameter or post-processing",
-        "normalization": "existing identity fallback; explicit spoken text only for Arabic numerals",
+        "normalization": "official TN plus reviewed A2 adapter; identity TN in upstream frontend, with its spacing and punctuation cleanup" if tn_plan else "existing identity fallback; explicit spoken text only for Arabic numerals",
+        "tn_plan_sha256": sha256(args.tn_plan) if tn_plan else None,
         "bopomofo": "upstream get_bopomofo_rare default; no blanket annotation",
         "pcm_definition": "soundfile decoded float32, always_2d, C-order bytes",
         "python_executable": sys.executable, "torch_version": torch.__version__,
