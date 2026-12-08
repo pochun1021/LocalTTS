@@ -42,4 +42,4 @@ Write-Host "Probe exit code: $probeExitCode"
 
 驗證 JSON 必須有 NVIDIA Driver 查詢、GPU 名稱與 compute capability、Python／PyTorch／CUDA 版本、實際 ONNX session provider、模型載入與 Frontend／LLM／Flow／HiFT 的裝置、dtype、同步後耗時、峰值 VRAM allocated／reserved 與 Windows process RAM working set。`full_rtf` 定義為固定 TN 耗時加文字 Frontend、完整模型推論、WAV 寫入，再除以音訊長度；一次性模型／prompt 初始化另列。成功時 WAV 必須是 22050 Hz、長度大於零、有限數值且非靜音。單句成功只建立相容性證據；效能代表性及語音品質仍需人工審查，不能據此宣稱模型在 Windows 上全面可用。
 
-此階段不執行 16 句 benchmark、不修改模型演算法、不導入半精度，也不繼續 Hybrid MPS 研究。
+本文件保留原 P0-B3-B2-D 單句探針與基準 HEAD 的歷史契約。後續 MVP 連續測試已另見 [Windows 部署與驗證](../windows-deployment.md)：單句通過後直接執行 16 句及完整 SRT，不需逐階段程式碼審查。新流程不修改模型演算法、不導入半精度，也不繼續 Hybrid MPS 研究。

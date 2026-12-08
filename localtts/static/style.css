@@ -1,0 +1,14 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.5; color: #17233b; background: #f7f9fc; }
+main { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
+form, section { background: white; border: 1px solid #b7c2d3; border-radius: .5rem; padding: 1.5rem; margin-block: 1.5rem; }
+label { display: block; font-weight: 650; margin-block-end: .5rem; }
+input, button { font: inherit; min-height: 3rem; }
+input { display: block; max-width: 100%; }
+button { padding: .5rem 1.25rem; background: #174899; color: white; border: 0; border-radius: .25rem; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #0b57d0; outline-offset: 3px; }
+progress { inline-size: 100%; }
+#hint { color: #40536e; }
+#issues { padding-inline-start: 1.5rem; }
+#download { display: inline-block; padding: .5rem 0; }
+#download[hidden] { display: none; }

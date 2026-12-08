@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="localtts-token" content="__TOKEN__">
+<title>LocalTTS 本機字幕配音</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <h1>LocalTTS</h1>
+  <p>選擇 UTF-8 SRT 字幕，依原時間軸產生單一 WAV。語音超出字幕區間時會列出全部超時段。</p>
+  <form id="upload" action="/jobs" method="post">
+    <label for="srt">SRT 字幕檔</label>
+    <input id="srt" name="srt" type="file" accept=".srt,text/plain" required aria-describedby="hint">
+    <p id="hint">僅在本機處理；檔案上限 1 MiB，時間軸上限 10 分鐘。</p>
+    <button type="submit">開始生成</button>
+  </form>
+  <section aria-labelledby="progress-title">
+    <h2 id="progress-title">處理狀態</h2>
+    <p id="status" role="status">尚未開始</p>
+    <label for="progress">已處理段落</label>
+    <progress id="progress" max="1" value="0"></progress>
+    <p>已處理 <output id="processed">0</output>／<output id="total">0</output> 段；超時 <output id="overflows">0</output> 段</p>
+    <ul id="issues"></ul>
+    <a id="download" href="/download" download="localtts.wav" hidden>下載完整 WAV</a>
+  </section>
+</main>
+<script src="/app.js" defer></script>
+</html>
