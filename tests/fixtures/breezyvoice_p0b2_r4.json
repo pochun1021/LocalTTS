@@ -1,0 +1,18 @@
+[
+  {"id":"tw_terms","category":"台灣用語","text":"這杯珍珠奶茶半糖去冰，總共八十五元。"},
+  {"id":"tw_daily","category":"日常對話","text":"等一下搭捷運到台北車站，再去超商領包裹。"},
+  {"id":"daily_weather","category":"日常對話","text":"外面好像快下雨了，出門記得帶雨傘。"},
+  {"id":"daily_reply","category":"日常對話","text":"好，我晚一點再回你電話。"},
+  {"id":"knowledge_encryption","category":"知識解說","text":"加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。"},
+  {"id":"knowledge_earthquake","category":"知識解說","text":"地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。"},
+  {"id":"mixed_brand","category":"中英混讀","text":"請打開 iPhone 的 Wi-Fi，確認 App 已更新。"},
+  {"id":"mixed_abbrev","category":"中英混讀","text":"客服說 API 今天會恢復，請稍後再試。"},
+  {"id":"poly_bank","category":"多音字","text":"我明天要去銀行辦事，順道走過行人穿越道。"},
+  {"id":"poly_weight","category":"多音字","text":"這個問題很重要，請重新確認資料。"},
+  {"id":"poly_music","category":"多音字","text":"這首樂曲很好聽，大家都聽得很快樂。"},
+  {"id":"numbers_date","category":"數字日期","text":"會議訂在2026年12月7日，上午9點30分開始。","spoken_text":"會議訂在二零二六年十二月七日，上午九點三十分開始。"},
+  {"id":"numbers_price","category":"數字金額","text":"票價是新台幣1,280元，折扣後是980元。","spoken_text":"票價是新台幣一千兩百八十元，折扣後是九百八十元。"},
+  {"id":"srt_short","category":"短句","text":"請稍等。"},
+  {"id":"srt_tight","category":"短句","text":"下一站是台北車站，請準備下車。"},
+  {"id":"long_explanation","category":"長句","text":"如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。"}
+]
