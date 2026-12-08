@@ -1,0 +1,521 @@
+{
+  "baseline_head": "b9a1a64cef11529495206c0152941107afc81903",
+  "case": {
+    "id": "tw_terms",
+    "category": "台灣用語",
+    "text": "這杯珍珠奶茶半糖去冰，總共八十五元。"
+  },
+  "tn_row": {
+    "id": "tw_terms",
+    "category": "台灣用語",
+    "original_subtitle": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+    "tts_derived_input": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+    "protected_terms": [],
+    "seed": 1986,
+    "tn_ms": 1.202333,
+    "rss_high_water_bytes": 35389440
+  },
+  "fixture_sha256": "eb2258f295a41a5fbefbf56b36918675d78338aa40671e1f5750b0d814ca943b",
+  "tn_plan_sha256": "786187c2bd76a6f02496ec4e5b701d42c78e1513b0777eb4906ef26b18fbc947",
+  "source_revision": "d592c9d3e8927a0f53f68616387060dcd32a05ea",
+  "source_file_sha256": "16623c98c1ec1efc8fbb1e2421d876b337ea20b4f020a8bb216ffb71171bba51",
+  "model_files_sha256": {
+    "campplus.onnx": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+    "cosyvoice.yaml": "5bcbc8cd884a89e921eee20b6c478393b942fe5f007d05846e992be54842b43d",
+    "flow.pt": "fd80b089444a95e52956c57cdf177d7f6017a5af13b8a697717628a1d2be6b55",
+    "hift.pt": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012",
+    "llm.pt": "310c74da4315729c6069c0d0efdfb5bc9b433dc75c890f6ebaf0d18373bda52f",
+    "speech_tokenizer_v1.onnx": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e",
+    "spk2info.pt": "652d571b2efec1be6dc14345c2bae52eb41affe4b5d3fa4174548e059bd633b4"
+  },
+  "prompt_audio_sha256": "ccc4fd149dfa0c6126f178f496193b6c8fee56f3e49af0e67950440a91164624",
+  "torch": "2.3.1",
+  "python": "/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "requested_device": "mps",
+  "mps_fallback": "1",
+  "stages": [
+    {
+      "name": "load_llm",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5770854400,
+        "mps_allocated_bytes": 0,
+        "mps_driver_bytes": 475136
+      },
+      "status": "PASS",
+      "elapsed_ms": 561.334459,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1242874112,
+        "mps_driver_bytes": 2156363776
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            51866,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "name": "load_flow",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1242874112,
+        "mps_driver_bytes": 2156363776
+      },
+      "status": "PASS",
+      "elapsed_ms": 798.29725,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1662376192,
+        "mps_driver_bytes": 2508668928
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            4096,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "name": "load_hift",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1662376192,
+        "mps_driver_bytes": 2508668928
+      },
+      "status": "PASS",
+      "elapsed_ms": 140.131041,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "construct_and_load",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 2751987712,
+        "mps_allocated_bytes": 0,
+        "mps_driver_bytes": 475136
+      },
+      "status": "PASS",
+      "elapsed_ms": 4657.513875,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "outputs": []
+    },
+    {
+      "name": "g2pw_init",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "status": "PASS",
+      "elapsed_ms": 506.232125,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "outputs": []
+    },
+    {
+      "name": "prompt_wav",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "status": "PASS",
+      "elapsed_ms": 0.911541,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            274800
+          ]
+        }
+      ]
+    },
+    {
+      "name": "prompt_text",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "status": "PASS",
+      "elapsed_ms": 1025.065083,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "outputs": []
+    },
+    {
+      "name": "text_frontend",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "status": "PASS",
+      "elapsed_ms": 65.554917,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "outputs": []
+    },
+    {
+      "name": "llm",
+      "inputs": [
+        {
+          "name": ".kwargs.text",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1,
+            23
+          ]
+        },
+        {
+          "name": ".kwargs.text_len",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_text",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1,
+            84
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_text_len",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_speech_token",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1,
+            859
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_speech_token_len",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": ".kwargs.embedding",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            192
+          ]
+        }
+      ],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744225536,
+        "mps_driver_bytes": 2533834752
+      },
+      "status": "PASS",
+      "elapsed_ms": 23404.848916,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1826356480,
+        "mps_driver_bytes": 29397237760
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "mps:0",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow",
+      "inputs": [
+        {
+          "name": ".kwargs.token",
+          "device": "mps:0",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            225
+          ]
+        },
+        {
+          "name": ".kwargs.token_len",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_token",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1,
+            859
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_token_len",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_feat",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1479,
+            80
+          ]
+        },
+        {
+          "name": ".kwargs.prompt_feat_len",
+          "device": "mps:0",
+          "dtype": "torch.int32",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": ".kwargs.embedding",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            192
+          ]
+        }
+      ],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1827088640,
+        "mps_driver_bytes": 29397237760
+      },
+      "status": "PASS",
+      "elapsed_ms": 16345.205708,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1848523008,
+        "mps_driver_bytes": 29417783296
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            80,
+            388
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hift",
+      "inputs": [
+        {
+          "name": ".kwargs.mel",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            80,
+            388
+          ]
+        }
+      ],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1847784960,
+        "mps_driver_bytes": 29417783296
+      },
+      "status": "PASS",
+      "elapsed_ms": 1015.721333,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 2033763328,
+        "mps_driver_bytes": 29435527168
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "mps:0",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            99328
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inference_total",
+      "inputs": [],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 1744219648,
+        "mps_driver_bytes": 2533834752
+      },
+      "status": "PASS",
+      "elapsed_ms": 43280.727667,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 2032149504,
+        "mps_driver_bytes": 29435527168
+      },
+      "outputs": [
+        {
+          "name": "",
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            99328
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wav_write",
+      "inputs": [
+        {
+          "name": "",
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            99328
+          ]
+        }
+      ],
+      "memory_before": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 2032149504,
+        "mps_driver_bytes": 29435527168
+      },
+      "status": "PASS",
+      "elapsed_ms": 1.33925,
+      "memory_after": {
+        "peak_rss_bytes": 5882380288,
+        "mps_allocated_bytes": 2032149504,
+        "mps_driver_bytes": 29435527168
+      },
+      "outputs": []
+    }
+  ],
+  "transfers": [
+    {
+      "boundary": "frontend_to_model",
+      "from": "cpu",
+      "to": "mps",
+      "mechanism": "CosyVoiceModel.inference input .to(self.device)"
+    },
+    {
+      "boundary": "model_load",
+      "from": "checkpoint",
+      "to": "mps",
+      "mechanism": "torch.load(map_location=device), then module.to(device)"
+    },
+    {
+      "boundary": "hift_to_wav",
+      "from": "mps",
+      "to": "cpu",
+      "mechanism": "CosyVoiceModel.inference output .cpu()"
+    }
+  ],
+  "status": "FALLBACK_DIAGNOSTIC",
+  "prompt_text": "在密碼學中，加密是將明文資訊改變為難以讀取的密文內容，使之不可讀的方法。只有擁有解密方法的對象，經由解密過程，才能將密文還原為正常可讀的內容。",
+  "prompt_model_text": "在密碼學中，加密是將明文資訊改變為難以讀取的密文內容，使之不可讀的方法。只有擁有解密方法的對象，經由解密過程，才能將密文還原為正常可讀的內容。",
+  "model_text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+  "wav": {
+    "path": "docs/evaluations/breezyvoice-p0b3-b2-b-mps-fallback.wav",
+    "sha256": "3ba8c197e6e379830c73f5040c043f1bfc1e466732ef4f3af0b3314dffad685f",
+    "sample_rate": 22050,
+    "frames": 99328,
+    "channels": 1,
+    "duration_seconds": 4.504671201814059,
+    "finite": true,
+    "peak_abs": 0.31750187277793884,
+    "format": "WAV",
+    "subtype": "FLOAT"
+  }
+}

@@ -64,6 +64,21 @@
 - **WHEN** 預先準備完成且執行期間沒有網路連線
 - **THEN** 有效字幕的語音生成與音訊處理仍可完成
 
+### Requirement: GPU First、CPU Fallback 裝置選擇
+系統 SHALL 以原生 GPU（CUDA／MPS）、僅不相容模型元件使用 CPU 的 Hybrid GPU + CPU、純 CPU 的順序選擇推論方案。裝置可用性 SHALL 依目標平台的模型相容性、效能及語音品質驗證，不得僅憑硬體或框架偵測判定。每次回退 SHALL 明確記錄原因、各模型元件實際執行裝置、CPU／GPU 搬移及其對耗時、記憶體與輸出的影響，不得靜默切換。原生 GPU 失敗的原始證據 SHALL 保留，後續 Hybrid 或 CPU 成功不得標示為原生 GPU 通過。
+
+#### Scenario: 原生 GPU 通過
+- **WHEN** 目標平台的模型載入、LLM、Flow、HiFT、WAV、效能及語音品質均完成驗證
+- **THEN** 系統 MAY 將該模型與裝置組合列為原生 GPU 可用，並記錄元件實際裝置及驗證證據
+
+#### Scenario: 原生 GPU 不相容
+- **WHEN** 任一模型元件在原生 GPU 路徑失敗或不符合效能、語音品質要求
+- **THEN** 系統 SHALL 保留失敗證據並明確標示該組合未通過；僅在另行驗證後才 MAY 使用 Hybrid，若 Hybrid 亦不適用才 MAY 使用純 CPU
+
+#### Scenario: 回退發生
+- **WHEN** 推論使用 Hybrid 或純 CPU 備援
+- **THEN** 系統 SHALL 對使用者或操作紀錄明示所用路徑、回退原因與各元件實際執行裝置，不得將結果標示為原生 GPU
+
 ### Requirement: 語音生成失敗回報
 系統 SHALL 對模型推論失敗指出受影響字幕段，並避免交付部分成功的 WAV 作為完整結果。
 
