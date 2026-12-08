@@ -1,6 +1,8 @@
 # LocalTTS P0-A：台灣華語本機 TTS 模型來源篩選
 
-查核日期：2026-12-07（Asia/Taipei）。本輪只查公開 Hugging Face 模型卡與模型清單；**未下載權重、安裝依賴、執行推論或聽測**。來源聲明不等於本專案的實測結果，也不等於台灣華語口音品質核准。
+來源初查日期：2026-12-07；人工裁決更新：2026-12-08（Asia/Taipei）。下方來源篩選表保留初查時的模型卡證據；後續 PrimeTTS v2.1 的技術實測與人工聽測另見[實測報告](evaluations/primetts-v2.1.md)。來源聲明不等於本專案的實測結果，也不等於台灣華語口音品質核准。
+
+**目前選型結論：無合格預設模型。** PrimeTTS v2.1 人工總評「仍有很重的大陸口音」，台灣華語口音驗收 **FAIL**，正式模型選型 **NO-GO**；與其使用相同權重的 PrismVoice-TW 一併排除。PrimeTTS v1 暫緩。既有 PrimeTTS 技術實測結果保留。P0-B2 BreezyVoice 已產生六句正常語速 WAV，待人工口音聽測；未通過前不進行完整效能、語速或 SRT 時間軸驗證。
 
 ## 必要篩選規則
 
@@ -8,15 +10,15 @@
 
 通過來源篩選只是取得後續驗證資格。台灣華語發音、韻律與自然度仍須由熟悉台灣華語者按核准的評分方式人工聽測；授權、效能、離線與平台支援另行查核。未通過人工核准前，不設定預設模型或宣稱產品支援。
 
-## 通過口音來源篩選，尚未實測
+## 來源初查通過者與後續狀態
 
 | 模型及來源快照 | 可核對的台灣華語口音證據 | 本輪判讀與待查事項 |
 |---|---|---|
-| [Luigi/PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md) · `7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d` | 模型卡直接稱「Taiwan-Mandarin」，v2.1 列三個 Taiwan-Mandarin 聲線，v1 列一個 zh-TW 聲線；有本機 ONNX／CPU 使用範例。 | **符合來源門檻**；v1、v2.1 是同一倉庫的不同版本，不把模型卡的 CER／RTF 當本專案實測。模型卡標示 Apache-2.0；各聲線來源、授權適用情境、Mac mini M4 效能與口音品質仍待核准。 |
-| [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice/blob/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/README.md) · `e33b502e0ac21c16b0ee0d00df66ac3fa737393d` | 模型卡明稱為「specifically adapted for Taiwanese Mandarin」的聲音克隆 TTS，並描述注音輔助與中英切換。文件提供指定本機模型路徑的用法。 | **符合來源門檻**；需釐清生成時所需參考聲音、其權利與實際輸出口音。模型卡標示 Apache-2.0；安裝相依、資產大小、CPU／M4 效能及離線行為未實測。 |
-| [PrismLive/PrismVoice-TW](https://huggingface.co/PrismLive/PrismVoice-TW/blob/f2ce751a6bd50794c7df4c29d3a49cec4b781b9c/README.md) · `f2ce751a6bd50794c7df4c29d3a49cec4b781b9c` | 模型卡明稱「Taiwan Mandarin voice」，列出三個台灣華語聲線及 ONNX 輸入。 | **符合來源門檻，但非獨立聲學候選**：模型卡明示 ONNX 權重是未修改的 PrimeTTS v2.1，另附詞典及英文讀音資料。可評估封裝／前處理差異，不重複計為另一套已驗證口音模型。模型卡標示 Apache-2.0；詞典資料另列 MIT、英文字典 BSD，整體使用權利仍待查。 |
+| [Luigi/PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md) · `7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d` | 模型卡直接稱「Taiwan-Mandarin」，v2.1 列三個 Taiwan-Mandarin 聲線，v1 列一個 zh-TW 聲線；有本機 ONNX／CPU 使用範例。 | **v2.1：人工口音 FAIL，正式選型 NO-GO，已排除。** 技術量測保留於實測報告。**v1：暫緩**，不能把 v2.1 的聽測結果直接推定為 v1 結果。 |
+| [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice/blob/e33b502e0ac21c16b0ee0d00df66ac3fa737393d/README.md) · `e33b502e0ac21c16b0ee0d00df66ac3fa737393d` | 模型卡明稱為「specifically adapted for Taiwanese Mandarin」的聲音克隆 TTS，並描述注音輔助與中英切換。文件提供指定本機模型路徑的用法。 | **P0-B2 聽測素材已備妥**：獨立環境以官方範例參考音訊產生六句正常語速 WAV，詳見[實測紀錄](evaluations/breezyvoice-p0b2.md)；人工口音尚未裁決。模型卡標示 Apache-2.0；參考音訊及整體使用權利仍須確認。 |
+| [PrismLive/PrismVoice-TW](https://huggingface.co/PrismLive/PrismVoice-TW/blob/f2ce751a6bd50794c7df4c29d3a49cec4b781b9c/README.md) · `f2ce751a6bd50794c7df4c29d3a49cec4b781b9c` | 模型卡明稱「Taiwan Mandarin voice」，列出三個台灣華語聲線及 ONNX 輸入。 | **排除**：模型卡明示 ONNX 權重是未修改的 PrimeTTS v2.1；該權重已因人工口音 FAIL 判定 NO-GO。不另將封裝或前處理差異視為獨立通過口音的模型。 |
 
-上述都是**來源聲明**。各模型對繁體輸入、多音字、台灣用語、中英混讀及字幕長度的實際表現皆未驗證；沒有任何 Mac mini M4、Windows 或 Linux 的本專案實測結果。官方在其他硬體上的 RTF 或示例不能推導本專案平台支援或最低硬體需求。
+表中的口音描述是**來源聲明**；PrimeTTS v2.1 的人工裁決與技術量測以實測報告為準。BreezyVoice 的實際輸出口音仍待聽測。官方在其他硬體上的 RTF 或示例不能推導本專案平台支援或最低硬體需求。
 
 ## 排除及相近模型
 
@@ -33,4 +35,4 @@
 
 2026-12-07 查核 Hugging Face 上指定的三個模型卡，並以模型搜尋 API 的 `zh-TW`、`zh_tw`、`Taiwan`、`Taiwanese`、`Mandarin` 等詞與 text-to-speech 篩選查找相近模型，再核對上表模型卡。搜尋不是 Hugging Face 全站或所有模型權重的完備證明；未找到明確口音證據時標示排除，不推論模型實際一定沒有該口音。此次額外辨識的 Matcha 變體是明確反例；Phoonnx 項目因證據不足排除。PrismVoice-TW 與 PrimeTTS v2.1 共享權重，不能用倉庫數量替代獨立模型數量。
 
-後續僅對通過口音來源門檻的候選，依核准的聽測方式與同一組繁體中文／台灣用語／多音字／數字／中英混讀／緊湊字幕語料，記錄原始 WAV、人工評分、載入與生成時間、RTF、記憶體、語速、離線及平台結果。評分方式、授權使用情境、效能與語音起點容許值須先人工核准。若沒有通過全部必要關卡的模型，結論保持「無合格預設模型」；不為湊候選數量而放寬口音要求。
+P0-B2 先用既有共用語料的 5～10 句產生 BreezyVoice 正常語速 WAV，待人工聽測口音。若口音未通過，停止該候選；若通過，再依後續核准範圍查核效能、語速、離線、平台與字幕時間軸。評分方式、授權使用情境、效能與語音起點容許值須先人工核准。若沒有通過全部必要關卡的模型，結論保持「無合格預設模型」；不為湊候選數量而放寬口音要求。
