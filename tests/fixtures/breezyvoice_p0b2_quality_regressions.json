@@ -1,0 +1,20 @@
+[
+  {
+    "id": "daily_reply",
+    "original_text": "好，我晚一點再回你電話。",
+    "seed": 1989,
+    "r4_wav": "docs/evaluations/breezyvoice-p0b2-r4-audio/daily_reply.wav",
+    "r4_pcm_sha256": "93477cba21bdd4e6dcda46065b1513acbf7db03e9881e8d1c6449a8b840c35b6",
+    "observed_issue": "部分語句近似非華語母語者發音",
+    "regression_check": "人工比對同一原文的口音與發音，確認此現象是否仍出現"
+  },
+  {
+    "id": "daily_weather",
+    "original_text": "外面好像快下雨了，出門記得帶雨傘。",
+    "seed": 1988,
+    "r4_wav": "docs/evaluations/breezyvoice-p0b2-r4-audio/daily_weather.wav",
+    "r4_pcm_sha256": "1562530b3de15bb0ce2bbd9e14eb8c749aa6dc0c80b95a21c4ae7bcdad4455ca",
+    "observed_issue": "機械感較重",
+    "regression_check": "人工比對同一原文的韻律與自然度，確認機械感是否仍出現"
+  }
+]
