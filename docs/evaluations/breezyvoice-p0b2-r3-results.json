@@ -1,0 +1,653 @@
+{
+  "baseline_head": "a9c79e1ce57b67e245fc86531019064b2d06e873",
+  "r2_manifest": "outputs/breezyvoice-p0b2/r2-polyphone-ab-20261208/run_manifest.json",
+  "r2_manifest_sha256": "c571776cfe0c99800d5e14750007d0fa98c1ccc20a4e5e890adfda2a1721b1ee",
+  "source_revision": "d592c9d3e8927a0f53f68616387060dcd32a05ea",
+  "model_files_sha256": {
+    "campplus.onnx": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+    "cosyvoice.yaml": "5bcbc8cd884a89e921eee20b6c478393b942fe5f007d05846e992be54842b43d",
+    "flow.pt": "fd80b089444a95e52956c57cdf177d7f6017a5af13b8a697717628a1d2be6b55",
+    "hift.pt": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012",
+    "llm.pt": "310c74da4315729c6069c0d0efdfb5bc9b433dc75c890f6ebaf0d18373bda52f",
+    "speech_tokenizer_v1.onnx": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e",
+    "spk2info.pt": "652d571b2efec1be6dc14345c2bae52eb41affe4b5d3fa4174548e059bd633b4"
+  },
+  "prompt_audio_sha256": "ccc4fd149dfa0c6126f178f496193b6c8fee56f3e49af0e67950440a91164624",
+  "fixture_sha256": "23b14b85297d69ed5444c2b608de40154b9cc2931c5f94e858b4b9759a3d734a",
+  "python_executable": "/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/.venv/bin/python",
+  "torch_version": "2.3.1",
+  "numpy_version": "1.26.4",
+  "soundfile_version": "0.12.1",
+  "seeds": [
+    1986,
+    1988
+  ],
+  "repeats_per_configuration": 2,
+  "pcm_definition": "soundfile decoded float32, always_2d, C-order bytes (mono, 22050 Hz)",
+  "results": [
+    {
+      "case_id": "poly_bank",
+      "group": "A",
+      "seed": 1986,
+      "repeat": 1,
+      "r2_file": "raw/poly_bank_A_r1.wav",
+      "r3_file": "poly_bank_A_seed1986_repeat1.wav",
+      "r2_wav_sha256": "d7c4e65bae71edf21b542e3b9ed867c24399244227c51bc113727843c3a678a3",
+      "r3_wav_sha256": "358c296abbc301f1e764ec3a516462897e8438bb4c288b6e2938ed6b36af5d71",
+      "r2_pcm": {
+        "sha256": "56c05772900e9df454996451589f4c2b0685acab2fb3e9694b0ec99dec4f274b",
+        "sample_rate": 22050,
+        "frames": 99840,
+        "channels": 1,
+        "duration_seconds": 4.527891156462585
+      },
+      "r3_pcm": {
+        "sha256": "56c05772900e9df454996451589f4c2b0685acab2fb3e9694b0ec99dec4f274b",
+        "sample_rate": 22050,
+        "frames": 99840,
+        "channels": 1,
+        "duration_seconds": 4.527891156462585
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 99840,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 399440,
+        "r3_size_bytes": 399440,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "A",
+      "seed": 1986,
+      "repeat": 2,
+      "r2_file": "raw/poly_bank_A_r1.wav",
+      "r3_file": "poly_bank_A_seed1986_repeat2.wav",
+      "r2_wav_sha256": "d7c4e65bae71edf21b542e3b9ed867c24399244227c51bc113727843c3a678a3",
+      "r3_wav_sha256": "da16f137e7a79d193106dacb3b014ce11f7500d115fea80cafe140e327b3730f",
+      "r2_pcm": {
+        "sha256": "56c05772900e9df454996451589f4c2b0685acab2fb3e9694b0ec99dec4f274b",
+        "sample_rate": 22050,
+        "frames": 99840,
+        "channels": 1,
+        "duration_seconds": 4.527891156462585
+      },
+      "r3_pcm": {
+        "sha256": "56c05772900e9df454996451589f4c2b0685acab2fb3e9694b0ec99dec4f274b",
+        "sample_rate": 22050,
+        "frames": 99840,
+        "channels": 1,
+        "duration_seconds": 4.527891156462585
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 99840,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 399440,
+        "r3_size_bytes": 399440,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "B",
+      "seed": 1986,
+      "repeat": 1,
+      "r2_file": "raw/poly_bank_B_r1.wav",
+      "r3_file": "poly_bank_B_seed1986_repeat1.wav",
+      "r2_wav_sha256": "784ca05d1529915f676817df9315ccb3b98fbfd0a6b6445a9839a2ae59659848",
+      "r3_wav_sha256": "f249c2956e3d0b5bae331969bd187dcecced05ef8b8f5e8a3f201922c0d0ca13",
+      "r2_pcm": {
+        "sha256": "d03f50baefcd6cca313b44eb3fbfe916daa7edaeac953a6a9914b9a0c2881cfc",
+        "sample_rate": 22050,
+        "frames": 90880,
+        "channels": 1,
+        "duration_seconds": 4.121541950113379
+      },
+      "r3_pcm": {
+        "sha256": "d03f50baefcd6cca313b44eb3fbfe916daa7edaeac953a6a9914b9a0c2881cfc",
+        "sample_rate": 22050,
+        "frames": 90880,
+        "channels": 1,
+        "duration_seconds": 4.121541950113379
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 90880,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 363600,
+        "r3_size_bytes": 363600,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "B",
+      "seed": 1986,
+      "repeat": 2,
+      "r2_file": "raw/poly_bank_B_r1.wav",
+      "r3_file": "poly_bank_B_seed1986_repeat2.wav",
+      "r2_wav_sha256": "784ca05d1529915f676817df9315ccb3b98fbfd0a6b6445a9839a2ae59659848",
+      "r3_wav_sha256": "830eb9b9f8729b2cf1e0fa7ed163bcc15fc92eb23fc301ffb04a8bdc451caee6",
+      "r2_pcm": {
+        "sha256": "d03f50baefcd6cca313b44eb3fbfe916daa7edaeac953a6a9914b9a0c2881cfc",
+        "sample_rate": 22050,
+        "frames": 90880,
+        "channels": 1,
+        "duration_seconds": 4.121541950113379
+      },
+      "r3_pcm": {
+        "sha256": "d03f50baefcd6cca313b44eb3fbfe916daa7edaeac953a6a9914b9a0c2881cfc",
+        "sample_rate": 22050,
+        "frames": 90880,
+        "channels": 1,
+        "duration_seconds": 4.121541950113379
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 90880,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 363600,
+        "r3_size_bytes": 363600,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "A",
+      "seed": 1988,
+      "repeat": 1,
+      "r2_file": "raw/poly_bank_A_r3.wav",
+      "r3_file": "poly_bank_A_seed1988_repeat1.wav",
+      "r2_wav_sha256": "fb3ce047ea59676553c7d528f1e314fdb2741f169429da3906b0e975ca4f68bf",
+      "r3_wav_sha256": "492778bbd6a37ee936c92aa8e5a3eb31943bcebc11aef9e54f8053b365e1576c",
+      "r2_pcm": {
+        "sha256": "8f87cd7d7a3f9a4a8813546d8fc6124720aec470b4b6f4d1a0a5d2e46076a87a",
+        "sample_rate": 22050,
+        "frames": 114688,
+        "channels": 1,
+        "duration_seconds": 5.201269841269841
+      },
+      "r3_pcm": {
+        "sha256": "8f87cd7d7a3f9a4a8813546d8fc6124720aec470b4b6f4d1a0a5d2e46076a87a",
+        "sample_rate": 22050,
+        "frames": 114688,
+        "channels": 1,
+        "duration_seconds": 5.201269841269841
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 114688,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 458832,
+        "r3_size_bytes": 458832,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "A",
+      "seed": 1988,
+      "repeat": 2,
+      "r2_file": "raw/poly_bank_A_r3.wav",
+      "r3_file": "poly_bank_A_seed1988_repeat2.wav",
+      "r2_wav_sha256": "fb3ce047ea59676553c7d528f1e314fdb2741f169429da3906b0e975ca4f68bf",
+      "r3_wav_sha256": "e51f86e8aaa7c580ebb209f614b74dac48f5bddf9488760f8d74255c05c81ff6",
+      "r2_pcm": {
+        "sha256": "8f87cd7d7a3f9a4a8813546d8fc6124720aec470b4b6f4d1a0a5d2e46076a87a",
+        "sample_rate": 22050,
+        "frames": 114688,
+        "channels": 1,
+        "duration_seconds": 5.201269841269841
+      },
+      "r3_pcm": {
+        "sha256": "8f87cd7d7a3f9a4a8813546d8fc6124720aec470b4b6f4d1a0a5d2e46076a87a",
+        "sample_rate": 22050,
+        "frames": 114688,
+        "channels": 1,
+        "duration_seconds": 5.201269841269841
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 114688,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 458832,
+        "r3_size_bytes": 458832,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "B",
+      "seed": 1988,
+      "repeat": 1,
+      "r2_file": "raw/poly_bank_B_r3.wav",
+      "r3_file": "poly_bank_B_seed1988_repeat1.wav",
+      "r2_wav_sha256": "856af8fb8391a02143de09ac5f02fd575ebe7ef6acf9cac2e09ee0f9ce899346",
+      "r3_wav_sha256": "013e4b51b277d02f452515b4d2e7f649f69348c198da33e21aafe5d988b0c0b5",
+      "r2_pcm": {
+        "sha256": "daf51d04a4c748aa4b931beb557bd2960c03b9db4c6543e087e192f5102b6324",
+        "sample_rate": 22050,
+        "frames": 125696,
+        "channels": 1,
+        "duration_seconds": 5.7004988662131515
+      },
+      "r3_pcm": {
+        "sha256": "daf51d04a4c748aa4b931beb557bd2960c03b9db4c6543e087e192f5102b6324",
+        "sample_rate": 22050,
+        "frames": 125696,
+        "channels": 1,
+        "duration_seconds": 5.7004988662131515
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 125696,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 502864,
+        "r3_size_bytes": 502864,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_bank",
+      "group": "B",
+      "seed": 1988,
+      "repeat": 2,
+      "r2_file": "raw/poly_bank_B_r3.wav",
+      "r3_file": "poly_bank_B_seed1988_repeat2.wav",
+      "r2_wav_sha256": "856af8fb8391a02143de09ac5f02fd575ebe7ef6acf9cac2e09ee0f9ce899346",
+      "r3_wav_sha256": "afcf27ca0b1b34d68ed8cbd81c7c3d26bd0812d7779ee286ce49a55d6e03ea4a",
+      "r2_pcm": {
+        "sha256": "daf51d04a4c748aa4b931beb557bd2960c03b9db4c6543e087e192f5102b6324",
+        "sample_rate": 22050,
+        "frames": 125696,
+        "channels": 1,
+        "duration_seconds": 5.7004988662131515
+      },
+      "r3_pcm": {
+        "sha256": "daf51d04a4c748aa4b931beb557bd2960c03b9db4c6543e087e192f5102b6324",
+        "sample_rate": 22050,
+        "frames": 125696,
+        "channels": 1,
+        "duration_seconds": 5.7004988662131515
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 125696,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 502864,
+        "r3_size_bytes": 502864,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "A",
+      "seed": 1986,
+      "repeat": 1,
+      "r2_file": "raw/poly_weight_A_r1.wav",
+      "r3_file": "poly_weight_A_seed1986_repeat1.wav",
+      "r2_wav_sha256": "119591a44a5121c4c808399f36a346859022d4abbe872a96a0bfa1bde9088d9f",
+      "r3_wav_sha256": "0936f9660a7cdb1edb7a0052ab7972fe2dd4ee769dc1916b8c6a828f3f3d7f44",
+      "r2_pcm": {
+        "sha256": "e0648a9d5f8172be468e17a2842ae53bc41c1be3e8c7b7a3707b379ee74061a8",
+        "sample_rate": 22050,
+        "frames": 79104,
+        "channels": 1,
+        "duration_seconds": 3.5874829931972787
+      },
+      "r3_pcm": {
+        "sha256": "e0648a9d5f8172be468e17a2842ae53bc41c1be3e8c7b7a3707b379ee74061a8",
+        "sample_rate": 22050,
+        "frames": 79104,
+        "channels": 1,
+        "duration_seconds": 3.5874829931972787
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 79104,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 316496,
+        "r3_size_bytes": 316496,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "A",
+      "seed": 1986,
+      "repeat": 2,
+      "r2_file": "raw/poly_weight_A_r1.wav",
+      "r3_file": "poly_weight_A_seed1986_repeat2.wav",
+      "r2_wav_sha256": "119591a44a5121c4c808399f36a346859022d4abbe872a96a0bfa1bde9088d9f",
+      "r3_wav_sha256": "ce2aa6a957d01fd098844c748c0488144f53683885270983060d22b85ed37b9c",
+      "r2_pcm": {
+        "sha256": "e0648a9d5f8172be468e17a2842ae53bc41c1be3e8c7b7a3707b379ee74061a8",
+        "sample_rate": 22050,
+        "frames": 79104,
+        "channels": 1,
+        "duration_seconds": 3.5874829931972787
+      },
+      "r3_pcm": {
+        "sha256": "e0648a9d5f8172be468e17a2842ae53bc41c1be3e8c7b7a3707b379ee74061a8",
+        "sample_rate": 22050,
+        "frames": 79104,
+        "channels": 1,
+        "duration_seconds": 3.5874829931972787
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 79104,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 316496,
+        "r3_size_bytes": 316496,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "B",
+      "seed": 1986,
+      "repeat": 1,
+      "r2_file": "raw/poly_weight_B_r1.wav",
+      "r3_file": "poly_weight_B_seed1986_repeat1.wav",
+      "r2_wav_sha256": "4e03df235d07c903bc04c9cdccac264bc80853cbee5da23ddaaf4c87205ceca3",
+      "r3_wav_sha256": "f97400419bafde0d7fd93c7514d9c703dd5157f8ada324dc56bb1127ae0fd1f8",
+      "r2_pcm": {
+        "sha256": "64a8b9759af524e02cb197619cfe4d1dd6075e48af9cda7e7dc356ddcdf0ce8d",
+        "sample_rate": 22050,
+        "frames": 93184,
+        "channels": 1,
+        "duration_seconds": 4.2260317460317465
+      },
+      "r3_pcm": {
+        "sha256": "64a8b9759af524e02cb197619cfe4d1dd6075e48af9cda7e7dc356ddcdf0ce8d",
+        "sample_rate": 22050,
+        "frames": 93184,
+        "channels": 1,
+        "duration_seconds": 4.2260317460317465
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 93184,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 372816,
+        "r3_size_bytes": 372816,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "B",
+      "seed": 1986,
+      "repeat": 2,
+      "r2_file": "raw/poly_weight_B_r1.wav",
+      "r3_file": "poly_weight_B_seed1986_repeat2.wav",
+      "r2_wav_sha256": "4e03df235d07c903bc04c9cdccac264bc80853cbee5da23ddaaf4c87205ceca3",
+      "r3_wav_sha256": "53a9d08644b8750d204c0e27999b67a738e5a68d2d190f52a135d868e1c5e42f",
+      "r2_pcm": {
+        "sha256": "64a8b9759af524e02cb197619cfe4d1dd6075e48af9cda7e7dc356ddcdf0ce8d",
+        "sample_rate": 22050,
+        "frames": 93184,
+        "channels": 1,
+        "duration_seconds": 4.2260317460317465
+      },
+      "r3_pcm": {
+        "sha256": "64a8b9759af524e02cb197619cfe4d1dd6075e48af9cda7e7dc356ddcdf0ce8d",
+        "sample_rate": 22050,
+        "frames": 93184,
+        "channels": 1,
+        "duration_seconds": 4.2260317460317465
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 93184,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 372816,
+        "r3_size_bytes": 372816,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "A",
+      "seed": 1988,
+      "repeat": 1,
+      "r2_file": "raw/poly_weight_A_r3.wav",
+      "r3_file": "poly_weight_A_seed1988_repeat1.wav",
+      "r2_wav_sha256": "be29d79f866d129c9964e7b82b2dcde91760d7106719281f381bc9d2e47e089a",
+      "r3_wav_sha256": "9d2ee9fa5a50b9cbf7396a863b5728bfa47894408777275228abb9fa1219933c",
+      "r2_pcm": {
+        "sha256": "b500c48d191082644b427766eb57bfd84a2b35dab01c61094336dcf88309026d",
+        "sample_rate": 22050,
+        "frames": 104960,
+        "channels": 1,
+        "duration_seconds": 4.760090702947846
+      },
+      "r3_pcm": {
+        "sha256": "b500c48d191082644b427766eb57bfd84a2b35dab01c61094336dcf88309026d",
+        "sample_rate": 22050,
+        "frames": 104960,
+        "channels": 1,
+        "duration_seconds": 4.760090702947846
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 104960,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 419920,
+        "r3_size_bytes": 419920,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "A",
+      "seed": 1988,
+      "repeat": 2,
+      "r2_file": "raw/poly_weight_A_r3.wav",
+      "r3_file": "poly_weight_A_seed1988_repeat2.wav",
+      "r2_wav_sha256": "be29d79f866d129c9964e7b82b2dcde91760d7106719281f381bc9d2e47e089a",
+      "r3_wav_sha256": "410be7585ec6b6acadcfe4ca227d9e750819ca82ba86eeec3f286c2b9ff0955c",
+      "r2_pcm": {
+        "sha256": "b500c48d191082644b427766eb57bfd84a2b35dab01c61094336dcf88309026d",
+        "sample_rate": 22050,
+        "frames": 104960,
+        "channels": 1,
+        "duration_seconds": 4.760090702947846
+      },
+      "r3_pcm": {
+        "sha256": "b500c48d191082644b427766eb57bfd84a2b35dab01c61094336dcf88309026d",
+        "sample_rate": 22050,
+        "frames": 104960,
+        "channels": 1,
+        "duration_seconds": 4.760090702947846
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 104960,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 419920,
+        "r3_size_bytes": 419920,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "B",
+      "seed": 1988,
+      "repeat": 1,
+      "r2_file": "raw/poly_weight_B_r3.wav",
+      "r3_file": "poly_weight_B_seed1988_repeat1.wav",
+      "r2_wav_sha256": "09be25296665f7717a6beb2588a5fedd14d50fe84da170075723454a317d2517",
+      "r3_wav_sha256": "7be7d8d74aecce18c0e3a8607c821dc5b21be0bea1ad2076003652e1d4b773f4",
+      "r2_pcm": {
+        "sha256": "281536cac8731f3157100365f0841ad34b069cf06aa5841b81766e2f99d0985f",
+        "sample_rate": 22050,
+        "frames": 124928,
+        "channels": 1,
+        "duration_seconds": 5.6656689342403626
+      },
+      "r3_pcm": {
+        "sha256": "281536cac8731f3157100365f0841ad34b069cf06aa5841b81766e2f99d0985f",
+        "sample_rate": 22050,
+        "frames": 124928,
+        "channels": 1,
+        "duration_seconds": 5.6656689342403626
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 124928,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 499792,
+        "r3_size_bytes": 499792,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    },
+    {
+      "case_id": "poly_weight",
+      "group": "B",
+      "seed": 1988,
+      "repeat": 2,
+      "r2_file": "raw/poly_weight_B_r3.wav",
+      "r3_file": "poly_weight_B_seed1988_repeat2.wav",
+      "r2_wav_sha256": "09be25296665f7717a6beb2588a5fedd14d50fe84da170075723454a317d2517",
+      "r3_wav_sha256": "92acc5831fddfc628376e842d250eb0a8a91cf35fec1503a01d0bee7e05fef2a",
+      "r2_pcm": {
+        "sha256": "281536cac8731f3157100365f0841ad34b069cf06aa5841b81766e2f99d0985f",
+        "sample_rate": 22050,
+        "frames": 124928,
+        "channels": 1,
+        "duration_seconds": 5.6656689342403626
+      },
+      "r3_pcm": {
+        "sha256": "281536cac8731f3157100365f0841ad34b069cf06aa5841b81766e2f99d0985f",
+        "sample_rate": 22050,
+        "frames": 124928,
+        "channels": 1,
+        "duration_seconds": 5.6656689342403626
+      },
+      "pcm_match": true,
+      "frame_difference": 0,
+      "duration_difference_seconds": 0.0,
+      "overlap_frames": 124928,
+      "overlap_max_abs_difference": 0.0,
+      "overlap_rms_difference": 0.0,
+      "wav_byte_comparison": {
+        "r2_size_bytes": 499792,
+        "r3_size_bytes": 499792,
+        "different_byte_offsets": [
+          60,
+          61
+        ],
+        "peak_timestamp_only": true
+      }
+    }
+  ]
+}
