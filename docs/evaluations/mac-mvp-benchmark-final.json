@@ -1,0 +1,476 @@
+{
+  "status": "PASS",
+  "mode": "benchmark",
+  "requested_device": "auto",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.10.22 (main, Oct  1 2026, 00:48:01) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "started_utc": "2026-12-08T15:36:09Z",
+  "rows": [
+    {
+      "id": "tw_terms",
+      "text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "generation_seconds": 50.35925679199863,
+      "rtf": 10.579474202206267,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-tw_terms.wav",
+        "frames": 104960,
+        "sample_rate": 22050,
+        "duration_seconds": 4.760090702947846,
+        "sha256": "89003e375b87e1541b4aeb9a1b8e24a6cd17bac8bc3b15bd69972901101b9b00"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "tw_daily",
+      "text": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "generation_seconds": 44.73084579105489,
+      "rtf": 11.007981581392414,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-tw_daily.wav",
+        "frames": 89600,
+        "sample_rate": 22050,
+        "duration_seconds": 4.063492063492063,
+        "sha256": "01f50e3a7d6ba0fb4a8c344f2320bda905ca571bd08935018b89989d4d6529f1"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "daily_weather",
+      "text": "外面好像快下雨了，出門記得帶雨傘。",
+      "generation_seconds": 46.516383124981076,
+      "rtf": 10.59943625894751,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-daily_weather.wav",
+        "frames": 96768,
+        "sample_rate": 22050,
+        "duration_seconds": 4.388571428571429,
+        "sha256": "6a855404e39459569361defe430976017b314c281290d8b8321a5d4ff3cb2ac1"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "daily_reply",
+      "text": "好，我晚一點再回你電話。",
+      "generation_seconds": 38.387221749988385,
+      "rtf": 13.120632434078061,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-daily_reply.wav",
+        "frames": 64512,
+        "sample_rate": 22050,
+        "duration_seconds": 2.9257142857142857,
+        "sha256": "6183f2be915a1ebf62381735a00023d6a92f05bbfe4d00d0424083e0fbcd5aed"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "knowledge_encryption",
+      "text": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "generation_seconds": 73.04734770802315,
+      "rtf": 8.988247862510661,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-knowledge_encryption.wav",
+        "frames": 179200,
+        "sample_rate": 22050,
+        "duration_seconds": 8.126984126984127,
+        "sha256": "61abab48215b6a26009be44b6c988a93aedddd869810a15b5ded39d7f62d24e6"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "knowledge_earthquake",
+      "text": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "generation_seconds": 68.72850995801855,
+      "rtf": 9.163745915817948,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-knowledge_earthquake.wav",
+        "frames": 165376,
+        "sample_rate": 22050,
+        "duration_seconds": 7.500045351473923,
+        "sha256": "0ab81312ef80daf3738b89b2a5d6ad1ee48ecb7eb3a198835f99f9c3d3a8590c"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "mixed_brand",
+      "text": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "generation_seconds": 49.79190812492743,
+      "rtf": 10.043833926326935,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-mixed_brand.wav",
+        "frames": 109312,
+        "sample_rate": 22050,
+        "duration_seconds": 4.957460317460318,
+        "sha256": "1013e0905ae55f1486a8bd6afcd03623e1f12d4d7cf4216f981b784a019e060c"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "mixed_abbrev",
+      "text": "客服說 API 今天會恢復，請稍後再試。",
+      "generation_seconds": 65.84525250003207,
+      "rtf": 9.374275681984164,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-mixed_abbrev.wav",
+        "frames": 154880,
+        "sample_rate": 22050,
+        "duration_seconds": 7.024036281179138,
+        "sha256": "efa2b9e59a8205fd563b327b49d44e5dee4fa214ede4775da0059229cf743a69"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "poly_bank",
+      "text": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "generation_seconds": 54.830175041919574,
+      "rtf": 9.48328752254586,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-poly_bank.wav",
+        "frames": 127488,
+        "sample_rate": 22050,
+        "duration_seconds": 5.7817687074829935,
+        "sha256": "b347dd55ab33d5abd57234ca68b3a8e6a231e65fc1da75555f395d1bd2a9fd12"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "poly_weight",
+      "text": "這個問題很重要，請重新確認資料。",
+      "generation_seconds": 50.70532683399506,
+      "rtf": 10.016955066384668,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-poly_weight.wav",
+        "frames": 111616,
+        "sample_rate": 22050,
+        "duration_seconds": 5.061950113378685,
+        "sha256": "23abafe3d867adc5ccaf6f87c6bdeb0a520cd5909b699bd353d8c4cdf138a8e2"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "poly_music",
+      "text": "這首樂曲很好聽，大家都聽得很快樂。",
+      "generation_seconds": 48.3560419579735,
+      "rtf": 10.233518170044876,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-poly_music.wav",
+        "frames": 104192,
+        "sample_rate": 22050,
+        "duration_seconds": 4.725260770975057,
+        "sha256": "9bce2f51180bd822393a917d4199e6f949c8d5d6f7ce4209edabd5c58a81ed80"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "numbers_date",
+      "text": "會議訂在2026年12月7日，上午9點30分開始。",
+      "generation_seconds": 60.43044012505561,
+      "rtf": 9.17997137316383,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-numbers_date.wav",
+        "frames": 145152,
+        "sample_rate": 22050,
+        "duration_seconds": 6.582857142857143,
+        "sha256": "f76e78e7f9030078c420df821f81ece2cef922d87bedcb78fd43f8c47c39d252"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "numbers_price",
+      "text": "票價是新台幣1,280元，折扣後是980元。",
+      "generation_seconds": 62.84234308404848,
+      "rtf": 9.462915653704579,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-numbers_price.wav",
+        "frames": 146432,
+        "sample_rate": 22050,
+        "duration_seconds": 6.640907029478458,
+        "sha256": "16a349b4a05ad1eef910983dcd811f3841ae52f19558a8b61f43b417a5cc1736"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "srt_short",
+      "text": "請稍等。",
+      "generation_seconds": 31.897660417016596,
+      "rtf": 17.49958728590804,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-srt_short.wav",
+        "frames": 40192,
+        "sample_rate": 22050,
+        "duration_seconds": 1.822766439909297,
+        "sha256": "02f09e321ded61b11d1d063292bbb15e1a9c0207a636c80265812b12d5f8541d"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "srt_tight",
+      "text": "下一站是台北車站，請準備下車。",
+      "generation_seconds": 46.15358258399647,
+      "rtf": 10.831983310383196,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-srt_tight.wav",
+        "frames": 93952,
+        "sample_rate": 22050,
+        "duration_seconds": 4.260861678004535,
+        "sha256": "3a5ec05b6520056e5188e7688bee3d4034988091f34aa20ff08f2a106aa3b983"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    },
+    {
+      "id": "long_explanation",
+      "text": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "generation_seconds": 101.62427437503356,
+      "rtf": 8.640853475018085,
+      "wav": {
+        "path": "outputs/mac-mvp-benchmark-final-long_explanation.wav",
+        "frames": 259328,
+        "sample_rate": 22050,
+        "duration_seconds": 11.760907029478458,
+        "sha256": "3a390f786882932367372557e56bae776b57b0e889942192ddb647ffddf1b0ce"
+      },
+      "peak_ram_bytes": 10342989824,
+      "peak_vram_bytes": null
+    }
+  ],
+  "load_seconds": 6.101577499997802,
+  "actual_device": "cpu",
+  "components": {
+    "llm": "cpu",
+    "flow": "cpu",
+    "hift": "cpu"
+  },
+  "device_events": [
+    {
+      "event": "device_selected",
+      "requested": "cpu",
+      "actual": "cpu",
+      "reason": "no compatible GPU available",
+      "load_seconds": 4.624987874994986
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "protected_terms": [],
+      "seconds": 50.3587082499871,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "protected_terms": [],
+      "seconds": 44.73056762502529,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "外面好像快下雨了，出門記得帶雨傘。",
+      "protected_terms": [],
+      "seconds": 46.51615479099564,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "好，我晚一點再回你電話。",
+      "protected_terms": [],
+      "seconds": 38.386930124950595,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "protected_terms": [],
+      "seconds": 73.04712137498427,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "protected_terms": [],
+      "seconds": 68.72819412499666,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "protected_terms": [
+        "Wi-Fi"
+      ],
+      "seconds": 49.79168895899784,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "客服說 API 今天會恢復，請稍後再試。",
+      "protected_terms": [],
+      "seconds": 65.84502100001555,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "protected_terms": [],
+      "seconds": 54.82988187507726,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "這個問題很重要，請重新確認資料。",
+      "protected_terms": [],
+      "seconds": 50.70504704094492,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "這首樂曲很好聽，大家都聽得很快樂。",
+      "protected_terms": [],
+      "seconds": 48.355808875057846,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "protected_terms": [],
+      "seconds": 60.4302012079861,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "票價是新台幣一千兩百八十元，折扣後是九百八十元。",
+      "protected_terms": [],
+      "seconds": 62.842105749994516,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "請稍等。",
+      "protected_terms": [],
+      "seconds": 31.897439584019594,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "下一站是台北車站，請準備下車。",
+      "protected_terms": [],
+      "seconds": 46.15336537489202,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu"
+      },
+      "input": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "protected_terms": [],
+      "seconds": 101.62403491698205,
+      "peak_vram_bytes": null
+    }
+  ]
+}

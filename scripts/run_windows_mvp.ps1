@@ -6,6 +6,10 @@ Set-Location $root
 $python = Join-Path $root 'models/breezyvoice-mvp/.venv/Scripts/python.exe'
 if (-not (Test-Path $python)) { throw 'Run setup_windows_mvp.ps1 first' }
 if (Test-Path $OutputDir) { throw "Output directory already exists: $OutputDir" }
+$outputParent = Split-Path $OutputDir -Parent
+if ($outputParent -and -not (Test-Path $outputParent)) {
+    New-Item -ItemType Directory -Path $outputParent -Force | Out-Null
+}
 New-Item -ItemType Directory -Path $OutputDir | Out-Null
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'

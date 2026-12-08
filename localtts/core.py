@@ -114,22 +114,28 @@ def render(cues: list[Cue], engine: Engine, *, rate: int = 22050,
             audio = engine.synthesize(cue.text)
             elapsed = time.perf_counter() - begun
             pcm = _mono_16k(audio, rate)
-            frames = len(pcm) // 2
-            if not frames:
+            raw_frames = len(pcm) // 2
+            if not raw_frames:
                 raise ValueError("模型回傳空音訊")
+            raw_onset = next((index for index, (sample,) in enumerate(struct.iter_unpack("<h", pcm))
+                              if abs(sample) > 64), None)
+            if raw_onset is None:
+                raise ValueError("模型回傳全靜音或低於完整性門檻的音訊")
+            # Preserve 50 ms before the first detected signal to avoid cutting
+            # quiet consonant onsets while aligning audible speech to the cue.
+            trimmed = max(0, raw_onset - _frame(50, rate))
+            pcm = pcm[trimmed * 2:]
+            frames = len(pcm) // 2
             measurements.append({"number": cue.number, "requested_start_ms": cue.start_ms,
                                  "placed_start_frame": start, "duration_ms": frames * 1000 / rate,
-                                 "generation_seconds": elapsed, "rtf": elapsed / (frames / rate)})
-            onset = next((index for index, (sample,) in enumerate(struct.iter_unpack("<h", pcm))
-                          if abs(sample) > 64), None)
-            if onset is None:
-                raise ValueError("模型回傳全靜音或低於完整性門檻的音訊")
+                                 "raw_duration_ms": raw_frames * 1000 / rate,
+                                 "trimmed_leading_ms": trimmed * 1000 / rate,
+                                 "generation_seconds": elapsed, "rtf": elapsed / (raw_frames / rate)})
+            onset = raw_onset - trimmed
             last = max(index for index, (sample,) in enumerate(struct.iter_unpack("<h", pcm))
                        if abs(sample) > 64)
-            measurements[-1]["detected_onset_ms"] = (
-                (start + onset) * 1000 / rate if onset is not None else None)
-            measurements[-1]["onset_deviation_ms"] = (
-                (start + onset) * 1000 / rate - cue.start_ms if onset is not None else None)
+            measurements[-1]["detected_onset_ms"] = (start + onset) * 1000 / rate
+            measurements[-1]["onset_deviation_ms"] = (start + onset) * 1000 / rate - cue.start_ms
             measurements[-1]["detected_end_ms"] = (start + last + 1) * 1000 / rate
             if frames > end - start:
                 overflows.append({"number": cue.number, "available_ms": (end - start) * 1000 / rate,

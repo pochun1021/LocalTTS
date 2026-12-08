@@ -83,6 +83,16 @@ class RenderTests(unittest.TestCase):
         with wave.open(io.BytesIO(wav)) as reader:
             self.assertEqual(reader.getnchannels(), 1)
 
+    def test_model_leading_silence_is_trimmed_with_preroll(self):
+        class Delayed:
+            def synthesize(self, text):
+                return Audio(b"\x00\x00" * 800 + b"\x64\x00" * 100, 1000)
+
+        wav, report = render(self.cues, Delayed(), rate=1000)
+        self.assertIsNotNone(wav)
+        self.assertEqual(report["segments"][0]["trimmed_leading_ms"], 750)
+        self.assertEqual(report["segments"][0]["onset_deviation_ms"], 50)
+
     def test_overflow_and_error_never_publish_partial_wav(self):
         engine = FakeEngine(1100, "二")
         wav, report = render(self.cues, engine, rate=1000)
@@ -216,6 +226,12 @@ class DeviceTests(unittest.TestCase):
 
     def test_cuda_unsupported_operator_falls_back_with_evidence(self):
         class Backend:
+            class torch:
+                class cuda:
+                    @staticmethod
+                    def empty_cache():
+                        pass
+
             def __init__(self, device):
                 self.device = device
                 self.components = {"llm": device, "flow": device, "hift": device}

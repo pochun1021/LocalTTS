@@ -39,7 +39,7 @@ $python = '.\models\breezyvoice-mvp\.venv\Scripts\python.exe'
 & $python scripts/localtts.py srt --device cuda:0 --input tests/fixtures/tts_zh_tw_mvp.srt --output outputs/srt-new.json
 ```
 
-查看各 JSON 的 `actual_device`、`components`、`device_events`、逐句 `generation_seconds`、`rtf`、`peak_vram_bytes`、`peak_ram_bytes` 與 WAV `sha256`。SRT JSON 的 `timeline.segments[].onset_deviation_ms` 是 PCM 振幅超過 64 的第一個影格相對字幕起點之偏差；須再以波形與抽聽確認可聽語音起點。`timeline.leading_silence_ms`、`trailing_silence_ms` 與 WAV 影格數用於完整性核對。尚未訂定人工核准容許值，勿只因 JSON `PASS` 就宣稱聲學對齊或台灣華語品質已驗收。
+查看各 JSON 的 `actual_device`、`components`、`device_events`、逐句 `generation_seconds`、`rtf`、`peak_vram_bytes`、`peak_ram_bytes` 與 WAV `sha256`。SRT 編排依 PCM 振幅超過 64 的第一個影格偵測模型前導靜音，移除超出 50 毫秒前緣的部分；`timeline.segments[].trimmed_leading_ms` 記錄移除量，`onset_deviation_ms` 記錄編排後起點偏差。須再以波形與抽聽確認可聽語音起點及前緣未被切斷。`timeline.leading_silence_ms`、`trailing_silence_ms` 與 WAV 影格數用於完整性核對。尚未訂定人工核准容許值，勿只因 JSON `PASS` 就宣稱聲學對齊或台灣華語品質已驗收。
 
 若 CUDA 算子不支援，`--device auto` 會在 `device_events` 保留原始錯誤與堆疊後，以新的純 CPU 模型重試；成功結果必須標示 `actual_device: cpu`，不可當作原生 CUDA 通過。明確指定 `--device cuda:0` 則不回退，可保留純 CUDA FAIL 證據。其他 CUDA 錯誤會停止。可另以 `--device cpu` 做獨立備援測試；目前不自動將 HiFT 等模型元件移往 CPU，也不進行 Hybrid MPS 研究。
 

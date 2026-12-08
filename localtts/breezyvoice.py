@@ -128,25 +128,29 @@ class AutoFallback:
 
     def __init__(self, assets: Path):
         self.assets = assets
+        self.last_device = "not_loaded"
         try:
             self.active = BreezyVoice(assets, "auto")
+            self.last_device = self.active.device
             self.events = list(self.active.events)
         except RuntimeError as exc:
             original = traceback.format_exc()
             if not _unsupported_cuda(exc):
                 raise
             self.events = [{"event": "fallback", "from": "cuda:0", "to": "cpu",
-                            "phase": "model_load", "reason": str(exc), "original_traceback": original}]
+                            "phase": "model_load", "reason": str(exc), "original_traceback": original,
+                            "quality_impact": "not measured; native CUDA produced no complete audio"}]
+            self.last_device = "cpu"
             self.active = BreezyVoice(assets, "cpu")
             self.events.extend(self.active.events)
 
     @property
     def device(self):
-        return self.active.device
+        return self.active.device if self.active else self.last_device
 
     @property
     def components(self):
-        return self.active.components
+        return self.active.components if self.active else {}
 
     def synthesize(self, text: str) -> Audio:
         try:
@@ -160,7 +164,18 @@ class AutoFallback:
                 raise
             self.events.append({"event": "fallback", "from": "cuda:0", "to": "cpu",
                                 "reason": str(exc), "original_traceback": original,
-                                "previous_components": self.components})
+                                "previous_components": self.components,
+                                "quality_impact": "not measured; native CUDA produced no complete audio"})
+            import gc
+            old_torch = self.active.torch
+            self.last_device = "cpu"
+            self.active = None
+            exc.__traceback__ = None
+            gc.collect()
+            try:
+                old_torch.cuda.empty_cache()
+            except Exception as cleanup_error:
+                self.events.append({"event": "cuda_cleanup_failed", "reason": repr(cleanup_error)})
             self.active = BreezyVoice(self.assets, "cpu")
             self.events.extend(self.active.events)
             try:

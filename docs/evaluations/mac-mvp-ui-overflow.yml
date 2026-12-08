@@ -1,0 +1,24 @@
+- main [ref=f1e2]:
+  - heading "LocalTTS" [level=1] [ref=f1e3]
+  - paragraph [ref=f1e4]: 選擇 UTF-8 SRT 字幕，依原時間軸產生單一 WAV。語音超出字幕區間時會列出全部超時段。
+  - generic [ref=f1e5]:
+    - generic [ref=f1e6]: SRT 字幕檔
+    - button "SRT 字幕檔" [ref=f1e7]
+    - paragraph [ref=f1e8]: 僅在本機處理；檔案上限 1 MiB，時間軸上限 10 分鐘。
+    - button "開始生成" [ref=f1e9] [cursor=pointer]
+  - region [ref=f1e10]:
+    - heading "處理狀態" [level=2] [ref=f1e11]
+    - status [ref=f1e12]: 生成失敗
+    - generic [ref=f1e13]: 已處理段落
+    - progressbar "已處理段落" [ref=f1e14]
+    - paragraph [ref=f1e15]:
+      - text: 已處理
+      - status [ref=f1e16]: "2"
+      - text: ／
+      - status [ref=f1e17]: "2"
+      - text: 段；超時
+      - status [ref=f1e18]: "2"
+      - text: 段
+    - list [ref=f1e20]:
+      - listitem [ref=f1e21]: 第 1 段超出 49.0 毫秒
+      - listitem [ref=f1e22]: 第 2 段超出 49.0 毫秒

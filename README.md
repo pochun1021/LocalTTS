@@ -12,7 +12,7 @@ LocalTTS 依 UTF-8 SRT 時間軸，使用本機 BreezyVoice 產生繁體中文�
 
 - SRT 支援 UTF-8／UTF-8 BOM、多行文字及毫秒時間；倒序、重疊、空文字或無效時間在推論前拒絕。
 - 常見數字做保守正規化；`Wi-Fi`、`USB-C`、`GPT-4` 受保護。未涵蓋的數值語法不宣稱完成語言學正規化，實際模型輸入記於證據中。
-- 音訊統一為 22050 Hz、單聲道 PCM16，依影格放入時間軸並保留靜音。多段超時或推論錯誤會彙整且不交付部分 WAV。
+- 音訊統一為 22050 Hz、單聲道 PCM16；測得模型片段前導靜音後保留 50 毫秒前緣並依影格放入時間軸，保留字幕間與尾端靜音。多段超時或推論錯誤會彙整且不交付部分 WAV。
 - 語速調整預設關閉，因尚無經人工核准的可接受倍率。
 - Web 預設限制 1 MiB SRT、10 分鐘時間軸、一次一件工作，完成結果保留一小時。限制屬保守暫定值，需依 Windows 實測再檢視。
 
@@ -23,4 +23,6 @@ python3 -m unittest tests.test_localtts -v
 openspec validate local-tts-mvp --strict
 ```
 
-模型權重、依賴環境、生成音訊與測試輸出位於 Git 忽略的 `models/`／`outputs/`，不應提交。OpenSpec 任務狀態見 [tasks.md](openspec/changes/local-tts-mvp/tasks.md)。
+模型權重與依賴環境位於 Git 忽略的 `models/`；執行時輸出位於 Git 忽略的 `outputs/`。經核對的評估 JSON／WAV 另存於 `docs/evaluations/`。OpenSpec 任務狀態見 [tasks.md](openspec/changes/local-tts-mvp/tasks.md)。
+
+Mac CPU 的單句、16 句、SRT 與本機 Web 實測數據、原始 WAV 及未驗證項目見 [評估紀錄](docs/evaluations/mac-mvp.md)。

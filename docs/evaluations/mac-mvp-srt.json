@@ -1,0 +1,205 @@
+{
+  "status": "PASS",
+  "mode": "srt",
+  "requested_device": "auto",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.10.22 (main, Oct  1 2026, 00:48:01) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "started_utc": "2026-12-08T15:51:19Z",
+  "rows": [],
+  "load_seconds": 6.099357958999462,
+  "actual_device": "cpu",
+  "components": {
+    "llm": "cpu",
+    "flow": "cpu",
+    "hift": "cpu",
+    "g2pw": "cpu",
+    "frontend_campplus_onnx": [
+      "CPUExecutionProvider"
+    ],
+    "frontend_tokenizer_onnx": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "torch": "2.3.1",
+  "torch_cuda_build": null,
+  "generation_seconds": 196.8352042499464,
+  "timeline": {
+    "processed": 4,
+    "total": 4,
+    "overflow_count": 0,
+    "overflows": [],
+    "errors": [],
+    "segments": [
+      {
+        "number": 1,
+        "requested_start_ms": 1000,
+        "placed_start_frame": 22050,
+        "duration_ms": 940.4081632653061,
+        "generation_seconds": 27.67294729105197,
+        "rtf": 29.426528152377312,
+        "detected_onset_ms": 1213.3333333333333,
+        "onset_deviation_ms": 213.33333333333326,
+        "detected_end_ms": 1938.0045351473923
+      },
+      {
+        "number": 2,
+        "requested_start_ms": 14000,
+        "placed_start_frame": 308700,
+        "duration_ms": 4284.081632653061,
+        "generation_seconds": 47.81474675005302,
+        "rtf": 11.161026061130897,
+        "detected_onset_ms": 14866.984126984127,
+        "onset_deviation_ms": 866.9841269841272,
+        "detected_end_ms": 18178.004535147393
+      },
+      {
+        "number": 3,
+        "requested_start_ms": 31000,
+        "placed_start_frame": 683550,
+        "duration_ms": 7500.045351473923,
+        "generation_seconds": 69.23598595894873,
+        "rtf": 9.231408973459386,
+        "detected_onset_ms": 31774.920634920636,
+        "onset_deviation_ms": 774.9206349206361,
+        "detected_end_ms": 37987.619047619046
+      },
+      {
+        "number": 4,
+        "requested_start_ms": 51000,
+        "placed_start_frame": 1124550,
+        "duration_ms": 5120.0,
+        "generation_seconds": 52.090386540978216,
+        "rtf": 10.173903621284808,
+        "detected_onset_ms": 51088.93424036281,
+        "onset_deviation_ms": 88.93424036281067,
+        "detected_end_ms": 55576.19047619047
+      }
+    ],
+    "sample_rate": 22050,
+    "speed_adjustment": "disabled",
+    "wav_frames": 1543500,
+    "wav_duration_ms": 70000.0,
+    "leading_silence_ms": 1213.3333333333333,
+    "trailing_silence_ms": 14423.809523809527
+  },
+  "input_sha256": "199b1b04262fa77a0d47732f75196eeea5120130bd8a17cc62816dfe987c4f8d",
+  "peak_ram_bytes": 8646557696,
+  "peak_vram_bytes": null,
+  "wav": {
+    "path": "outputs/mac-mvp-srt.wav",
+    "frames": 1543500,
+    "sample_rate": 22050,
+    "sha256": "ae03118776ca7f664565ab2802adafcf06ec857b6f499d0c2e0fc08dfbf5e015"
+  },
+  "device_events": [
+    {
+      "event": "device_selected",
+      "requested": "cpu",
+      "actual": "cpu",
+      "reason": "no compatible GPU available",
+      "load_seconds": 4.626519666984677,
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "transfers": [
+        "frontend CPU -> model cpu",
+        "model cpu -> WAV CPU"
+      ]
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "請稍等。",
+      "model_text": "請稍等。",
+      "protected_terms": [],
+      "seconds": 27.672819374944083,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "下一站是台北車站，請準備下車。",
+      "model_text": "下一站是台北車站，請準備下車。",
+      "protected_terms": [],
+      "seconds": 47.814720208058134,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "model_text": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "protected_terms": [],
+      "seconds": 69.23593470896594,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "model_text": "請打開iPhone的Wi-Fi，確認App已更新。",
+      "protected_terms": [
+        "Wi-Fi"
+      ],
+      "seconds": 52.09035074990243,
+      "peak_vram_bytes": null
+    }
+  ]
+}
