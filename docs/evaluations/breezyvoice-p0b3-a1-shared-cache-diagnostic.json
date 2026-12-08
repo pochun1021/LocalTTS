@@ -1,0 +1,186 @@
+{
+  "baseline_head": "271448727b82d5970ad9c8ff4cdc6783c4f30cab",
+  "fixture_sha256": "eb2258f295a41a5fbefbf56b36918675d78338aa40671e1f5750b0d814ca943b",
+  "python_executable": "/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b3-a1/tn-py310/bin/python",
+  "wetextprocessing_version": "1.0.3",
+  "pynini_version": "2.1.5",
+  "chinese_upstream_options": {
+    "remove_erhua": false,
+    "full_to_half": false,
+    "traditional_to_simple": true
+  },
+  "chinese_preserve_options": {
+    "remove_erhua": false,
+    "full_to_half": false,
+    "traditional_to_simple": false
+  },
+  "english_options": "Normalizer() upstream default",
+  "english_control": {
+    "original_text": "The meeting starts at 9:30 on December 7, 2026.",
+    "official_output": "The meeting starts at nine thirty on the seventh of december , twenty twenty six."
+  },
+  "cases": [
+    {
+      "id": "tw_terms",
+      "category": "台灣用語",
+      "original_text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "identity_output": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "official_upstream_output": "这杯珍珠奶茶半糖去冰,总共八十五元.",
+      "official_preserve_traditional_output": "这杯珍珠奶茶半糖去冰,总共八十五元.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "tw_daily",
+      "category": "日常對話",
+      "original_text": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "identity_output": "等一下搭捷運到台北車站，再去超商領包裹。",
+      "official_upstream_output": "等一下搭捷运到台北车站,再去超商领包裹.",
+      "official_preserve_traditional_output": "等一下搭捷运到台北车站,再去超商领包裹.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "daily_weather",
+      "category": "日常對話",
+      "original_text": "外面好像快下雨了，出門記得帶雨傘。",
+      "identity_output": "外面好像快下雨了，出門記得帶雨傘。",
+      "official_upstream_output": "外面好像快下雨了,出门记得带雨伞.",
+      "official_preserve_traditional_output": "外面好像快下雨了,出门记得带雨伞.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "daily_reply",
+      "category": "日常對話",
+      "original_text": "好，我晚一點再回你電話。",
+      "identity_output": "好，我晚一點再回你電話。",
+      "official_upstream_output": "好,我晚一点再回你电话.",
+      "official_preserve_traditional_output": "好,我晚一点再回你电话.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "knowledge_encryption",
+      "category": "知識解說",
+      "original_text": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "identity_output": "加密會將原本可讀的訊息轉成密文，只有持有金鑰的人才能解開。",
+      "official_upstream_output": "加密会将原本可读的讯息转成密文,只有持有金钥的人才能解开.",
+      "official_preserve_traditional_output": "加密会将原本可读的讯息转成密文,只有持有金钥的人才能解开.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "knowledge_earthquake",
+      "category": "知識解說",
+      "original_text": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "identity_output": "地震規模描述釋放的能量，震度則表示各地實際感受到的搖晃。",
+      "official_upstream_output": "地震规模描述释放的能量,震度则表示各地实际感受到的摇晃.",
+      "official_preserve_traditional_output": "地震规模描述释放的能量,震度则表示各地实际感受到的摇晃.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "mixed_brand",
+      "category": "中英混讀",
+      "original_text": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "identity_output": "請打開iPhone的Wi-Fi，確認App已更新。",
+      "official_upstream_output": "请打开 iPhone 的 Wi减Fi,确认 App 已更新.",
+      "official_preserve_traditional_output": "请打开 iPhone 的 Wi减Fi,确认 App 已更新.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "mixed_abbrev",
+      "category": "中英混讀",
+      "original_text": "客服說 API 今天會恢復，請稍後再試。",
+      "identity_output": "客服說API今天會恢復，請稍後再試。",
+      "official_upstream_output": "客服说 API 今天会恢复,请稍后再试.",
+      "official_preserve_traditional_output": "客服说 API 今天会恢复,请稍后再试.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "poly_bank",
+      "category": "多音字",
+      "original_text": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "identity_output": "我明天要去銀行辦事，順道走過行人穿越道。",
+      "official_upstream_output": "我明天要去银行办事,顺道走过行人穿越道.",
+      "official_preserve_traditional_output": "我明天要去银行办事,顺道走过行人穿越道.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "poly_weight",
+      "category": "多音字",
+      "original_text": "這個問題很重要，請重新確認資料。",
+      "identity_output": "這個問題很重要，請重新確認資料。",
+      "official_upstream_output": "这个问题很重要,请重新确认资料.",
+      "official_preserve_traditional_output": "这个问题很重要,请重新确认资料.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "poly_music",
+      "category": "多音字",
+      "original_text": "這首樂曲很好聽，大家都聽得很快樂。",
+      "identity_output": "這首樂曲很好聽，大家都聽得很快樂。",
+      "official_upstream_output": "这首乐曲很好听,大家都听得很快乐.",
+      "official_preserve_traditional_output": "这首乐曲很好听,大家都听得很快乐.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "numbers_date",
+      "category": "數字日期",
+      "original_text": "會議訂在2026年12月7日，上午9點30分開始。",
+      "identity_output": "會議訂在2026年12月7日，上午9點30分開始。",
+      "official_upstream_output": "会议订在二零二六年十二月七日,上午九点三十分开始.",
+      "official_preserve_traditional_output": "会议订在二零二六年十二月七日,上午九点三十分开始.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "numbers_price",
+      "category": "數字金額",
+      "original_text": "票價是新台幣1,280元，折扣後是980元。",
+      "identity_output": "票價是新台幣1,280元，折扣後是980元。",
+      "official_upstream_output": "票价是新台币一千两百八十元,折扣后是九百八十元.",
+      "official_preserve_traditional_output": "票价是新台币一千两百八十元,折扣后是九百八十元.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "srt_short",
+      "category": "短句",
+      "original_text": "請稍等。",
+      "identity_output": "請稍等。",
+      "official_upstream_output": "请稍等.",
+      "official_preserve_traditional_output": "请稍等.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "srt_tight",
+      "category": "短句",
+      "original_text": "下一站是台北車站，請準備下車。",
+      "identity_output": "下一站是台北車站，請準備下車。",
+      "official_upstream_output": "下一站是台北车站,请准备下车.",
+      "official_preserve_traditional_output": "下一站是台北车站,请准备下车.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    },
+    {
+      "id": "long_explanation",
+      "category": "長句",
+      "original_text": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "identity_output": "如果你想在手機上觀看字幕，請先確認網路連線穩定，再打開影片設定選擇繁體中文，最後檢查聲音和畫面是否同步。",
+      "official_upstream_output": "如果你想在手机上观看字幕,请先确认网路连线稳定,再打开影片设定选择繁体中文,最后检查声音和画面是否同步.",
+      "official_preserve_traditional_output": "如果你想在手机上观看字幕,请先确认网路连线稳定,再打开影片设定选择繁体中文,最后检查声音和画面是否同步.",
+      "upstream_differs_from_identity": true,
+      "preserve_differs_from_upstream": false
+    }
+  ],
+  "valid_comparison": false,
+  "invalid_reason": "WeTextProcessing 1.0.3 reused the same zh_tn FST cache for traditional_to_simple=True and False; option-specific output cannot be inferred from this shared-cache trial."
+}
