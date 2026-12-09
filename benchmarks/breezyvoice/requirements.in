@@ -21,7 +21,7 @@ protobuf==4.25.8
 ruamel.yaml==0.18.6  # HyperPyYAML 1.2.2 fails with 0.19.1
 rich==13.7.1
 soundfile==0.12.1
-setuptools==80.9.0  # openai-whisper 20231117 build imports pkg_resources
+setuptools==80.9.0  # lightning 2.2.4 imports pkg_resources during model loading
 torch==2.3.1
 torchaudio==2.3.1
 transformers==4.44.2

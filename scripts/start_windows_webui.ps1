@@ -8,6 +8,9 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
 $python = Join-Path $root 'models/breezyvoice-mvp/.venv/Scripts/python.exe'
 if (-not (Test-Path $python)) { throw 'Run deploy_windows_mvp.ps1 first.' }
+$overlay = Join-Path $root 'models/service-api-overlay'
+if (-not (Test-Path $overlay)) { throw 'Run setup_windows_service.ps1 first.' }
+$env:PYTHONPATH = $overlay
 $output = [System.IO.Path]::GetFullPath((Join-Path $root $OutputDir))
 if (Test-Path $output) { throw "Output directory already exists: $output" }
 New-Item -ItemType Directory -Path $output -Force | Out-Null

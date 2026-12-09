@@ -5,9 +5,13 @@ import unittest
 from pathlib import Path
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_breezyvoice_p0b3_a3 import prepare  # noqa: E402
-from verify_breezyvoice_p0b3_a2 import adapt  # noqa: E402
+scripts_path = str(Path(__file__).resolve().parents[1] / "scripts")
+sys.path.insert(0, scripts_path)
+try:
+    from prepare_breezyvoice_p0b3_a3 import prepare  # noqa: E402
+    from verify_breezyvoice_p0b3_a2 import adapt  # noqa: E402
+finally:
+    sys.path.remove(scripts_path)
 
 
 class FakeNormalizer:

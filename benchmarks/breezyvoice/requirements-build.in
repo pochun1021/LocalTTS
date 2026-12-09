@@ -1,0 +1,5 @@
+# Build helpers for the pinned openai-whisper source distribution.
+# Install in the isolated build environment before the runtime requirements.
+# setuptools also remains a runtime dependency of lightning 2.2.4.
+setuptools==80.9.0
+wheel==0.48.0

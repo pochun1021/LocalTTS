@@ -1,0 +1,88 @@
+{
+  "status": "INTERRUPTED",
+  "mode": "benchmark",
+  "requested_device": "cpu",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "started_utc": "2026-12-09T02:04:01Z",
+  "rows": [
+    {
+      "id": "tw_terms",
+      "text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "generation_seconds": 52.0094950000057,
+      "rtf": 10.926156295256533,
+      "wav": {
+        "path": "/private/tmp/localtts-c-p0-benchmark-safe-tw_terms.wav",
+        "frames": 104960,
+        "sample_rate": 22050,
+        "duration_seconds": 4.760090702947846,
+        "sha256": "89003e375b87e1541b4aeb9a1b8e24a6cd17bac8bc3b15bd69972901101b9b00"
+      },
+      "peak_ram_bytes": 10469752832,
+      "peak_vram_bytes": null
+    }
+  ],
+  "load_seconds": 7.284219541004859,
+  "actual_device": "cpu",
+  "components": {
+    "llm": "cpu",
+    "flow": "cpu",
+    "hift": "cpu",
+    "g2pw": "cpu",
+    "frontend_campplus_onnx": [
+      "CPUExecutionProvider"
+    ],
+    "frontend_tokenizer_onnx": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "torch": "2.3.1",
+  "torch_cuda_build": null,
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/pochun/projects/LocalTTS/scripts/localtts.py\", line 110, in main\n    audio = engine.synthesize(case[\"text\"])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/localtts/breezyvoice.py\", line 100, in synthesize\n    speech = self.model.inference_zero_shot_no_normalize(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/single_inference.py\", line 274, in inference_zero_shot_no_normalize\n    model_output = self.model.inference(**model_input)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/cosyvoice/cli/model.py\", line 51, in inference\n    tts_mel = self.flow.inference(token=tts_speech_token,\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 115, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/cosyvoice/flow/flow.py\", line 132, in inference\n    feat = self.decoder(\n           ^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1532, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1541, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 115, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/cosyvoice/flow/flow_matching.py\", line 56, in forward\n    return self.solve_euler(z, t_span=t_span, mu=mu, mask=mask, spks=spks, cond=cond)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/cosyvoice/flow/flow_matching.py\", line 83, in solve_euler\n    cfg_dphi_dt = self.estimator(\n                  ^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1532, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1541, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/cosyvoice/flow/decoder.py\", line 181, in forward\n    x = transformer_block(\n        ^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1532, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1541, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pochun/projects/LocalTTS/models/breezyvoice-p0b2/source/third_party/Matcha-TTS/matcha/models/components/transformer.py\", line 266, in forward\n    attn_output = self.attn1(\n                  ^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1532, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1541, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py\", line 588, in forward\n    return self.processor(\n           ^^^^^^^^^^^^^^^\n  File \"/private/tmp/localtts-b-r1-py312-venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py\", line 3286, in __call__\n    hidden_states = F.scaled_dot_product_attention(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyboardInterrupt\n",
+  "device_events": [
+    {
+      "event": "device_selected",
+      "requested": "cpu",
+      "actual": "cpu",
+      "reason": "explicit cpu selection",
+      "load_seconds": 5.899664125056006,
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "transfers": [
+        "frontend CPU -> model cpu",
+        "model cpu -> WAV CPU"
+      ]
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "model_text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "protected_terms": [],
+      "seconds": 52.00824841600843,
+      "peak_vram_bytes": null
+    }
+  ]
+}

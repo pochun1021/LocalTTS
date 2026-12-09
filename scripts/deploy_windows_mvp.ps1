@@ -37,6 +37,8 @@ try {
     }
     & $python (Join-Path $PSScriptRoot 'prepare_windows_model.py')
     if ($LASTEXITCODE -ne 0) { throw 'Pinned model preparation failed.' }
+    & (Join-Path $PSScriptRoot 'setup_windows_service.ps1')
+    if (-not $?) { throw 'Service API overlay preparation failed.' }
     & $python -m pip freeze | Set-Content -Path (Join-Path $output 'pip-freeze.txt') -Encoding utf8
     if ($LASTEXITCODE -ne 0) { throw 'Unable to record installed packages.' }
     & (Join-Path $PSScriptRoot 'run_windows_mvp.ps1') -OutputDir (Join-Path $output 'results')

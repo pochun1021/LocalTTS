@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "mode": "smoke",
+  "requested_device": "cpu",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "started_utc": "2026-12-09T02:49:56Z",
+  "rows": [
+    {
+      "id": "tw_terms",
+      "text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "generation_seconds": 51.24993225000799,
+      "rtf": 10.766587329579613,
+      "wav": {
+        "path": "docs/evaluations/service-api-c-p0-r2-runtime-smoke-tw_terms.wav",
+        "frames": 104960,
+        "sample_rate": 22050,
+        "duration_seconds": 4.760090702947846,
+        "sha256": "89003e375b87e1541b4aeb9a1b8e24a6cd17bac8bc3b15bd69972901101b9b00"
+      },
+      "peak_ram_bytes": 10631823360,
+      "peak_vram_bytes": null
+    }
+  ],
+  "load_seconds": 9.378220624988899,
+  "actual_device": "cpu",
+  "components": {
+    "llm": "cpu",
+    "flow": "cpu",
+    "hift": "cpu",
+    "g2pw": "cpu",
+    "frontend_campplus_onnx": [
+      "CPUExecutionProvider"
+    ],
+    "frontend_tokenizer_onnx": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "torch": "2.3.1",
+  "torch_cuda_build": null,
+  "device_events": [
+    {
+      "event": "device_selected",
+      "requested": "cpu",
+      "actual": "cpu",
+      "reason": "explicit cpu selection",
+      "load_seconds": 8.18624224991072,
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "transfers": [
+        "frontend CPU -> model cpu",
+        "model cpu -> WAV CPU"
+      ]
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "model_text": "這杯珍珠奶茶半糖去冰，總共八十五元。",
+      "protected_terms": [],
+      "seconds": 51.24867983395234,
+      "peak_vram_bytes": null
+    }
+  ]
+}
