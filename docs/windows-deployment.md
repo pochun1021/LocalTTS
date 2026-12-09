@@ -28,4 +28,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows_
 
 開啟 `http://127.0.0.1:8765/`。`serve` 使用 `--device auto --experimental-candidate`，保留 GPU First、受控 CPU Fallback 與未核准候選聲音的明示限制。UI 只監聽本機；上傳 SRT 後可觀察已處理／總段落／超時數及下載 WAV。啟動腳本將 console transcript 存於新的 `outputs/windows-webui-<時間>/`。如需驗證緊湊字幕，使用 `tests/fixtures/tts_zh_tw.srt`，並保存瀏覽器操作與音訊抽聽結果。
 
-同機程式可按 [API Integration Guide](api-integration.md) 呼叫現有 HTTP 端點；[API Reference](api-reference.md) 記錄實際 schema 與限制。此腳本沒有 `--host` 或遠端認證設定，其他電腦不能直接連線。跨主機 Service API、長篇 SRT 多工作 Job 管理及權利核准均尚未完成；不要為了連線而修改防火牆或公開現有 loopback 服務。故障判斷與設定見[架構與錯誤排除](service-architecture.md)。
+同機程式可按 [API Integration Guide](api-integration.md) 呼叫現有 HTTP 端點；[API Reference](api-reference.md) 記錄舊 Web UI 端點的 schema 與限制。受控 loopback v1 多 Job API 另須明確提供呼叫端 API key、資料目錄及容量設定，見[整合指南](api-integration.md)。此 Windows Web UI 腳本沒有 `--host` 或遠端認證設定，其他電腦不能直接連線。跨主機 Service API、Windows CUDA 實機及權利核准仍待驗收；不要為了連線而修改防火牆或公開現有 loopback 服務。故障判斷與設定見[架構與錯誤排除](service-architecture.md)。
