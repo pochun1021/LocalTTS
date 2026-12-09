@@ -1,0 +1,190 @@
+openapi: 3.0.3
+info:
+  title: LocalTTS local HTTP workflow
+  version: 0.1.0
+  description: >-
+    Manually checked against localtts/web.py; the stdlib http.server implementation
+    does not generate or serve OpenAPI. Loopback only, one global in-memory job.
+servers:
+  - url: http://127.0.0.1:8765
+    description: Default local port; --port may change it.
+paths:
+  /:
+    get:
+      summary: Get Web UI and its per-process local token
+      responses:
+        '200':
+          description: HTML page containing localtts-token meta element
+          content:
+            text/html:
+              schema: {type: string}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /app.js:
+    get:
+      summary: Get Web UI JavaScript
+      responses:
+        '200':
+          description: JavaScript asset
+          content:
+            text/javascript:
+              schema: {type: string}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /style.css:
+    get:
+      summary: Get Web UI stylesheet
+      responses:
+        '200':
+          description: CSS asset
+          content:
+            text/css:
+              schema: {type: string}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /favicon.ico:
+    get:
+      summary: Get empty favicon response
+      responses:
+        '204': {description: Empty response}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /jobs:
+    post:
+      summary: Start the single global SRT job
+      description: >-
+        Returns before generation completes. A different completed job is replaced
+        by this submission. X-LocalTTS-Token comes from GET /; this is a local UI
+        token, not remote API authentication. Content-Length is required.
+      security: [{localUiToken: []}]
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+              description: UTF-8 or UTF-8 BOM SRT; at most 1048576 bytes and last cue end at most 10 minutes.
+      responses:
+        '202':
+          description: Job started, not completed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state]
+                properties:
+                  state: {type: string, enum: [running]}
+        '400': {$ref: '#/components/responses/InputError'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Busy'}
+  /status:
+    get:
+      summary: Get the single global job snapshot
+      responses:
+        '200':
+          description: State and progress; completion fields vary with outcome
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/JobStatus'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /download:
+    get:
+      summary: Download the current completed WAV
+      responses:
+        '200':
+          description: 22050 Hz mono PCM16 WAV
+          content:
+            audio/wav:
+              schema: {type: string, format: binary}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+components:
+  securitySchemes:
+    localUiToken:
+      type: apiKey
+      in: header
+      name: X-LocalTTS-Token
+      description: Per-process token embedded in GET / HTML; not external authentication.
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+    JobStatus:
+      type: object
+      required: [state, processed, total, overflow_count]
+      additionalProperties: true
+      properties:
+        state: {type: string, enum: [idle, running, done, failed]}
+        processed: {type: integer, minimum: 0}
+        total: {type: integer, minimum: 0}
+        overflow_count: {type: integer, minimum: 0}
+        overflows:
+          type: array
+          items: {$ref: '#/components/schemas/Overflow'}
+        errors:
+          type: array
+          items: {$ref: '#/components/schemas/JobError'}
+        segments:
+          type: array
+          items: {$ref: '#/components/schemas/Segment'}
+        sample_rate: {type: integer, example: 22050}
+        speed_adjustment: {type: string, example: disabled}
+        wav_frames: {type: integer}
+        wav_duration_ms: {type: number}
+        leading_silence_ms: {type: number, nullable: true}
+        trailing_silence_ms: {type: number}
+        device: {type: string, example: 'cuda:0'}
+        components: {type: object, additionalProperties: true}
+        device_events:
+          type: array
+          items: {type: object, additionalProperties: true}
+    Overflow:
+      type: object
+      required: [number, available_ms, actual_ms, excess_ms]
+      properties:
+        number: {type: integer}
+        available_ms: {type: number}
+        actual_ms: {type: number}
+        excess_ms: {type: number}
+    JobError:
+      type: object
+      required: [reason]
+      properties:
+        number: {type: integer}
+        reason: {type: string}
+    Segment:
+      type: object
+      required: [number, requested_start_ms, placed_start_frame, duration_ms, raw_duration_ms, trimmed_leading_ms, generation_seconds, rtf, detected_onset_ms, onset_deviation_ms, detected_end_ms]
+      properties:
+        number: {type: integer}
+        requested_start_ms: {type: integer}
+        placed_start_frame: {type: integer}
+        duration_ms: {type: number}
+        raw_duration_ms: {type: number}
+        trimmed_leading_ms: {type: number}
+        generation_seconds: {type: number}
+        rtf: {type: number}
+        detected_onset_ms: {type: number}
+        onset_deviation_ms: {type: number}
+        detected_end_ms: {type: number}
+  responses:
+    InputError:
+      description: Invalid SRT or input size
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    Busy:
+      description: A job is running
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+    Forbidden:
+      description: Host or token rejected; plain text
+      content:
+        text/plain:
+          schema: {type: string}
+    NotFound:
+      description: No completed WAV or path/content type mismatch; plain text
+      content:
+        text/plain:
+          schema: {type: string}
