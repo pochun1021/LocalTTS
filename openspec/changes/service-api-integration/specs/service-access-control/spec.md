@@ -22,7 +22,7 @@
 - **THEN** 服務仍拒絕該請求，不提供 UI token、狀態或 WAV
 
 ### Requirement: 呼叫端身分與工作隔離
-版本 API 在 localhost 與跨主機模式 SHALL 驗證每個呼叫端獨立的高熵 API key，僅保存其雜湊，並限制其可存取的工作；未授權提交、狀態查詢、取消與 WAV 下載 SHALL 被拒絕。查詢其他呼叫端 Job SHALL 不透露其存在。既有 Web UI token SHALL 不作版本 API 憑證。跨主機模式的 OpenAPI 與 Swagger UI SHALL 以瀏覽器可用的 HTTP Basic challenge 驗證呼叫端 ID 與同一 API key，且不得在文件、URL 或日誌內嵌憑證。
+Phase C 開放 Job HTTP 路由前，本機版本 API SHALL 驗證每個呼叫端獨立的高熵 API key，僅保存其雜湊，並限制其可存取的工作；Phase E 跨主機模式 SHALL 沿用相同認證與所有權機制。未授權提交、狀態查詢、取消與 WAV 下載 SHALL 被拒絕。查詢其他呼叫端 Job SHALL 不透露其存在。既有 Web UI token SHALL 不作版本 API 憑證。Phase E 跨主機模式的 OpenAPI 與 Swagger UI SHALL 以瀏覽器可用的 HTTP Basic challenge 驗證呼叫端 ID 與同一 API key，且不得在文件、URL 或日誌內嵌憑證。
 
 #### Scenario: 未授權查詢
 - **WHEN** 呼叫端查詢不屬於自己的 Job ID

@@ -8,11 +8,13 @@
 
 ## Phase B — Job 管理
 
-- [ ] B1 增加使用者可寫資料目錄、SQLite Job／所有權／FIFO 佇列、輸入與 WAV 檔案、單一實例鎖及原子完成；以假引擎測試多呼叫端同時提交、容量滿、工作隔離與單一 Worker。
-- [ ] B2 實作 queued／running／cancel_requested／done／failed／cancelled／expired 轉移、排隊與執行期限、取消競態、terminal 保留與 tombstone 清理；測試 202／200／409、410→404、斷線與無部分 WAV。
-- [ ] B3 實作重啟恢復：queued 依原順序接續、running／cancel_requested 變 `interrupted` failed、done WAV 核對、孤兒及暫存檔清理、多實例拒絕；用重啟測試驗證。
+- [x] B1 增加使用者可寫資料目錄、SQLite Job／所有權／FIFO 佇列、輸入與 WAV 檔案、單一實例鎖及原子完成；以假引擎測試多呼叫端同時提交、容量滿、工作隔離與單一 Worker。
+- [x] B2 實作 queued／running／cancel_requested／done／failed／cancelled／expired 轉移、排隊與執行期限、取消競態、terminal 保留與 tombstone 清理；測試 202／200／409、410→404、斷線與無部分 WAV。
+- [x] B3 實作重啟恢復：queued 依原順序接續、running／cancel_requested 變 `interrupted` failed、done WAV 核對、孤兒及暫存檔清理、多實例拒絕；用重啟測試驗證。
 
-## Phase C — 推論整合
+## Phase C — 本機認證與推論整合
+
+- [ ] C0 在本機 v1 API 加入每呼叫端獨立高熵 API key、雜湊儲存與所有權授權；提交、查詢、取消及下載都先認證，其他呼叫端的 Job 回 404。此關卡先於 Job HTTP 路由啟用。
 
 - [ ] C1 以 `/v1/jobs/text` 與 `/v1/jobs/srt` 接入既有引擎、SRT 解析／時間軸及 WAV 格式；補上按 ID 狀態、取消及音訊下載，HTTP schema／錯誤／OpenAPI 契約與假引擎測試一致。
 - [ ] C2 對每件工作記錄請求裝置、實際裝置、元件裝置、Fallback 事件與受控原因；測試不支援 CUDA 算子回退及其他 CUDA 失敗，保留原始證據而不把 CPU 完成標為 CUDA 通過。
@@ -25,6 +27,6 @@
 
 ## Phase E — 跨主機安全與整合驗證
 
-- [ ] E1 在本機與遠端 v1 API 加入每呼叫端獨立高熵 API key、雜湊儲存、所有權及安全錯誤；遠端另需明確啟用、TLS 與受認證的 `/docs`／`/openapi.json`。測試偽造 Host、跨客戶存取、缺 TLS／憑證與密鑰不落日誌。
+- [ ] E1 遠端 v1 API 需明確啟用、TLS 與受認證的 `/docs`／`/openapi.json`，沿用 Phase C 的每呼叫端 API key 與所有權授權。測試偽造 Host、跨客戶存取、缺 TLS／憑證與密鑰不落日誌。
 - [ ] E2 以獨立於 UI 的 HTTP Client 行程經真實 HTTP 完成文字及 SRT 提交、各自 ID 輪詢、WAV 解碼、多呼叫端隔離、取消、重啟與跨主機 TLS 驗收；分列假引擎、真實模型及 Windows CUDA 證據，不以內部函式呼叫替代。
 - [ ] E3 更新 API、設定、憑證輪替、清理及 Windows 非管理員部署指南，驗證使用者可寫目錄與回復程序，不自動更動系統權限或防火牆；模型／參考聲線權利核准前不宣稱正式對外可用。

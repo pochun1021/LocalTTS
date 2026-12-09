@@ -7,14 +7,14 @@ import re
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.openapi.docs import get_swagger_ui_html
-from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 
 SWAGGER_ASSETS = Path(__file__).parent / "static" / "swagger-ui"
+PUBLIC_SWAGGER_ASSETS = frozenset({"swagger-ui-bundle.js", "swagger-ui.css", "favicon-32x32.png"})
 UNSUPPORTED_VERSION = re.compile(r"^/v(\d+)(?:/|$)")
 
 
@@ -31,7 +31,11 @@ def create_app() -> FastAPI:
         docs_url=None,
         redoc_url=None,
     )
-    app.mount("/swagger-ui", StaticFiles(directory=SWAGGER_ASSETS), name="swagger-ui")
+    @app.get("/swagger-ui/{asset}", include_in_schema=False)
+    def swagger_asset(asset: str):
+        if asset not in PUBLIC_SWAGGER_ASSETS:
+            raise HTTPException(status_code=404)
+        return FileResponse(SWAGGER_ASSETS / asset)
 
     @app.middleware("http")
     async def reject_unsupported_version(request: Request, call_next):

@@ -51,6 +51,9 @@ class ServiceApiHttpTests(unittest.TestCase):
                 with urlopen(base + path, timeout=2) as response:
                     self.assertEqual(response.status, 200)
                     self.assertTrue(response.read())
+            with self.assertRaises(HTTPError) as hidden_asset:
+                urlopen(base + "/swagger-ui/README.md", timeout=2)
+            self.assertEqual(hidden_asset.exception.code, 404)
 
             with self.assertRaises(HTTPError) as unsupported:
                 urlopen(base + "/v2/jobs", timeout=2)
