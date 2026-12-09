@@ -2,6 +2,8 @@
 
 日期：2026-12-09。範圍：獨立內部 Job 管理器；沒有真實模型、Job HTTP 路由、Web UI 或 Windows CUDA 部署變更。所有容量與期限只由測試明確注入，不是正式預設值或效能驗收。
 
+Phase B 審查後狀態為 **Conditional NO-GO**；後續修正與重驗另見 [Phase B-R1 證據](service-api-b-r1.md)。本頁保留原始測試與失敗紀錄。
+
 ## 依賴安全與相容性
 
 | 項目 | 現況及判定 |

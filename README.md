@@ -12,7 +12,7 @@ LocalTTS 依 UTF-8 SRT 時間軸，使用本機 BreezyVoice 產生繁體中文�
 
 OpenAPI 是 HTTP API 文件格式，OpenSpec 是本專案的變更規格流程；兩者都不需要 OpenAI 服務或雲端推論。
 
-`service-api-integration` Phase A 另有獨立的 API 基礎入口：在使用者自己的 Python 環境安裝 `requirements-service.txt` 後，執行 `python -m localtts.service_api --port 8765`，可在同機查看 `/v1/health`、`/openapi.json` 與 `/docs`。Phase B 已加入只供內部使用的持久 Job 管理器，但此入口仍**沒有語音 Job 端點**；同一埠不能同時執行既有 `serve`。Phase A 與 B 的驗證界線分別見[Phase A 紀錄](docs/evaluations/service-api-phase-a.md)與[Phase B 紀錄](docs/evaluations/service-api-phase-b.md)。
+`service-api-integration` Phase A 另有獨立的 API 基礎入口：在使用者自己的 Python 環境安裝 `requirements-service.txt` 後，執行 `python -m localtts.service_api --port 8765`，可在同機查看 `/v1/health`、`/openapi.json` 與 `/docs`。Phase B 已加入只供內部使用的持久 Job 管理器，但此入口仍**沒有語音 Job 端點**；同一埠不能同時執行既有 `serve`。Phase A、B 與 B-R1 的驗證界線分別見[Phase A 紀錄](docs/evaluations/service-api-phase-a.md)、[Phase B 紀錄](docs/evaluations/service-api-phase-b.md)與[B-R1 審查證據](docs/evaluations/service-api-b-r1.md)。
 
 目前模型與參考聲線仍屬待人工聽測、授權及 Windows 實機確認的候選。程式可供驗證與部署準備；未實測的 Windows CUDA、完整離線能力與台灣華語品質不可標示為通過。使用限制與待核准事項見[模型與聲線權利](docs/model-rights.md)。既有 [MPS FAIL 證據](docs/evaluations/breezyvoice-p0b3-b2-b.md)保留。
 

@@ -24,6 +24,8 @@
 
 9. **獨立 HTTP Client 驗收。** 以獨立於 Web UI 的 HTTP Client 行程，經真正 loopback HTTP 呼叫提交文字及 SRT、輪詢各自 ID、下載並解碼完整 WAV，並覆蓋錯誤、取消、重啟與多呼叫端隔離。fixture／假引擎測試與真實模型驗收分開報告；不得以 app 內部呼叫、Swagger UI 或 mock 成功代替獨立整合證據。跨主機模式另驗證 TLS 與權限；Windows CUDA 部署結果是獨立證據，不是 API 功能已通過的替代品。
 
+10. **Phase B-R1 修正。** 以獨立維護執行緒週期檢查 queued 期限與 terminal 清理；推論仍由唯一 Worker 序列執行。維護及儲存異常須留下受控診斷並反映於內部健康狀態，不得無聲結束執行緒。提交及原子完成時保存輸入與 WAV 的大小及 SHA-256；重啟恢復 queued、核對 done 及每次下載都重新驗證檔案完整性，異常工作不得執行或交付音訊。Phase B 不新增 Job HTTP 路由，內部健康資訊亦不作為 Phase A `/v1/health` 的 Worker 驗收聲明。依賴相容性在隔離 venv 驗證；現有模型環境與 Windows CUDA 部署維持獨立。
+
 ## Risks / Trade-offs
 
 - [長篇 SRT 耗時與音訊記憶體／磁碟成長] → 先保留保守上限，測量 Windows 資源後核准提高；設定佇列、磁碟配額與清理。

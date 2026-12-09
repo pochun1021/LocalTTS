@@ -107,6 +107,18 @@ Job 狀態 SHALL 區分請求裝置與實際裝置，並提供各元件實際裝
 - **WHEN** 工作超過已公布的排隊或執行期限
 - **THEN** 工作在安全邊界成為 failed，錯誤碼分別為 `queue_timeout` 或 `execution_timeout`，不提供部分 WAV
 
+#### Scenario: 推論長時間阻塞
+- **WHEN** 唯一推論 Worker 正在執行長時間工作，其他 queued 工作到達排隊期限或 terminal 結果到達保留期限
+- **THEN** 獨立維護排程仍會處理逾時與清理，不啟動第二個推論 Worker
+
+#### Scenario: 儲存或清理異常
+- **WHEN** 週期清理或 Worker 的儲存操作發生例外
+- **THEN** 內部健康狀態與受控診斷記錄異常，執行緒不無聲退出；未完成的 WAV 不得交付
+
+#### Scenario: 持久檔案遭竄改
+- **WHEN** queued 輸入或 done WAV 在重啟前，或 done WAV 在下載前，與提交時記錄的大小及雜湊不符
+- **THEN** 該工作不繼續推論或交付音訊，並顯示可辨識的失敗原因
+
 ### Requirement: 併發呼叫端隔離與獨立 HTTP 驗收
 系統 SHALL 對每個 Job 固定所有權，認證後才查詢／取消／下載；他人 Job 與不存在的 ID SHALL 一律回 404。整合驗收 SHALL 使用獨立於 Web UI 的 HTTP Client 行程經實際 HTTP 提交文字及 SRT、輪詢、下載並解碼 WAV，並驗證多呼叫端隔離、取消及重啟；fixture／假引擎與真實模型證據 SHALL 分開標示，不得以內部函式呼叫代替 HTTP 驗收。
 

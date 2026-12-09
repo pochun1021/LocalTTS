@@ -12,6 +12,13 @@
 - [x] B2 實作 queued／running／cancel_requested／done／failed／cancelled／expired 轉移、排隊與執行期限、取消競態、terminal 保留與 tombstone 清理；測試 202／200／409、410→404、斷線與無部分 WAV。
 - [x] B3 實作重啟恢復：queued 依原順序接續、running／cancel_requested 變 `interrupted` failed、done WAV 核對、孤兒及暫存檔清理、多實例拒絕；用重啟測試驗證。
 
+## Phase B-R1 — Conditional NO-GO 修正與重驗
+
+- [x] B-R1.1 以獨立維護排程讓 queued 逾時及週期清理不受長時間推論阻塞，仍僅有單一推論 Worker；儲存與清理異常不得讓執行緒無聲退出，提供健康狀態與受控診斷。
+- [x] B-R1.2 下載及重啟時驗證 WAV 完整性，恢復 queued 時驗證輸入完整性；異常資料不得下載或繼續執行。
+- [x] B-R1.3 修正 FIFO 併發測試順序假設及 unittest discover 匯入路徑，加入清理／儲存異常、真實子行程中斷恢復與多行程鎖測試，保留既有回歸證據。
+- [x] B-R1.4 在隔離 venv 驗證安全且相容的 FastAPI／Starlette／Pydantic／BreezyVoice 依賴組合，保存版本鎖定與 pip check 證據，不改現有模型環境；完成回歸及 OpenSpec strict validation。
+
 ## Phase C — 本機認證與推論整合
 
 - [ ] C0 在本機 v1 API 加入每呼叫端獨立高熵 API key、雜湊儲存與所有權授權；提交、查詢、取消及下載都先認證，其他呼叫端的 Job 回 404。此關卡先於 Job HTTP 路由啟用。
