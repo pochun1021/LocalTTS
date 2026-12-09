@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "kind": "real_model_loopback_http",
+  "platform": "darwin",
+  "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+  "results": {
+    "text": {
+      "job_id": "8ef3fbc5bc4945b48c4bf945c32e77ae",
+      "state": "done",
+      "actual_device": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "device_events": [
+        {
+          "event": "device_selected"
+        },
+        {
+          "event": "inference"
+        }
+      ],
+      "report": null,
+      "wav": {
+        "channels": 1,
+        "sample_width": 2,
+        "sample_rate": 22050,
+        "frames": 127488,
+        "sha256": "1d5f9f2c101fbf72ab79c876dfc48893cd6978f7be3ca107ef80f2b365ed932f"
+      }
+    },
+    "srt": {
+      "job_id": "4da3fb65e2334fa6a1b84b45e66285e3",
+      "state": "done",
+      "actual_device": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "device_events": [
+        {
+          "event": "device_selected"
+        },
+        {
+          "event": "inference"
+        },
+        {
+          "event": "inference"
+        },
+        {
+          "event": "inference"
+        },
+        {
+          "event": "inference"
+        },
+        {
+          "event": "inference"
+        }
+      ],
+      "report": {
+        "processed": 4,
+        "total": 4,
+        "overflow_count": 0,
+        "overflows": [],
+        "errors": []
+      },
+      "wav": {
+        "channels": 1,
+        "sample_width": 2,
+        "sample_rate": 22050,
+        "frames": 1543500,
+        "sha256": "811097b1d5e9701a2f1194bf96e6de210dd3e314b8c7e755f78283871ee46b37"
+      }
+    }
+  }
+}

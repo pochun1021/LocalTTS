@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import logging
 import os
 import sqlite3
@@ -30,6 +31,14 @@ class StoreBusyError(Exception):
 
 class IntegrityError(Exception):
     """Persisted input or audio no longer matches its committed digest."""
+
+
+class JobFailure(Exception):
+    """A bounded, public error code from the inference adapter."""
+
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
 
 
 @dataclass(frozen=True)
@@ -144,6 +153,7 @@ class JobStore:
         self._diagnostic: dict | None = None
         self._error_count = 0
         self._worker_enabled = False
+        self._worker_context = threading.local()
 
     def start(self, *, worker: bool = True) -> None:
         if self._db is not None:
@@ -167,9 +177,9 @@ class JobStore:
                 created REAL NOT NULL, updated REAL NOT NULL, started REAL,
                 terminal REAL, expired REAL, error TEXT, progress REAL NOT NULL DEFAULT 0,
                 input_bytes INTEGER NOT NULL, wav_bytes INTEGER NOT NULL DEFAULT 0,
-                input_sha256 TEXT, wav_sha256 TEXT)""")
+                input_sha256 TEXT, wav_sha256 TEXT, device_json TEXT, report_json TEXT)""")
             columns = {row["name"] for row in self._db.execute("PRAGMA table_info(jobs)")}
-            for column in ("input_sha256", "wav_sha256"):
+            for column in ("input_sha256", "wav_sha256", "device_json", "report_json"):
                 if column not in columns:
                     self._db.execute(f"ALTER TABLE jobs ADD COLUMN {column} TEXT")
             self._recover()
@@ -233,7 +243,7 @@ class JobStore:
     def _wav(self, job_id: str) -> Path:
         return self.directory / (job_id + ".wav")
 
-    def submit(self, owner: str, kind: str, data: bytes) -> str:
+    def submit(self, owner: str, kind: str, data: bytes, *, requested_device: str | None = None) -> str:
         if not owner or not kind or not isinstance(data, bytes) or not data:
             raise ValueError("owner, kind and nonempty bytes are required")
         if len(data) > self.limits.max_input_bytes:
@@ -249,7 +259,9 @@ class JobStore:
             _atomic_write(path, data)
             now = self.clock()
             try:
-                db.execute("INSERT INTO jobs(id,owner,kind,state,created,updated,input_bytes,input_sha256) VALUES(?,?,?,'queued',?,?,?,?)", (job_id, owner, kind, now, now, len(data), _digest(data)))
+                device = json.dumps({"requested_device": requested_device, "actual_device": None,
+                                     "components": {}, "device_events": []})
+                db.execute("INSERT INTO jobs(id,owner,kind,state,created,updated,input_bytes,input_sha256,device_json) VALUES(?,?,?,'queued',?,?,?,?,?)", (job_id, owner, kind, now, now, len(data), _digest(data), device))
             except BaseException:
                 path.unlink(missing_ok=True)
                 raise
@@ -260,6 +272,31 @@ class JobStore:
         with self._guard:
             row = self._required_db().execute("SELECT * FROM jobs WHERE id=? AND owner=?", (job_id, owner)).fetchone()
             return dict(row) if row else None
+
+    def update_progress(self, job_id: str, processed: int, total: int) -> None:
+        with self._guard:
+            self._required_db().execute(
+                "UPDATE jobs SET progress=?,updated=? WHERE id=? AND state IN ('running','cancel_requested')",
+                (processed / total, self.clock(), job_id),
+            )
+
+    def update_device(self, job_id: str, detail: dict) -> None:
+        with self._guard:
+            self._required_db().execute(
+                "UPDATE jobs SET device_json=?,updated=? WHERE id=?",
+                (json.dumps(detail, ensure_ascii=False), self.clock(), job_id),
+            )
+
+    def current_job_id(self) -> str:
+        """Identify the job to an adapter running on the sole worker thread."""
+        return self._worker_context.job_id
+
+    def update_report(self, job_id: str, report: dict) -> None:
+        with self._guard:
+            self._required_db().execute(
+                "UPDATE jobs SET report_json=?,updated=? WHERE id=?",
+                (json.dumps(report, ensure_ascii=False), self.clock(), job_id),
+            )
 
     def lookup(self, owner: str, job_id: str) -> tuple[int, dict | None]:
         """Return the Phase C adapter's intended 200/410/404 lookup result."""
@@ -392,6 +429,7 @@ class JobStore:
             self._wake.clear()
             return
         job_id = row["id"]
+        self._worker_context.job_id = job_id
 
         def checkpoint() -> bool:
             with self._guard:
@@ -427,6 +465,8 @@ class JobStore:
                 now = self.clock()
                 current = db.execute("SELECT state,started FROM jobs WHERE id=?", (job_id,)).fetchone()
                 state = "cancelled" if current["state"] == "cancel_requested" else "failed"
-                error = None if state == "cancelled" else ("execution_timeout" if now - current["started"] >= self.limits.run_seconds else "output_capacity" if isinstance(exc, CapacityError) else "invalid_input" if isinstance(exc, IntegrityError) else "storage_error" if isinstance(exc, (OSError, sqlite3.Error)) else "engine_error")
+                error = None if state == "cancelled" else ("execution_timeout" if now - current["started"] >= self.limits.run_seconds else "output_capacity" if isinstance(exc, CapacityError) else "invalid_input" if isinstance(exc, IntegrityError) else "storage_error" if isinstance(exc, (OSError, sqlite3.Error)) else exc.code if isinstance(exc, JobFailure) else "engine_error")
                 db.execute("UPDATE jobs SET state=?,error=?,updated=?,terminal=? WHERE id=? AND state IN ('running','cancel_requested')", (state, error, now, now, job_id))
                 self._wav(job_id).unlink(missing_ok=True)
+        finally:
+            del self._worker_context.job_id

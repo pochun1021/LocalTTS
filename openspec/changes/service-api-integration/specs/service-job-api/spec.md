@@ -6,6 +6,17 @@
 
 ## ADDED Requirements
 
+### Requirement: 分離 MVP 驗收關卡
+Functional、Performance 與 Security Gate SHALL 各自以對應證據判定，不得以一個 Gate 的 PASS 代替另一 Gate。既有 C-P0 安全 FAIL SHALL 保留，且不得因受控 loopback 地端開發繼續而改判 PASS。MVP 功能完成後 SHALL 另行 Security Hardening，對依賴升級、漏洞修補及模型／HTTP 回歸重新驗收。未通過正式安全驗收與必要權利核准前 SHALL 不公開部署；開發中發現可直接利用的重大漏洞 SHALL 優先處理。
+
+#### Scenario: 功能驗收與安全失敗並存
+- **WHEN** 固定 16 句、SRT 或 HTTP 流程通過，但舊依賴仍有未解安全公告
+- **THEN** 對應功能可依真實證據標 PASS，Security 維持 FAIL，服務僅限受控地端驗證
+
+#### Scenario: 效能或平台未實測
+- **WHEN** 只有 Mac CPU 或假引擎結果，尚無 Windows CUDA／CPU 實測
+- **THEN** Windows Performance 與 CUDA 功能不得標 PASS，並保留待驗證項目
+
 ### Requirement: API v1 版本邊界
 所有新的業務端點 SHALL 使用 `/v1` 前綴；初版 SHALL 提供 `/v1/health` 回報 API 行程健康及版本，而不宣稱模型或 Worker 可用。未知版本 SHALL 回傳 404 與可辨識的版本錯誤，不得自動映射至 v1；既有本機 Web UI 路徑不因版本管理而改名。每階段 OpenAPI SHALL 只列出已實作端點。
 

@@ -59,3 +59,11 @@ else:
 ```
 
 這個範例不適合多個獨立呼叫端同時使用：`/status` 與 `/download` 沒有 Job ID，可能讀到別人的結果。正式跨系統整合前須先完成隔離、認證及清理設計；提案見 [OpenSpec 變更](../openspec/changes/service-api-integration/proposal.md)。
+
+# 實驗性 v1 Job API（受控 loopback 開發）
+
+Phase C 的 Job API 須在本機明確提供資料目錄、每呼叫端 API key 雜湊檔、容量設定及 `--experimental-candidate` 才會開啟；不提供這些參數時仍只有 Phase A 健康與文件路由。先以 `python -m localtts.api_keys --file <使用者私有路徑>/keys.json --client <呼叫端ID>` 建立 256-bit key；只顯示一次原始 key，檔內僅存 SHA-256。各呼叫端使用 `Authorization: Bearer <key>`，別人的 Job 與不存在的 ID 都回 404。不得將 key 放在 URL、原始碼或日誌。
+
+容量 JSON 須由操作者提供 `max_active`、`max_input_bytes`、`max_disk_bytes`、`queue_seconds`、`run_seconds`、`retain_seconds`、`tombstone_seconds` 七個正數；Windows 實測與整合需求核准前不提供正式預設值。啟動範例：`python -m localtts.service_api --port 8765 --data-dir <私有資料目錄> --keys-file <keys.json> --limits-json <limits.json> --experimental-candidate`。預設仍僅綁 `127.0.0.1`；請使用含既有模型依賴與 Service API 依賴的已驗證環境，模型資產預設在 `models/breezyvoice-p0b2`。
+
+`POST /v1/jobs/text` 接受 `{"text":"..."}`；`POST /v1/jobs/srt` 接受 `Content-Type: application/x-subrip` 的原始 UTF-8 SRT。成功接受回 202、Job ID 及 `Location`；`GET /v1/jobs/{id}` 查狀態、`GET /v1/jobs/{id}/audio` 下載完成 WAV、`POST /v1/jobs/{id}/cancel` 取消。排隊／未完成音訊回 409，已逾期回 410，容量滿回 429。獨立 HTTP Client 的假引擎驗證與真實模型、Windows CUDA 驗收須分開記錄。此階段不得公開部署。

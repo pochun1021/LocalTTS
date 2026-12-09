@@ -35,7 +35,12 @@
 
 ## 6. 整合驗收
 
+驗收分列 Functional、Performance、Security Gate；既有 C-P0／R1／R2／R3 安全證據與 FAIL 不更動。沿用可運作的模型環境及依賴鎖定，不等待 R3 修補即可進行受控地端功能與效能驗證；公開部署仍須正式安全及權利驗收。
+
 - [ ] 6.1 在可用的 macOS、Windows、Linux 環境逐項驗證平台／模型／Backend／硬體組合，至少使用 Mac mini M4（32GB RAM）作初期實測，Windows RTX 5080 Laptop（16GB）可作第二環境；以實測報告更新相容性矩陣，未測組合明列尚未驗證，僅通過者宣稱支援。
 - [ ] 6.2 用多段繁體中文 SRT 跑完整流程，量測生成時間、記憶體、前置與尾端靜音、各段實際語音起點及時間對齊；保留可檢查的 WAV、量測紀錄與依人工核准門檻判定的結論。
 - [ ] 6.3 在模型及相依檔案備妥後切斷網路，由本機 Web UI 上傳 SRT 並下載完整 WAV；以網路隔離紀錄及可播放的 WAV 驗證已實測組合的全流程離線。
 - [ ] 6.4 以多段緊湊字幕造成超時，確認 UI 顯示已處理／總段落／超時數及所有超時段與各自超出量、沒有完成 WAV，並檢查其他段落未被截斷、覆蓋或平移；保存瀏覽器與音訊驗收紀錄。
+- [ ] 6.5 Functional Gate：固定 16 句與四段 SRT、Windows 原生 CUDA 及 GPU First／CPU Fallback 各自保存輸出與實際裝置；Mac CPU、Windows CUDA、Windows CPU 不互相代判。
+- [ ] 6.6 Performance Gate：對同一批固定輸入記錄耗時、RTF、RAM／VRAM、SRT 對齊及已核准門檻；缺少 Windows 實測或核准門檻時標 PARTIAL／NOT_RUN。
+- [ ] 6.7 Security Gate：保留既有 FAIL，MVP 功能完成後按 Service API Security Hardening 集中修補並重跑功能、效能及安全回歸；期間發現可直接利用重大漏洞立即處理，正式驗收前不公開部署。

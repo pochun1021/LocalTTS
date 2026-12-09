@@ -37,6 +37,8 @@
 
 ## Migration Plan
 
+**2026-12-09 驗收順序調整。** C-P0 原安全關卡結果維持 FAIL，C-P0、R1、R2 與 R3 嘗試的原始紀錄和鎖定檔全數保留。R3 依賴升級與漏洞修補暫停；以現有可運作模型環境繼續固定 16 句、SRT、Windows CUDA 與 GPU First／CPU Fallback 驗收。Functional Gate 判定輸出與 HTTP 行為，Performance Gate 判定實測資源與時間，Security Gate 獨立維持 FAIL，直到 MVP 功能完成後的 Security Hardening 修補及完整回歸。Security FAIL 不阻斷受控 loopback 地端開發，但任何可直接利用的重大漏洞須即時優先處理，正式安全驗收及權利核准前不得公開部署。三種 Gate 各自記錄 PASS／FAIL／PARTIAL／NOT_RUN，不相互代判。
+
 1. **Phase A API 基礎：** 固定現行 HTTP／推論回歸基線；新增獨立 FastAPI app、loopback 啟動入口、`/v1/health`、自動 OpenAPI 與離線 Swagger UI、版本錯誤及基礎 HTTP 測試。現有 `serve`、Web UI、Job 與推論路徑仍照舊；不發布未實作的 Job 路由。此階段不宣稱服務整合、效能或 CUDA 通過。
 2. **Phase B Job 管理：** SQLite、輸入／結果檔案、單一 Worker、生命週期、取消／期限／清理、重啟恢復與所有權；以假引擎測試狀態及並發，不接模型。
 3. **Phase C 本機認證與推論整合：** 先加入每呼叫端 API key 與所有權授權，再開放 Job HTTP 路由；將文字及 SRT Job 接到既有引擎與 WAV 契約，補全實際裝置／Fallback 事件及版本 API 的生成端點；驗證 CPU／CUDA 證據分級。

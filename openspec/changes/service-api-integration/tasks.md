@@ -21,11 +21,19 @@
 
 ## Phase C — 本機認證與推論整合
 
-- [ ] C0 在本機 v1 API 加入每呼叫端獨立高熵 API key、雜湊儲存與所有權授權；提交、查詢、取消及下載都先認證，其他呼叫端的 Job 回 404。此關卡先於 Job HTTP 路由啟用。
+- [x] C-P0 Functional Gate：沿用現有可運作的模型環境與既有鎖定，完成真實 BreezyVoice CPU 單句、固定 16 句及 SRT 回歸，對照 Mac CPU 基線；分別記錄 PASS／FAIL／PARTIAL，不以 Security FAIL 阻斷受控地端 C0–C2 開發。原 C-P0、R1、R2 及 R3 嘗試證據均保留；R3 依賴升級與漏洞修補暫停，不將既有 Security FAIL 改判 PASS。
 
-- [ ] C1 以 `/v1/jobs/text` 與 `/v1/jobs/srt` 接入既有引擎、SRT 解析／時間軸及 WAV 格式；補上按 ID 狀態、取消及音訊下載，HTTP schema／錯誤／OpenAPI 契約與假引擎測試一致。
-- [ ] C2 對每件工作記錄請求裝置、實際裝置、元件裝置、Fallback 事件與受控原因；測試不支援 CUDA 算子回退及其他 CUDA 失敗，保留原始證據而不把 CPU 完成標為 CUDA 通過。
+- [x] C0 在本機 v1 API 加入每呼叫端獨立高熵 API key、雜湊儲存與所有權授權；提交、查詢、取消及下載都先認證，其他呼叫端的 Job 回 404。此關卡先於 Job HTTP 路由啟用。
+
+- [x] C1 以 `/v1/jobs/text` 與 `/v1/jobs/srt` 接入既有引擎、SRT 解析／時間軸及 WAV 格式；補上按 ID 狀態、取消及音訊下載，HTTP schema／錯誤／OpenAPI 契約與假引擎測試一致。
+- [x] C2 對每件工作記錄請求裝置、實際裝置、元件裝置、Fallback 事件與受控原因；測試不支援 CUDA 算子回退及其他 CUDA 失敗，保留原始證據而不把 CPU 完成標為 CUDA 通過。
 - [ ] C3 依獨立 Windows CUDA／CPU 實測與整合需求核准文字、長篇 SRT、佇列、磁碟與期限數值；未核准前不提高既有 SRT 限制，不以假引擎效能作實測結論。Windows CUDA 部署驗證可獨立先行。
+
+## MVP 驗收關卡（彼此獨立）
+
+- [ ] G-F Functional：固定 16 句、四段 SRT、GPU First／CPU Fallback 及 C0–C2 的完整獨立 HTTP Client 驗收各有真實結果；假引擎、Mac CPU、Windows CUDA／CPU 證據分列，未測項不得標 PASS。
+- [ ] G-P Performance：以現有固定樣本記錄生成時間、RTF、RAM／VRAM、SRT 對齊及裝置；Mac 與 Windows 分別判定，門檻未核准時記 PARTIAL，不用功能成功代替效能通過。
+- [ ] G-S Security：保留 C-P0／R1／R2／R3 的安全失敗及稽核結果為 FAIL；受控 loopback 地端 MVP 開發可繼續，正式安全驗收及模型／聲線權利未通過前不得對外公開部署。開發期間若發現可直接利用的重大漏洞，優先修補並回歸，不等待 hardening。
 
 ## Phase D — Web UI 遷移
 
@@ -37,3 +45,8 @@
 - [ ] E1 遠端 v1 API 需明確啟用、TLS 與受認證的 `/docs`／`/openapi.json`，沿用 Phase C 的每呼叫端 API key 與所有權授權。測試偽造 Host、跨客戶存取、缺 TLS／憑證與密鑰不落日誌。
 - [ ] E2 以獨立於 UI 的 HTTP Client 行程經真實 HTTP 完成文字及 SRT 提交、各自 ID 輪詢、WAV 解碼、多呼叫端隔離、取消、重啟與跨主機 TLS 驗收；分列假引擎、真實模型及 Windows CUDA 證據，不以內部函式呼叫替代。
 - [ ] E3 更新 API、設定、憑證輪替、清理及 Windows 非管理員部署指南，驗證使用者可寫目錄與回復程序，不自動更動系統權限或防火牆；模型／參考聲線權利核准前不宣稱正式對外可用。
+
+## MVP 功能完成後 — Security Hardening
+
+- [ ] H1 在隔離候選環境集中處理 R3 依賴升級、已知漏洞與可利用性，保存原鎖定、所有舊版稽核及試驗證據；不得覆寫基線或直接變更現有可運作模型環境。
+- [ ] H2 對修補組合重跑固定 16 句、SRT、Windows CUDA／CPU Fallback、Service API HTTP 與安全回歸；正式 Security Gate 依完整證據重新判定，未通過前維持 FAIL 且不公開部署。

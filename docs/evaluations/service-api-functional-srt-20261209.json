@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "mode": "srt",
+  "requested_device": "cpu",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.10.22 (main, Oct  1 2026, 00:48:01) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "started_utc": "2026-12-09T03:39:28Z",
+  "rows": [],
+  "load_seconds": 8.351578291971236,
+  "actual_device": "cpu",
+  "components": {
+    "llm": "cpu",
+    "flow": "cpu",
+    "hift": "cpu",
+    "g2pw": "cpu",
+    "frontend_campplus_onnx": [
+      "CPUExecutionProvider"
+    ],
+    "frontend_tokenizer_onnx": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "torch": "2.3.1",
+  "torch_cuda_build": null,
+  "generation_seconds": 202.57912733301055,
+  "timeline": {
+    "processed": 4,
+    "total": 4,
+    "overflow_count": 0,
+    "overflows": [],
+    "errors": [],
+    "segments": [
+      {
+        "number": 1,
+        "requested_start_ms": 1000,
+        "placed_start_frame": 22050,
+        "duration_ms": 777.0975056689342,
+        "raw_duration_ms": 940.4081632653061,
+        "trimmed_leading_ms": 163.31065759637187,
+        "generation_seconds": 27.213880624971353,
+        "rtf": 28.938371324296796,
+        "detected_onset_ms": 1050.0226757369614,
+        "onset_deviation_ms": 50.022675736961446,
+        "detected_end_ms": 1774.6938775510205
+      },
+      {
+        "number": 2,
+        "requested_start_ms": 14000,
+        "placed_start_frame": 308700,
+        "duration_ms": 3467.120181405896,
+        "raw_duration_ms": 4284.081632653061,
+        "trimmed_leading_ms": 816.9614512471655,
+        "generation_seconds": 48.80133062496316,
+        "rtf": 11.391316695041896,
+        "detected_onset_ms": 14050.022675736962,
+        "onset_deviation_ms": 50.0226757369619,
+        "detected_end_ms": 17361.043083900226
+      },
+      {
+        "number": 3,
+        "requested_start_ms": 31000,
+        "placed_start_frame": 683550,
+        "duration_ms": 6775.14739229025,
+        "raw_duration_ms": 7500.045351473923,
+        "trimmed_leading_ms": 724.8979591836735,
+        "generation_seconds": 72.59680704202037,
+        "rtf": 9.679515741561952,
+        "detected_onset_ms": 31050.02267573696,
+        "onset_deviation_ms": 50.02267573696008,
+        "detected_end_ms": 37262.72108843538
+      },
+      {
+        "number": 4,
+        "requested_start_ms": 51000,
+        "placed_start_frame": 1124550,
+        "duration_ms": 5081.088435374149,
+        "raw_duration_ms": 5120.0,
+        "trimmed_leading_ms": 38.91156462585034,
+        "generation_seconds": 53.94755416701082,
+        "rtf": 10.536631673244301,
+        "detected_onset_ms": 51050.02267573696,
+        "onset_deviation_ms": 50.02267573696008,
+        "detected_end_ms": 55537.27891156462
+      }
+    ],
+    "sample_rate": 22050,
+    "speed_adjustment": "disabled",
+    "wav_frames": 1543500,
+    "wav_duration_ms": 70000.0,
+    "leading_silence_ms": 1050.0226757369614,
+    "trailing_silence_ms": 14462.721088435377
+  },
+  "input_sha256": "199b1b04262fa77a0d47732f75196eeea5120130bd8a17cc62816dfe987c4f8d",
+  "peak_ram_bytes": 12435767296,
+  "peak_vram_bytes": null,
+  "wav": {
+    "path": "/private/tmp/localtts-mvp-functional-srt-20261209.wav",
+    "frames": 1543500,
+    "sample_rate": 22050,
+    "sha256": "6a58aa16350d077c9c70344210ee006b6f5e6489cba3ae397bad2e58d7f770ef"
+  },
+  "device_events": [
+    {
+      "event": "device_selected",
+      "requested": "cpu",
+      "actual": "cpu",
+      "reason": "explicit cpu selection",
+      "load_seconds": 6.609839124954306,
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "transfers": [
+        "frontend CPU -> model cpu",
+        "model cpu -> WAV CPU"
+      ]
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "請稍等。",
+      "model_text": "請稍等。",
+      "protected_terms": [],
+      "seconds": 27.21375320793595,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "下一站是台北車站，請準備下車。",
+      "model_text": "下一站是台北車站，請準備下車。",
+      "protected_terms": [],
+      "seconds": 48.8012990829302,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "model_text": "會議訂在二零二六年十二月七日，上午九點三十分開始。",
+      "protected_terms": [],
+      "seconds": 72.59674362500664,
+      "peak_vram_bytes": null
+    },
+    {
+      "event": "inference",
+      "actual": "cpu",
+      "components": {
+        "llm": "cpu",
+        "flow": "cpu",
+        "hift": "cpu",
+        "g2pw": "cpu",
+        "frontend_campplus_onnx": [
+          "CPUExecutionProvider"
+        ],
+        "frontend_tokenizer_onnx": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "input": "請打開 iPhone 的 Wi-Fi，確認 App 已更新。",
+      "model_text": "請打開iPhone的Wi-Fi，確認App已更新。",
+      "protected_terms": [
+        "Wi-Fi"
+      ],
+      "seconds": 53.94745329092257,
+      "peak_vram_bytes": null
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # LocalTTS
 
+目前 MVP 開發及驗收順序見 [開發計畫](docs/mvp-development-plan.md)。Functional、Performance、Security 分別判定；既有 C-P0 安全 FAIL 仍有效，受控地端開發可繼續，正式安全驗收前不得公開部署。
+
 LocalTTS 依 UTF-8 SRT 時間軸，使用本機 BreezyVoice 產生繁體中文配音 WAV。預設採 **GPU First、CPU Fallback**：偵測到 CUDA 時選用 CUDA；未偵測到相容 GPU 時明示原因並使用 CPU。已知 MPS 原生 HiFT 算子失敗，暫不自動使用 MPS 或 Hybrid MPS。辨識到不支援的 CUDA 算子時，保留原始錯誤並以新的 CPU 模型重試；其他 CUDA 錯誤會停止，不會靜默切換裝置。
 
 定位為地端 TTS Service；Web UI 是目前的一個本機使用端。現有 HTTP 端點可供**同一主機**上的程式整合，但服務只監聽 `127.0.0.1`，一次只處理一件工作，沒有跨主機 API 認證、Job ID 或持久化。詳見 [整合指南](docs/api-integration.md)、[API Reference](docs/api-reference.md)、[OpenAPI 描述](docs/openapi.yaml)及[架構與設定](docs/service-architecture.md)。OpenAPI 是依現有 `http.server` 路由手工核對的描述，程式目前不會自動產生規格或 `/openapi.json`。
@@ -8,11 +10,12 @@ LocalTTS 依 UTF-8 SRT 時間軸，使用本機 BreezyVoice 產生繁體中文�
 | --- | --- | --- |
 | 同機 SRT 提交、狀態查詢與 WAV 下載 | **已實作；Mac Web UI 流程已驗證** | [Mac MVP 紀錄](docs/evaluations/mac-mvp.md)；獨立 API 客戶端與多呼叫端整合尚未驗證，且目前只有一個全域工作 |
 | Windows CUDA、離線與 Web UI 全流程 | **NOT_RUN／PARTIAL** | 見 [Windows 指南](docs/windows-deployment.md)與既有評估，不能用 Mac 結果替代 |
-| 跨主機 API、多 Job ID、持久化與主動清理 | **Phase B 內部 Job 管理已實作；HTTP Job API 與跨主機尚未實作** | [Phase B Fake Engine 紀錄](docs/evaluations/service-api-phase-b.md)與[OpenSpec 提案](openspec/changes/service-api-integration/proposal.md) |
+| 多 Job ID、持久化與主動清理 | **Phase B 內部 Job 管理及 C0–C2 loopback API 已實作；Mac HTTP 驗收 PASS** | [分離驗收紀錄](docs/evaluations/service-api-mvp-gates-20261209.md)、[API 使用方式](docs/api-integration.md)與[OpenSpec](openspec/changes/service-api-integration/proposal.md) |
+| 跨主機 API | **NOT_RUN／未啟用** | 正式安全、TLS、權利及平台驗收未完成，禁止公開部署 |
 
 OpenAPI 是 HTTP API 文件格式，OpenSpec 是本專案的變更規格流程；兩者都不需要 OpenAI 服務或雲端推論。
 
-`service-api-integration` Phase A 另有獨立的 API 基礎入口：在使用者自己的 Python 環境安裝 `requirements-service.txt` 後，執行 `python -m localtts.service_api --port 8765`，可在同機查看 `/v1/health`、`/openapi.json` 與 `/docs`。Phase B 已加入只供內部使用的持久 Job 管理器，但此入口仍**沒有語音 Job 端點**；同一埠不能同時執行既有 `serve`。Phase A、B 與 B-R1 的驗證界線分別見[Phase A 紀錄](docs/evaluations/service-api-phase-a.md)、[Phase B 紀錄](docs/evaluations/service-api-phase-b.md)與[B-R1 審查證據](docs/evaluations/service-api-b-r1.md)。
+`service-api-integration` Phase A 有獨立 API 基礎入口：在使用者自己的 Python 環境安裝 `requirements-service.txt` 後，執行 `python -m localtts.service_api --port 8765`，可在同機查看 `/v1/health`、`/openapi.json` 與 `/docs`。Phase C Job 路由需額外明確提供私有資料目錄、呼叫端憑證、容量設定及候選模型旗標，見 [API 整合指南](docs/api-integration.md)；同一埠不能同時執行既有 `serve`。Phase A、B 與 B-R1 的驗證界線分別見[Phase A 紀錄](docs/evaluations/service-api-phase-a.md)、[Phase B 紀錄](docs/evaluations/service-api-phase-b.md)與[B-R1 審查證據](docs/evaluations/service-api-b-r1.md)。
 
 目前模型與參考聲線仍屬待人工聽測、授權及 Windows 實機確認的候選。程式可供驗證與部署準備；未實測的 Windows CUDA、完整離線能力與台灣華語品質不可標示為通過。使用限制與待核准事項見[模型與聲線權利](docs/model-rights.md)。既有 [MPS FAIL 證據](docs/evaluations/breezyvoice-p0b3-b2-b.md)保留。
 
