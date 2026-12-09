@@ -4,6 +4,8 @@
 
 LocalTTS 依 UTF-8 SRT 時間軸，使用本機 BreezyVoice 產生繁體中文配音 WAV。預設採 **GPU First、CPU Fallback**：偵測到 CUDA 時選用 CUDA；未偵測到相容 GPU 時明示原因並使用 CPU。已知 MPS 原生 HiFT 算子失敗，暫不自動使用 MPS 或 Hybrid MPS。辨識到不支援的 CUDA 算子時，保留原始錯誤並以新的 CPU 模型重試；其他 CUDA 錯誤會停止，不會靜默切換裝置。
 
+**目前使用的 TTS 模型：** [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice) 技術候選，固定模型 revision `e33b502e0ac21c16b0ee0d00df66ac3fa737393d`；使用 [BreezyVoice 上游程式](https://github.com/mtkresearch/BreezyVoice)及其 `data/example.wav` 作為參考音訊。這不是已核准的預設模型或聲線；權利與品質限制見[模型與聲線權利](docs/model-rights.md)。
+
 定位為地端 TTS Service；Web UI 是本機使用端。FastAPI 已承接舊 UI 路徑，與具獨立 API key、Job ID、持久化及單一 Worker 的 v1 Service API 共用推論資源。預設仍只監聽 `127.0.0.1`；跨主機模式須明確啟用 TLS 與認證，尚未完成實際跨主機及 Windows 驗收。詳見 [整合指南](docs/api-integration.md)、[舊 UI API Reference](docs/api-reference.md)、[舊路徑 OpenAPI 描述](docs/openapi.yaml)及[架構與設定](docs/service-architecture.md)。v1 OpenAPI 由執行中的 FastAPI `/openapi.json` 自動產生。
 
 | 能力 | 狀態 | 證據／界線 |
@@ -22,6 +24,16 @@ OpenAPI 是 HTTP API 文件格式，OpenSpec 是本專案的變更規格流程�
 ## Windows RTX 5080 Laptop
 
 依 [Windows 部署與驗證](docs/windows-deployment.md)安裝獨立 Python 3.10 模型環境與 Service API overlay、準備固定版本模型，執行 CUDA／`auto`／CPU 的單句、16 句、SRT 及真實 HTTP 測試，再啟動本機 Web UI 進行瀏覽器與音訊驗收。此流程會輸出裝置、RTF、耗時、VRAM、RAM、WAV 與字幕起點偏差證據；部署前所有 Windows 專屬結果維持 NOT_RUN。
+
+### 本機 Web UI 快速使用
+
+在一般使用者 PowerShell 中、於專案根目錄執行一次 [Windows 部署步驟](docs/windows-deployment.md#部署及連續測試)。完成後，每次要使用時執行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows_webui.ps1
+```
+
+在同一台電腦開啟 `http://127.0.0.1:8765/`，選擇 UTF-8 `.srt` 字幕檔，按「開始生成」；顯示完成後按「下載完整 WAV」。一次只處理一件工作；完成或失敗時依頁面顯示的狀態與問題處理。結束使用時在啟動服務的 PowerShell 視窗按 Ctrl+C。字幕格式、限制及操作細節見 [Windows Web UI 使用方式](docs/windows-deployment.md#使用本機-web-ui)；需要程式呼叫的使用者見 [API 指南](docs/api-integration.md)。
 
 ## 核心行為
 

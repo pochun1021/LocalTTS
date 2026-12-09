@@ -2,6 +2,8 @@
 
 在使用者可寫入的目錄（例如 `%USERPROFILE%\LocalTTS`）放置本專案，並以一般 PowerShell 視窗執行。Windows 主機不需要 Codex、系統管理員權限、SSH Server 或系統級 CUDA Toolkit。必要的既有工具為 NVIDIA 驅動程式（`nvidia-smi`）、Git 及以「Install just for me」安裝的 Python 3.10（`py -3.10`）。腳本會檢查這些工具；缺少時會明確停止。預設安裝 PyTorch／torchaudio `2.7.1` 的官方 CUDA 12.8 Windows wheel；可依現有驅動與 GPU 相容性，參照 [PyTorch 官方安裝選擇器](https://pytorch.org/get-started/locally/)指定其他官方 wheel 版本。不得使用 CUDA 11.8 wheel。
 
+本流程產生語音所用的是 [MediaTek-Research/BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice) 模型，固定權重 revision `e33b502e0ac21c16b0ee0d00df66ac3fa737393d`，並使用上游 `data/example.wav` 作為參考音訊。它仍是技術候選，尚無經核准的預設模型或聲線；使用前請閱讀[模型與聲線權利](model-rights.md)。
+
 ## 部署及連續測試
 
 在專案根目錄執行：
@@ -26,7 +28,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy_windows
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows_webui.ps1
 ```
 
-開啟 `http://127.0.0.1:8765/`。`serve` 使用 `--device auto --experimental-candidate`，保留 GPU First、受控 CPU Fallback 與未核准候選聲音的明示限制。UI 只監聽本機；上傳 SRT 後可觀察已處理／總段落／超時數及下載 WAV。啟動腳本將 console transcript 存於新的 `outputs/windows-webui-<時間>/`。如需驗證緊湊字幕，使用 `tests/fixtures/tts_zh_tw.srt`，並保存瀏覽器操作與音訊抽聽結果。
+### 使用本機 Web UI
+
+1. 保持啟動 Web UI 的 PowerShell 視窗開啟，在**同一台電腦**的瀏覽器前往 `http://127.0.0.1:8765/`。
+2. 準備 UTF-8 或 UTF-8 BOM 的 `.srt` 字幕檔。每段需有有效、依序且不重疊的時間；檔案上限 1 MiB、時間軸上限 10 分鐘。可先用 `tests/fixtures/tts_zh_tw_mvp.srt` 熟悉流程。
+3. 按「SRT 字幕檔」選檔，再按「開始生成」。頁面顯示已處理段落、總段落與超時數；一次只接受一件 UI 工作，請等待目前工作結束。
+4. 狀態顯示完成後，按「下載完整 WAV」並抽聽結果。若頁面顯示錯誤或字幕超時，先查看列出的問題並修正字幕；失敗工作不會提供部分 WAV。
+5. 用畢在啟動服務的 PowerShell 視窗按 Ctrl+C。下次使用直接重新執行上述啟動指令；無需為每次啟動重跑部署腳本。
+
+Web UI 僅供本機瀏覽器使用；需要文字 Job、獨立呼叫端或程式化下載時，參照 [API Integration Guide](api-integration.md) 設定 Service API。Windows CUDA、品質與完整離線能力仍須依下節在實機驗收。
+
+啟動腳本以 `--device auto --experimental-candidate` 執行，保留 GPU First、受控 CPU Fallback 與未核准候選聲音的明示限制，並將 console transcript 存於新的 `outputs/windows-webui-<時間>/`。如需驗證緊湊字幕，使用 `tests/fixtures/tts_zh_tw.srt`，並保存瀏覽器操作與音訊抽聽結果。
 
 Web UI 現由 FastAPI 承接，與 v1 API 共用 JobStore Worker；舊 `/status`、`/download` 仍只看 UI 工作。[API Integration Guide](api-integration.md) 記錄 v1 Job API，需獨立 API key、資料目錄及容量設定。此 Web UI 腳本只監聽本機。跨主機模式的程式功能仍需實際跨主機驗收，模型／聲線權利未核准前不可公開部署；不要為了連線而自動修改防火牆。故障判斷與設定見[架構與錯誤排除](service-architecture.md)。
 
