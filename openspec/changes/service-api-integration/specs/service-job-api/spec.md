@@ -1,0 +1,77 @@
+# Spec Delta
+
+## Purpose
+
+讓多個地端系統以彼此隔離的非同步工作提交文字或 SRT、查詢進度、取得完整 WAV，並在明確的期限後清理結果。
+
+## ADDED Requirements
+
+### Requirement: 獨立的非同步工作
+系統 SHALL 透過版本化 API 分別接受文字 JSON 與原始 UTF-8 SRT，為每次被接受的提交回傳不可猜測的獨立 Job ID、初始狀態與查詢位置；接受提交 SHALL 不表示生成已成功。每個 Job SHALL 綁定已認證的呼叫端，呼叫端只能查詢、取消及下載自己的工作。
+
+#### Scenario: 提交成功
+- **WHEN** 已授權呼叫端提交符合限制的文字或 SRT
+- **THEN** 系統回傳 Job ID 與初始狀態，呼叫端可用該 ID 查詢其進度
+
+#### Scenario: 多個呼叫端
+- **WHEN** 兩個呼叫端各自提交工作
+- **THEN** 各自查詢及下載只會取得自己工作的狀態與音訊
+
+#### Scenario: 無效文字
+- **WHEN** 呼叫端提交空白、無效編碼或超過已公布長度上限的文字
+- **THEN** 系統以可辨識的輸入錯誤拒絕，且不建立可執行工作
+
+### Requirement: 自動產生 API 文件
+系統 SHALL 以 FastAPI 路由及 schema 自動提供 OpenAPI 與 Swagger UI，涵蓋文字、SRT、Job 狀態、取消、WAV 下載、認證及錯誤回覆；Swagger UI 資產 SHALL 在離線部署時由本機供應。規格 SHALL 與 HTTP 契約測試一致，不得把提案端點記為現行可用。
+
+#### Scenario: 檢視 API 文件
+- **WHEN** 已獲准的呼叫端開啟 `/openapi.json` 或 `/docs`
+- **THEN** 可看到與實際版本端點及認證方式一致的規格和互動文件
+
+### Requirement: 明確的資源與排程限制
+系統 SHALL 公布 SRT 大小及時間軸、文字長度、排隊、磁碟與同時推論上限，超出限制時 SHALL 回傳可辨識的錯誤，不得無界占用 GPU、CPU、記憶體或磁碟。系統 SHALL 以本機 SQLite 及檔案保存待處理工作與結果，僅由單一推論 Worker 序列執行；限制值須以目標 Windows 實測及整合需求核准後設定。
+
+#### Scenario: 容量已滿
+- **WHEN** 新工作超出已公布的排隊或同時工作上限
+- **THEN** 系統拒絕提交並回傳可供呼叫端判斷是否重試的狀態與錯誤碼
+
+#### Scenario: 多件工作排隊
+- **WHEN** 不同呼叫端在有空餘容量時提交多件工作
+- **THEN** 每件工作有獨立 ID 與狀態，並由唯一 Worker 依接受順序執行，沒有並行模型推論
+
+### Requirement: 狀態、錯誤與完整 WAV
+系統 SHALL 提供按 Job ID 查詢的 queued、running、done、failed、cancelled、expired 狀態；SRT SHALL 保留可辨識的段落進度、超時與推論錯誤。只有 done 工作 SHALL 提供完整的 22,050 Hz 單聲道 PCM16 WAV；SRT SHALL 維持既有時間軸與全成或全敗契約，文字 SHALL 不套用 SRT 時間窗。狀態 SHALL 顯示實際裝置與受控 fallback 事件，不得把 CPU 完成標為 CUDA 通過。
+
+#### Scenario: 長篇工作執行中
+- **WHEN** 工作已被接受且仍在處理
+- **THEN** 查詢會顯示可用進度，下載不會返回未完成音訊
+
+#### Scenario: 生成失敗
+- **WHEN** 一段或多段音訊超出 SRT 時間窗或推論失敗
+- **THEN** 工作顯示失敗及可辨識原因，且沒有可下載的完成 WAV
+
+#### Scenario: 文字生成成功
+- **WHEN** 已接受的文字工作由既有推論引擎完整生成
+- **THEN** 下載是可播放的單聲道 PCM16 WAV，狀態載明實際裝置，不含虛構的 SRT 段落超時
+
+### Requirement: 有界的結果生命週期
+系統 SHALL 定義排隊、執行、取消、完成結果保留與自動清理行為。待處理輸入及完成 WAV SHALL 存於使用者可寫的本機目錄，完整檔案原子發布後才能標為 done；重啟後 queued 工作 SHALL 可恢復，原本 running 的工作 SHALL 標為中斷失敗並清理暫存音訊。逾期或清理後不得讓任何工作取得舊音訊。
+
+#### Scenario: 結果逾期
+- **WHEN** 完成結果超過保留期限
+- **THEN** 狀態與下載端點回覆明確逾期結果，儲存內容依規則清理
+
+#### Scenario: 取消工作
+- **WHEN** 擁有者取消 queued 或 running 工作
+- **THEN** queued 工作不再執行；running 工作在安全邊界停止，狀態成為 cancelled，且沒有部分 WAV 可下載
+
+#### Scenario: 服務重啟
+- **WHEN** 服務在一件工作執行中重新啟動
+- **THEN** 該工作呈現可辨識的中斷失敗，其他已持久保存的 queued 工作仍可處理，未完成 WAV 不可下載
+
+### Requirement: 舊本機 UI 契約保持相容
+系統 SHALL 保留既有本機 Web UI 路徑、token、HTTP 回覆、單一 UI 工作槽與完整 WAV 行為；舊版無 ID `/status` 及 `/download` SHALL 只對應本機 UI 工作，不得揭露新版 API Job。兩種入口共用唯一推論 Worker，仍須能辨識容量競爭。
+
+#### Scenario: API 與 UI 同時提交
+- **WHEN** 本機 UI 與版本 API 同時提交工作
+- **THEN** 推論仍序列執行，舊 `/status` 與 `/download` 不會顯示或下載 API 工作，既有 UI 操作與錯誤契約維持
