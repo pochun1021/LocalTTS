@@ -1,20 +1,30 @@
 # Tasks
 
-## 1. 限制與相容性基準
+## Phase A — API 基礎（本次實作範圍）
 
-- [ ] 1.1 以現行 HTTP／Web UI 測試固定 loopback、Host 與 token、單件 UI 工作、狀態碼／body／header、錯誤、完整 WAV 及 GPU First／CPU Fallback 契約；保存結果，後續框架切換不得改變既有測試契約。
-- [ ] 1.2 以獨立 Windows CUDA／CPU 驗證結果及整合需求，量測較長 SRT、文字、排隊、RAM／VRAM、磁碟與失敗情形，核准輸入、佇列、執行、保留與磁碟限制；未完成前不提高現有 SRT 上限。Windows CUDA 部署驗證可先行，不等待本提案。
+- [x] A1 固定現行 loopback HTTP／Web UI 與推論回歸測試基線，保存測試結果；不得更改既有推論介面、啟動腳本或 `serve` 行為。
+- [x] A2 新增獨立 FastAPI／Uvicorn 服務入口，預設只綁 `127.0.0.1`，提供 `/v1/health`、404 版本錯誤、自動 `/openapi.json` 與可離線載入資產的 `/docs`；OpenAPI 只列已實作路由，暫無 Job 路由、SQLite 或 Worker。
+- [x] A3 用獨立 HTTP Client 經 loopback 驗證健康檢查、未知版本、OpenAPI 與 Swagger 資產；執行相關單元及既有回歸測試，清楚標示這不是推論、容量或 Windows CUDA 驗收。
 
-## 2. Job 管理與版本端點
+## Phase B — Job 管理
 
-- [ ] 2.1 加入使用者可寫目錄中的 SQLite Job／所有權／佇列資料及輸入、WAV 檔案儲存；用交易、單一實例鎖與原子發布實作完整結果。測試重啟後 queued 恢復、running 中斷、孤兒檔案清理及失敗無部分下載。
-- [ ] 2.2 加入有界佇列與單一推論 Worker，保留 GPU First／受控 CPU Fallback；以多呼叫端併發、容量滿、磁碟限制與裝置事件測試驗證順序、資源上限及隔離。
-- [ ] 2.3 以 FastAPI／Uvicorn 承接 HTTP 入口；新增版本化文字 JSON 與 SRT bytes 提交、按 ID 查詢、取消及 WAV 下載，讓 `/openapi.json` 與 `/docs` 由路由／schema 自動提供且 Swagger UI 資產可離線載入。以契約測試核對狀態、錯誤、認證、OpenAPI 路徑與 22,050 Hz 單聲道 PCM16 WAV；文字與 SRT 使用既有引擎，SRT 保留時間軸契約。
-- [ ] 2.4 加入排隊／執行期限、queued 與 running 取消、結果保留及啟動／週期性清理；以逾期、取消、斷線、重啟及檔案清理測試驗證不遺留可下載的部分音訊。
-- [ ] 2.5 讓現行 Web UI 路徑共用唯一 Worker 且保持原操作流程與單一 UI 工作槽；舊 `/status`、`/download` 只對應 UI 工作。以瀏覽器與 HTTP 回歸測試驗證進度、失敗、下載、Host／peer 檢查及 UI／API 同時提交。
+- [ ] B1 增加使用者可寫資料目錄、SQLite Job／所有權／FIFO 佇列、輸入與 WAV 檔案、單一實例鎖及原子完成；以假引擎測試多呼叫端同時提交、容量滿、工作隔離與單一 Worker。
+- [ ] B2 實作 queued／running／cancel_requested／done／failed／cancelled／expired 轉移、排隊與執行期限、取消競態、terminal 保留與 tombstone 清理；測試 202／200／409、410→404、斷線與無部分 WAV。
+- [ ] B3 實作重啟恢復：queued 依原順序接續、running／cancel_requested 變 `interrupted` failed、done WAV 核對、孤兒及暫存檔清理、多實例拒絕；用重啟測試驗證。
 
-## 3. 跨主機安全與部署
+## Phase C — 推論整合
 
-- [ ] 3.1 在本機與跨主機版本 API 加入每呼叫端獨立 API key 雜湊、Job 所有權及安全錯誤回覆；跨主機模式另需明確啟用與 TLS 憑證／私鑰，並保護 `/docs`、`/openapi.json`。測試無效憑證、跨客戶查詢／取消／下載、偽造 Host、缺 TLS、預設 loopback 及密鑰不落日誌。
-- [ ] 3.2 更新 API、Swagger、設定、憑證輪替、資料保留及 Windows 一般使用者部署指南；不自動變更系統權限、SSH、登錄檔或防火牆。以非管理員權限實機啟動、本機資料目錄、連線與回復步驟驗證。
-- [ ] 3.3 完成模型／參考聲線權利與預定使用情境的人工核准後，再進行外部連線驗收；保存核准與實機 API／音訊證據，未核准維持跨主機功能不可對外宣稱可用。先行 Windows CUDA 部署驗證的結果單獨記錄，不視為本提案 API 驗收。
+- [ ] C1 以 `/v1/jobs/text` 與 `/v1/jobs/srt` 接入既有引擎、SRT 解析／時間軸及 WAV 格式；補上按 ID 狀態、取消及音訊下載，HTTP schema／錯誤／OpenAPI 契約與假引擎測試一致。
+- [ ] C2 對每件工作記錄請求裝置、實際裝置、元件裝置、Fallback 事件與受控原因；測試不支援 CUDA 算子回退及其他 CUDA 失敗，保留原始證據而不把 CPU 完成標為 CUDA 通過。
+- [ ] C3 依獨立 Windows CUDA／CPU 實測與整合需求核准文字、長篇 SRT、佇列、磁碟與期限數值；未核准前不提高既有 SRT 限制，不以假引擎效能作實測結論。Windows CUDA 部署驗證可獨立先行。
+
+## Phase D — Web UI 遷移
+
+- [ ] D1 讓 FastAPI 承接現行 UI／靜態檔／`POST /jobs`／`GET /status`／`GET /download`，保持原 Host、token、狀態碼／body／header、單一 UI 工作槽與瀏覽器契約；舊路徑只顯示 UI 工作，且只接受 loopback peer。
+- [ ] D2 UI 與 v1 API 共用唯一 Worker，測試同時提交、容量競爭、錯誤及資料隔離；執行既有 HTTP、瀏覽器與推論回歸測試後才切換預設 `serve` 入口。
+
+## Phase E — 跨主機安全與整合驗證
+
+- [ ] E1 在本機與遠端 v1 API 加入每呼叫端獨立高熵 API key、雜湊儲存、所有權及安全錯誤；遠端另需明確啟用、TLS 與受認證的 `/docs`／`/openapi.json`。測試偽造 Host、跨客戶存取、缺 TLS／憑證與密鑰不落日誌。
+- [ ] E2 以獨立於 UI 的 HTTP Client 行程經真實 HTTP 完成文字及 SRT 提交、各自 ID 輪詢、WAV 解碼、多呼叫端隔離、取消、重啟與跨主機 TLS 驗收；分列假引擎、真實模型及 Windows CUDA 證據，不以內部函式呼叫替代。
+- [ ] E3 更新 API、設定、憑證輪替、清理及 Windows 非管理員部署指南，驗證使用者可寫目錄與回復程序，不自動更動系統權限或防火牆；模型／參考聲線權利核准前不宣稱正式對外可用。

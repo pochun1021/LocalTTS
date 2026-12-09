@@ -12,13 +12,17 @@
 
 ## Decisions
 
-1. **FastAPI 傳輸層及版本端點。** 以 FastAPI、Uvicorn 取代標準庫 HTTP server，從路由與模型產生 `/openapi.json`、`/docs`；Swagger UI 的 JS／CSS 資產需隨本機套件提供，不在離線部署時載入 CDN。規劃 `POST /api/v1/jobs/text`（JSON 文字）、`POST /api/v1/jobs/srt`（原始 UTF-8 SRT）、`GET /api/v1/jobs/{id}`、`GET /api/v1/jobs/{id}/audio` 及 `POST /api/v1/jobs/{id}/cancel`。接受回覆為 202，含 ID、狀態與查詢位置；狀態不由 HTTP 連線生命週期決定。路徑屬提案，實作前不是現行 API。使用固定 schema 與契約測試檢查自動產生的規格。
+1. **FastAPI 傳輸層及版本端點。** 以 FastAPI、Uvicorn 建立 Service API，再於 Phase D 承接舊 Web UI；從路由與模型產生 `/openapi.json`、`/docs`，Swagger UI 的 JS／CSS 資產隨本機套件提供。所有新業務端點使用 `/v1`，第一版規劃 `POST /v1/jobs/text`（JSON 文字）、`POST /v1/jobs/srt`（原始 UTF-8 SRT）、`GET /v1/jobs/{id}`、`GET /v1/jobs/{id}/audio` 及 `POST /v1/jobs/{id}/cancel`；不提供 `/api/v1` 或無版本別名。`/v1/health` 只回報 API 行程健康與版本，不宣稱模型、CUDA 或 Job Worker 已可用。未知版本回 404 並附可辨識的版本錯誤，不自動映射到 v1。接受 Job 回覆為 202，含 ID、狀態與查詢位置。路徑屬提案，實作前不是現行 API；每階段 OpenAPI 只公布已實作的路由。
 2. **保留現行行為。** `GET /`、`/app.js`、`/style.css`、`/favicon.ico`、`GET /status`、`GET /download`、`POST /jobs` 及本機 UI token 的回覆、Host 檢查、單一 UI 工作槽與瀏覽器流程維持既有測試契約。舊的無 ID 狀態及下載只指向 UI 工作，不得讀到新版 API Job；舊 UI 路徑只允許 loopback peer，跨主機請求即使偽造 Host 也拒絕。舊 UI 與新 API 共用唯一推論 Worker，但資源競爭須有可預期且經測試的回覆。
 3. **文字與 SRT 處理。** SRT 沿用 `parse_srt`、`render`、22,050 Hz 單聲道 PCM16 WAV、段落進度及超時失敗契約。文字先檢查 UTF-8、非空、長度與支援的語言範圍，再用既有 `Engine.synthesize` 及既有 PCM 正規化／WAV 封裝路徑輸出完整 WAV；文字沒有 SRT 時間軸或超時段落，成功狀態仍標示實際裝置及 fallback 事件。兩種輸入都不修改模型、參考聲線或推論引擎介面。
-4. **本機持久佇列與單一 Worker。** SQLite 以交易保存 Job ID、類型、擁有者、狀態、順序、進度、錯誤與期限；待處理輸入與完成 WAV 存於使用者可寫且限本服務存取的資料目錄，檔名由 Job ID 產生，不使用呼叫端路徑。單一行程持有唯一 Worker／資料目錄鎖，按接受順序取出 queued 工作，序列執行推論；ASGI request 不執行模型。佇列、磁碟與輸入容量有上限，額滿時回 429 或 503 及可辨識錯誤。無 Redis、Celery 或 Docker。服務重啟後 queued 工作可從已保存輸入恢復；執行中的工作標為 interrupted/failed，暫存 WAV 不可下載。
-5. **原子完成與生命週期。** 完整 WAV 先寫暫存檔，完成同步與原子改名後才以 SQLite 交易標記 done。取消 queued 工作立即生效；running 工作只在安全段落邊界停止，不中斷 CUDA kernel，文字單次合成可能要等該次呼叫返回。呼叫端斷線不取消已接受工作。定義排隊、執行及結果保留期限；過期狀態回 410，在受控 tombstone 期限後可回 404。啟動時及週期性清理輸入、暫存與過期 WAV，失敗不得提供部分音訊。SRT 上限先維持現值；文字長度、佇列與各期限須由 Windows CUDA／CPU 量測及整合需求定值。
+4. **本機持久佇列與單一 Worker。** SQLite 以交易保存 Job ID、類型、擁有者、狀態、順序、進度、錯誤與期限；待處理輸入與完成 WAV 存於使用者可寫且限本服務存取的資料目錄，檔名由 Job ID 產生。單一行程持有唯一 Worker／資料目錄鎖，按接受順序取出 queued 工作，序列執行推論；ASGI request 不執行模型。佇列、磁碟與輸入容量有上限，額滿回 429 及可辨識錯誤，儲存不可用回 503；兩者不得建立半成品 Job。無 Redis、Celery 或 Docker。接受提交前須先將輸入完整落盤並以交易建立 queued 記錄；重啟後 queued 工作依原順序恢復，running／cancel_requested 轉 failed 並標記 `interrupted`，完整 done 且 WAV 核對成功者維持可下載。損毀或缺失的檔案不得保留 done，孤兒／暫存檔在啟動時清理；多實例啟動應被拒絕。
+5. **原子完成與生命週期。** 公開狀態為 queued → running → done／failed／cancelled，取消執行中工作時先轉 cancel_requested，僅能再轉 cancelled 或 failed；terminal 狀態不得回到 queued 或 running。完整 WAV 先寫同一目錄暫存檔，完成同步與原子改名後才以 SQLite 交易標記 done。queued 取消立即轉 cancelled；running 取消回 202 並在安全段落邊界停止，不中斷 CUDA kernel；文字單次合成要等該次呼叫返回。已 done／failed／expired 的取消回 409；重複取消 cancelled 回 200。取消請求一旦接受，不得再標 done；完成與取消競態須以交易決定唯一結果。呼叫端斷線不取消已接受工作。排隊與執行期限分別導致 failed，錯誤碼區分 `queue_timeout`、`execution_timeout`；超時亦只在安全邊界處理。terminal 保留期限後轉 expired 並刪除輸入及 WAV，狀態／下載在 tombstone 期間回 410，tombstone 清除後回 404；啟動時及週期性清理，失敗不得提供部分音訊。實際期限、文字長度、佇列與磁碟數值須由 Windows CUDA／CPU 量測及整合需求核准，未核准前不提高既有 SRT 上限。
 6. **身分及安全連線。** 新版 API 在 loopback 與跨主機模式都使用每個呼叫端獨立的高熵 API key；僅保存雜湊，所有查詢、取消及下載依所有權授權，別人的 Job 回 404。預設綁 `127.0.0.1`。非 loopback 綁定須明確設定且檢查 TLS 憑證／私鑰與 API key 設定，缺項拒絕啟動；Uvicorn 直接提供 TLS，無條件信任的 proxy header 不啟用。跨主機 `/docs` 與 `/openapi.json` 以瀏覽器可用的 HTTP Basic challenge 驗證呼叫端 ID 與同一 API key，Swagger UI 的 API 請求再以 API key security scheme 授權；不得在規格、URL 或日誌內嵌密鑰。Windows 不自動修改防火牆、登錄檔或管理員權限。
 7. **Local First 及驗證。** 資料庫、輸入、WAV 與模型均留在本機。模型資產預先準備後，生成不依賴雲端。保留現有 `--device auto` CUDA 優先、僅已辨識不支援算子才重載純 CPU 模型的策略，其他 CUDA 錯誤照原契約失敗；Mac 與 mock 結果不能代替 Windows CUDA 實測。Windows CUDA 部署驗證可獨立進行，不以本提案實作為前提。
+
+8. **可觀測性與隔離。** 每個 Job 狀態有型別、建立／更新時間、公開狀態、進度、錯誤碼、`requested_device`、`actual_device`、`components` 及 `device_events`；尚未載入模型時 `actual_device` 為 null，不能推論為 CUDA 成功。Fallback 事件保留原始 CUDA 失敗類型、判定為受支援回退的原因與新 CPU 模型的實際執行裝置；對外僅提供不含本機路徑與堆疊的摘要，受控診斷保留完整證據。Job 的所有權在建立時固定，所有查詢、取消、下載先認證再查所有權，其他呼叫端一律取得 404。FIFO 序列推論不使狀態、WAV 或裝置事件跨 Job 混用。
+
+9. **獨立 HTTP Client 驗收。** 以獨立於 Web UI 的 HTTP Client 行程，經真正 loopback HTTP 呼叫提交文字及 SRT、輪詢各自 ID、下載並解碼完整 WAV，並覆蓋錯誤、取消、重啟與多呼叫端隔離。fixture／假引擎測試與真實模型驗收分開報告；不得以 app 內部呼叫、Swagger UI 或 mock 成功代替獨立整合證據。跨主機模式另驗證 TLS 與權限；Windows CUDA 部署結果是獨立證據，不是 API 功能已通過的替代品。
 
 ## Risks / Trade-offs
 
@@ -31,9 +35,11 @@
 
 ## Migration Plan
 
-1. 先以測試固定現行 loopback UI、錯誤、fallback 與 WAV 行為；記錄目前手工 OpenAPI 只描述舊路徑。
-2. 加入本機 Job 管理層、SQLite／檔案儲存、單一 Worker、文字與 SRT 版本端點，再以 FastAPI 承接舊路徑；從路由產生 OpenAPI，驗證重啟、清理及契約相容性。
-3. 在認證、TLS、權利與安全驗收完成後才提供可選的跨主機啟動方式。保留舊 UI loopback 路徑；回復舊版本須有資料庫備份／版本相容及已接受工作處置程序，不能直接把新 Job 資料當成舊版可讀。
+1. **Phase A API 基礎：** 固定現行 HTTP／推論回歸基線；新增獨立 FastAPI app、loopback 啟動入口、`/v1/health`、自動 OpenAPI 與離線 Swagger UI、版本錯誤及基礎 HTTP 測試。現有 `serve`、Web UI、Job 與推論路徑仍照舊；不發布未實作的 Job 路由。此階段不宣稱服務整合、效能或 CUDA 通過。
+2. **Phase B Job 管理：** SQLite、輸入／結果檔案、單一 Worker、生命週期、取消／期限／清理、重啟恢復與所有權；以假引擎測試狀態及並發，不接模型。
+3. **Phase C 推論整合：** 將文字及 SRT Job 接到既有引擎與 WAV 契約，補全實際裝置／Fallback 事件及版本 API 的生成端點；驗證 CPU／CUDA 證據分級。
+4. **Phase D Web UI 遷移：** FastAPI 承接舊路徑，保留 loopback UI token、單一 UI 工作槽及原 HTTP／瀏覽器契約；與 API Job 共用 Worker 並測試隔離。
+5. **Phase E 跨主機安全與整合驗證：** 加入明確啟用、API key、TLS、遠端 docs 保護與 Windows 非管理員部署；以獨立 HTTP Client 執行本機及跨主機整合驗收。模型／聲線權利核准前不宣稱正式對外可用。回復舊版本須有資料庫備份／已接受工作處置程序。
 
 ## Open Questions
 
