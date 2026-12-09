@@ -34,7 +34,7 @@ def call(base, path, key, data=None, content_type=None):
         return exc.code, exc.read()
 
 
-def complete(base, key, path, data, content_type, timeout):
+def complete(base, key, path, data, content_type, timeout, wav_path):
     status, body = call(base, path, key, data, content_type)
     if status != 202:
         raise RuntimeError(f"submission returned {status}: {body[:200]!r}")
@@ -60,20 +60,27 @@ def complete(base, key, path, data, content_type, timeout):
                        "sample_rate": stream.getframerate(), "frames": stream.getnframes()}
     if format_info["channels"] != 1 or format_info["sample_width"] != 2 or format_info["sample_rate"] != 22050 or not format_info["frames"]:
         raise RuntimeError("unexpected WAV format")
+    wav_path.write_bytes(wav)
     return {"job_id": job_id, "state": job["state"], "actual_device": job["actual_device"],
             "components": job["components"], "device_events": job["device_events"],
-            "report": job["report"], "wav": {**format_info, "sha256": hashlib.sha256(wav).hexdigest()}}
+            "report": job["report"], "wav": {**format_info, "path": str(wav_path),
+                                              "sha256": hashlib.sha256(wav).hexdigest()}}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--device", choices=("auto", "cuda:0", "cpu"), default="cpu")
     args = parser.parse_args()
-    if args.output.exists():
+    wav_paths = {kind: args.output.with_name(f"{args.output.stem}-{kind}.wav")
+                 for kind in ("text", "srt")}
+    if args.output.exists() or any(path.exists() for path in wav_paths.values()):
         parser.error("refusing to overwrite evidence")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     evidence = {"status": "RUNNING", "kind": "real_model_loopback_http",
-                "platform": sys.platform, "python": sys.version, "results": {}}
+                "platform": sys.platform, "python": sys.version,
+                "requested_device": args.device, "results": {}}
     with tempfile.TemporaryDirectory(prefix="localtts-api-real-") as tmp:
         tmp = Path(tmp)
         key_file = tmp / "keys.json"
@@ -90,7 +97,7 @@ def main():
         with (tmp / "server.log").open("w", encoding="utf-8") as log:
             process = subprocess.Popen([sys.executable, "-m", "localtts.service_api", "--port", str(port),
                                         "--data-dir", str(tmp / "jobs"), "--keys-file", str(key_file),
-                                        "--limits-json", str(limits_file), "--device", "cpu",
+                                        "--limits-json", str(limits_file), "--device", args.device,
                                         "--experimental-candidate"], cwd=ROOT, env=env,
                                        stdout=log, stderr=subprocess.STDOUT)
             try:
@@ -109,10 +116,12 @@ def main():
                 cases = json.loads((ROOT / "tests/fixtures/breezyvoice_p0b2_r4.json").read_text())
                 text = next(case["text"] for case in cases if case["id"] == "tw_terms")
                 evidence["results"]["text"] = complete(base, key, "/v1/jobs/text",
-                    json.dumps({"text": text}, ensure_ascii=False).encode(), "application/json", args.timeout)
+                    json.dumps({"text": text}, ensure_ascii=False).encode(), "application/json",
+                    args.timeout, wav_paths["text"])
                 srt = (ROOT / "tests/fixtures/tts_zh_tw_mvp.srt").read_bytes()
                 evidence["results"]["srt"] = complete(base, key, "/v1/jobs/srt", srt,
-                                                        "application/x-subrip", args.timeout)
+                                                        "application/x-subrip", args.timeout,
+                                                        wav_paths["srt"])
                 evidence["status"] = "PASS"
             except BaseException:
                 evidence["status"] = "FAIL"
@@ -125,7 +134,6 @@ def main():
                 except subprocess.TimeoutExpired:
                     process.kill()
                     process.wait(timeout=10)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{evidence['status']}: {args.output}")
     if evidence["status"] != "PASS":

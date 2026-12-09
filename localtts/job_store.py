@@ -1,4 +1,4 @@
-"""Internal persistent job queue. HTTP and model adapters belong to later phases."""
+"""Persistent local job queue shared by the Web UI and Service API."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from typing import Callable
 
 
 TERMINAL = frozenset({"done", "failed", "cancelled"})
+UI_OWNER = "@local_ui"
 LOG = logging.getLogger(__name__)
 
 
@@ -362,6 +363,8 @@ class JobStore:
         db = self._required_db()
         now = self.clock()
         db.execute("UPDATE jobs SET state='failed',error='interrupted',updated=?,terminal=? WHERE state IN ('running','cancel_requested')", (now, now))
+        db.execute("UPDATE jobs SET state='cancelled',updated=?,terminal=? WHERE owner=? AND state='queued'",
+                   (now, now, UI_OWNER))
         rows = db.execute("SELECT id,state,input_bytes,input_sha256,wav_bytes,wav_sha256 FROM jobs").fetchall()
         for row in rows:
             wav_path = self._wav(row["id"])

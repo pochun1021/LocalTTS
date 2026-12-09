@@ -1,5 +1,7 @@
 # Tasks
 
+執行順序：先完成 Mac 可開發及驗證的 D／E 功能、Mac 整合回歸與 Windows 部署候選；Windows CUDA／CPU、真實跨主機及 Windows Web UI 證據於部署後集中回收，未執行者維持 NOT_RUN／BLOCKED。Security Hardening 暫停，不以其作受控功能開發前置條件。
+
 ## Phase A — API 基礎（本次實作範圍）
 
 - [x] A1 固定現行 loopback HTTP／Web UI 與推論回歸測試基線，保存測試結果；不得更改既有推論介面、啟動腳本或 `serve` 行為。
@@ -37,14 +39,16 @@
 
 ## Phase D — Web UI 遷移
 
-- [ ] D1 讓 FastAPI 承接現行 UI／靜態檔／`POST /jobs`／`GET /status`／`GET /download`，保持原 Host、token、狀態碼／body／header、單一 UI 工作槽與瀏覽器契約；舊路徑只顯示 UI 工作，且只接受 loopback peer。
-- [ ] D2 UI 與 v1 API 共用唯一 Worker，測試同時提交、容量競爭、錯誤及資料隔離；執行既有 HTTP、瀏覽器與推論回歸測試後才切換預設 `serve` 入口。
+- [x] D1 讓 FastAPI 承接現行 UI／靜態檔／`POST /jobs`／`GET /status`／`GET /download`，保持原 Host、token、狀態碼／body／header、單一 UI 工作槽與瀏覽器契約；舊路徑只顯示 UI 工作，且只接受 loopback peer。
+- [x] D2 UI 與 v1 API 共用唯一 Worker，測試同時提交、容量競爭、錯誤及資料隔離；執行既有 HTTP、瀏覽器與推論回歸測試後才切換預設 `serve` 入口。
 
 ## Phase E — 跨主機安全與整合驗證
 
-- [ ] E1 遠端 v1 API 需明確啟用、TLS 與受認證的 `/docs`／`/openapi.json`，沿用 Phase C 的每呼叫端 API key 與所有權授權。測試偽造 Host、跨客戶存取、缺 TLS／憑證與密鑰不落日誌。
+- [x] E1 遠端 v1 API 需明確啟用、TLS 與受認證的 `/docs`／`/openapi.json`，沿用 Phase C 的每呼叫端 API key 與所有權授權。測試偽造 Host、跨客戶存取、缺 TLS／憑證與密鑰不落日誌。
 - [ ] E2 以獨立於 UI 的 HTTP Client 行程經真實 HTTP 完成文字及 SRT 提交、各自 ID 輪詢、WAV 解碼、多呼叫端隔離、取消、重啟與跨主機 TLS 驗收；分列假引擎、真實模型及 Windows CUDA 證據，不以內部函式呼叫替代。
 - [ ] E3 更新 API、設定、憑證輪替、清理及 Windows 非管理員部署指南，驗證使用者可寫目錄與回復程序，不自動更動系統權限或防火牆；模型／參考聲線權利核准前不宣稱正式對外可用。
+
+E2 的 Mac 獨立 HTTP 真實模型與 TLS loopback 已驗證；實際跨主機 TLS、Windows CUDA 仍待執行，因此 E2 未勾選。E3 的指南與部署候選腳本已備妥，Windows 一般使用者的可寫目錄及回復程序仍待實機驗證，因此 E3 未勾選。
 
 ## MVP 功能完成後 — Security Hardening
 

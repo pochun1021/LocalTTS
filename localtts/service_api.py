@@ -1,11 +1,16 @@
-"""Loopback service API; the existing Web workflow remains separate."""
+"""Service API and the legacy local Web workflow on one worker."""
 
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+import ipaddress
 import json
 import re
 import sqlite3
+import ssl
+import tempfile
 from pathlib import Path
 from typing import Literal
 
@@ -19,7 +24,8 @@ from .api_keys import ApiKeys
 from .core import InputError, parse_srt
 from .job_store import CapacityError, JobLimits, JobStore
 from .service_runtime import ServiceEngine
-from .web import MAX_INPUT_BYTES, MAX_TIMELINE_MS
+from .ui_store import StoreWorkflow
+from .web import MAX_INPUT_BYTES, MAX_TIMELINE_MS, STATIC
 
 
 SWAGGER_ASSETS = Path(__file__).parent / "static" / "swagger-ui"
@@ -91,13 +97,20 @@ def _public_job(row: dict) -> dict:
             "report": report}
 
 
-def create_app(store: JobStore | None = None, keys: ApiKeys | None = None) -> FastAPI:
-    if (store is None) != (keys is None):
-        raise ValueError("JobStore and API keys must be configured together")
+def create_app(store: JobStore | None = None, keys: ApiKeys | None = None, *,
+               enable_ui: bool = False, remote: bool = False) -> FastAPI:
+    if keys is not None and store is None:
+        raise ValueError("API keys require a JobStore")
+    if enable_ui and store is None:
+        raise ValueError("Web UI requires a JobStore")
+    if enable_ui and store.limits.retain_seconds < 3600:
+        raise ValueError("Web UI requires at least 3600 seconds of result retention")
+    if remote and keys is None:
+        raise ValueError("remote mode requires API keys")
     app = FastAPI(
         title="LocalTTS Service API",
         version="1.0.0",
-        description="LocalTTS loopback API; Job routes require configured client keys and store.",
+        description="LocalTTS Service API; Job routes require configured client keys and store.",
         docs_url=None,
         redoc_url=None,
     )
@@ -107,14 +120,30 @@ def create_app(store: JobStore | None = None, keys: ApiKeys | None = None) -> Fa
             raise HTTPException(status_code=404)
         return FileResponse(SWAGGER_ASSETS / asset)
 
+    def docs_owner(request: Request) -> bool:
+        header = request.headers.get("authorization", "")
+        if not header.startswith("Basic ") or keys is None:
+            return False
+        try:
+            raw = base64.b64decode(header[6:], validate=True).decode("ascii")
+            client, secret = raw.split(":", 1)
+        except (ValueError, UnicodeError, binascii.Error):
+            return False
+        return keys.owner("Bearer " + secret) == client
+
     @app.middleware("http")
-    async def reject_unsupported_version(request: Request, call_next):
+    async def access_boundary(request: Request, call_next):
         match = UNSUPPORTED_VERSION.match(request.url.path)
         if match and match.group(1) != "1":
             return JSONResponse(
                 status_code=404,
                 content={"error": {"code": "unsupported_api_version", "message": "Unsupported API version"}},
             )
+        if remote and (request.url.path in {"/docs", "/openapi.json"} or
+                       request.url.path.startswith("/swagger-ui/")) and not docs_owner(request):
+            return Response(b"Unauthorized", status_code=401,
+                            headers={"WWW-Authenticate": 'Basic realm="LocalTTS docs"',
+                                     "Cache-Control": "no-store"}, media_type="text/plain")
         return await call_next(request)
 
     @app.get("/v1/health", response_model=Health, summary="Check API process health")
@@ -131,8 +160,7 @@ def create_app(store: JobStore | None = None, keys: ApiKeys | None = None) -> Fa
             swagger_favicon_url="/swagger-ui/favicon-32x32.png",
         )
 
-    if store is not None and keys is not None:
-        bearer_scheme = HTTPBearer(auto_error=False)
+    if store is not None:
         @app.on_event("startup")
         def start_store() -> None:
             store.start()
@@ -140,6 +168,91 @@ def create_app(store: JobStore | None = None, keys: ApiKeys | None = None) -> Fa
         @app.on_event("shutdown")
         def close_store() -> None:
             store.close()
+
+    if enable_ui and store is not None:
+        workflow = StoreWorkflow(store)
+
+        def ui_response(status: int, body: bytes, content_type: str) -> Response:
+            return Response(body, status_code=status, headers={
+                "Content-Type": content_type,
+                "Content-Length": str(len(body)),
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+                "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+            })
+
+        def allowed_ui(request: Request) -> bool:
+            try:
+                peer = ipaddress.ip_address(request.client.host if request.client else "")
+            except ValueError:
+                return False
+            if not peer.is_loopback:
+                return False
+            port = request.scope.get("server", (None, None))[1]
+            return request.headers.get("host", "") in {"127.0.0.1", f"127.0.0.1:{port}"}
+
+        @app.get("/", include_in_schema=False)
+        def ui_index(request: Request):
+            if not allowed_ui(request):
+                return ui_response(403, b"Forbidden", "text/plain")
+            page = (STATIC / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", workflow.token)
+            return ui_response(200, page.encode(), "text/html; charset=utf-8")
+
+        @app.get("/app.js", include_in_schema=False)
+        @app.get("/style.css", include_in_schema=False)
+        def ui_asset(request: Request):
+            if not allowed_ui(request):
+                return ui_response(403, b"Forbidden", "text/plain")
+            path = request.url.path.lstrip("/")
+            mime = "text/javascript" if path.endswith(".js") else "text/css"
+            return ui_response(200, (STATIC / path).read_bytes(), mime)
+
+        @app.get("/favicon.ico", include_in_schema=False)
+        def ui_favicon(request: Request):
+            if not allowed_ui(request):
+                return ui_response(403, b"Forbidden", "text/plain")
+            return ui_response(204, b"", "image/x-icon")
+
+        @app.get("/status", include_in_schema=False)
+        def ui_status(request: Request):
+            if not allowed_ui(request):
+                return ui_response(403, b"Forbidden", "text/plain")
+            return ui_response(200, json.dumps(workflow.snapshot(), ensure_ascii=False).encode(),
+                               "application/json; charset=utf-8")
+
+        @app.get("/download", include_in_schema=False)
+        def ui_download(request: Request):
+            if not allowed_ui(request):
+                return ui_response(403, b"Forbidden", "text/plain")
+            wav = workflow.download()
+            return ui_response(200, wav, "audio/wav") if wav is not None else ui_response(404, b"No completed WAV", "text/plain")
+
+        @app.post("/jobs", include_in_schema=False)
+        async def ui_submit(request: Request):
+            if not allowed_ui(request) or request.headers.get("x-localtts-token") != workflow.token:
+                return ui_response(403, b"Forbidden", "text/plain")
+            if request.headers.get("content-type") != "application/octet-stream":
+                return ui_response(404, b"Not found", "text/plain")
+            try:
+                length = int(request.headers.get("content-length", "-1"))
+                if length < 0 or length > MAX_INPUT_BYTES:
+                    raise InputError("SRT 為空或超過 1 MiB 上限")
+                data = bytearray()
+                async for chunk in request.stream():
+                    if len(data) + len(chunk) > MAX_INPUT_BYTES:
+                        raise InputError("SRT 超過 1 MiB 上限")
+                    data.extend(chunk)
+                if len(data) != length:
+                    raise InputError("SRT 長度不符")
+                workflow.start(bytes(data))
+                return ui_response(202, b'{"state":"running"}', "application/json")
+            except (InputError, RuntimeError, ValueError) as exc:
+                status = 409 if isinstance(exc, RuntimeError) else 400
+                return ui_response(status, json.dumps({"error": str(exc)}, ensure_ascii=False).encode(),
+                                   "application/json; charset=utf-8")
+
+    if store is not None and keys is not None:
+        bearer_scheme = HTTPBearer(auto_error=False)
 
         def owner(request: Request) -> str:
             client = keys.owner(request.headers.get("authorization", ""))
@@ -239,9 +352,29 @@ def create_app(store: JobStore | None = None, keys: ApiKeys | None = None) -> Fa
     return app
 
 
+def serve_local_ui(assets: Path, device: str, port: int) -> None:
+    """Run the legacy UI with the same persistent worker used by v1 jobs."""
+    import uvicorn
+
+    with tempfile.TemporaryDirectory(prefix="localtts-ui-") as directory:
+        limits = JobLimits(max_active=1, max_input_bytes=MAX_INPUT_BYTES,
+                           max_disk_bytes=64 * 1024 * 1024, queue_seconds=900,
+                           run_seconds=3600, retain_seconds=3600, tombstone_seconds=3600)
+        engine = ServiceEngine(assets, device)
+        store = JobStore(Path(directory), limits, engine)
+        engine.store = store
+        print(f"LocalTTS: http://127.0.0.1:{port}/", flush=True)
+        uvicorn.run(create_app(store, enable_ui=True), host="127.0.0.1", port=port,
+                    proxy_headers=False)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the local API on localhost")
-    parser.add_argument("--port", type=int, required=True, help="explicit local TCP port (1024-65535)")
+    parser = argparse.ArgumentParser(description="Run the Service API")
+    parser.add_argument("--port", type=int, required=True, help="TCP port (1024-65535)")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--enable-remote", action="store_true")
+    parser.add_argument("--certfile", type=Path)
+    parser.add_argument("--keyfile", type=Path)
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--keys-file", type=Path)
     parser.add_argument("--limits-json", type=Path)
@@ -251,10 +384,26 @@ def main() -> None:
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("--port must be between 1024 and 65535")
+    try:
+        loopback_host = ipaddress.ip_address(args.host).is_loopback
+    except ValueError:
+        parser.error("--host must be an IP address")
+    if not loopback_host and not args.enable_remote:
+        parser.error("non-loopback host requires --enable-remote")
 
     configured = (args.data_dir, args.keys_file, args.limits_json)
     if any(configured) and (not all(configured) or not args.experimental_candidate):
         parser.error("Job API requires --data-dir, --keys-file, --limits-json and --experimental-candidate")
+    if args.enable_remote:
+        if not all(configured) or not args.certfile or not args.keyfile:
+            parser.error("remote mode requires Job API credentials, TLS certificate and private key")
+        try:
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(str(args.certfile), str(args.keyfile))
+        except (OSError, ssl.SSLError) as exc:
+            parser.error(f"invalid TLS certificate or private key: {exc}")
+    elif args.certfile or args.keyfile:
+        parser.error("TLS certificate and private key require --enable-remote")
 
     store = keys = None
     if all(configured):
@@ -266,7 +415,10 @@ def main() -> None:
 
     import uvicorn
 
-    uvicorn.run(create_app(store, keys), host="127.0.0.1", port=args.port, proxy_headers=False)
+    uvicorn.run(create_app(store, keys, enable_ui=store is not None, remote=args.enable_remote),
+                host=args.host, port=args.port, proxy_headers=False,
+                ssl_certfile=str(args.certfile) if args.enable_remote else None,
+                ssl_keyfile=str(args.keyfile) if args.enable_remote else None)
 
 
 if __name__ == "__main__":

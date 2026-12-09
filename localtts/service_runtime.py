@@ -51,6 +51,8 @@ class ServiceEngine:
 
                 def progress(done: int, total: int, _overflows: int) -> None:
                     self.store.update_progress(job_id, done, total)
+                    self.store.update_report(job_id, {"processed": done, "total": total,
+                                                      "overflow_count": _overflows})
                     self._record(job_id)
                     if not checkpoint():
                         raise JobFailure("job_stopped")

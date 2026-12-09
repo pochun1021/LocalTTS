@@ -33,6 +33,11 @@ def main():
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--keys-file", type=Path, required=True)
+    parser.add_argument("--max-active", type=int, default=4)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--remote", action="store_true")
+    parser.add_argument("--certfile")
+    parser.add_argument("--keyfile")
     args = parser.parse_args()
     store = None
 
@@ -53,11 +58,12 @@ def main():
             return wav
         return wav_bytes()
 
-    limits = JobLimits(max_active=4, max_input_bytes=1024 * 1024, max_disk_bytes=16 * 1024 * 1024,
+    limits = JobLimits(max_active=args.max_active, max_input_bytes=1024 * 1024, max_disk_bytes=16 * 1024 * 1024,
                        queue_seconds=60, run_seconds=60, retain_seconds=3600, tombstone_seconds=3600)
     store = JobStore(args.data_dir, limits, fake)
-    uvicorn.run(create_app(store, ApiKeys.load(args.keys_file)), host="127.0.0.1",
-                port=args.port, proxy_headers=False, log_level="error")
+    uvicorn.run(create_app(store, ApiKeys.load(args.keys_file), enable_ui=True, remote=args.remote),
+                host=args.host, port=args.port, proxy_headers=False, log_level="error",
+                ssl_certfile=args.certfile, ssl_keyfile=args.keyfile)
 
 
 if __name__ == "__main__":

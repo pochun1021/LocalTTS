@@ -62,14 +62,12 @@ def main():
                 "platform": platform.platform(), "python": sys.version, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "rows": []}
     try:
+        if args.mode == "serve":
+            from localtts.service_api import serve_local_ui
+            serve_local_ui(args.assets, args.device, args.port)
+            return
         from localtts.breezyvoice import AutoFallback, BreezyVoice
         from localtts.core import parse_srt, render
-        if args.mode == "serve":
-            from localtts.web import LazyEngine, serve
-            factory = lambda: (AutoFallback(args.assets) if args.device == "auto"
-                               else BreezyVoice(args.assets, args.device))
-            serve(LazyEngine(factory), args.port)
-            return
         started = time.perf_counter()
         engine = AutoFallback(args.assets) if args.device == "auto" else BreezyVoice(args.assets, args.device)
         evidence["load_seconds"] = time.perf_counter() - started
